@@ -6,14 +6,16 @@ public class PlayerController : MonoBehaviour
 {
     public float moveSpeed = 5f;
     public float gravity = -20f; // 自定义重力，让角色贴地
+    public bool isGrounded = false;
 
-    private Rigidbody controller;
+    private Rigidbody rb;
     private Transform cam;       // 主相机的 Transform
     private Vector3 verticalVelocity; // 存储Y轴速度（重力）
 
+
     void Start()
     {
-        controller = GetComponent<CharacterController>();
+        rb = GetComponent<Rigidbody>();
         cam = Camera.main.transform; // 缓存主相机
     }
 
@@ -34,7 +36,7 @@ public class PlayerController : MonoBehaviour
         moveDir.Normalize();
 
         // 4. 应用重力
-        if (controller.isGrounded && verticalVelocity.y < 0)
+        if (isGrounded && verticalVelocity.y < 0)
         {
             verticalVelocity.y = -2f; // 轻微向下力，确保贴地
         }
@@ -44,7 +46,7 @@ public class PlayerController : MonoBehaviour
         Vector3 finalMove = moveDir * moveSpeed;
         finalMove.y = verticalVelocity.y;
 
-        controller.Move(finalMove * Time.deltaTime);
+        //Move(finalMove * Time.deltaTime);
 
         // 6. （可选）让 Sprite 的朝向跟随移动方向
         if (moveDir.sqrMagnitude > 0.01f)
