@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: b6e49afb0b709204683df7fa0c0eaa47
+guid: 35ed8b2f69b22864dbcf240655331221
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -110,12 +110,12 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: 2_0
+      name: 4_0
       rect:
         serializedVersion: 2
-        x: 67
+        x: 203
         y: 1056
-        width: 920
+        width: 650
         height: 992
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -124,40 +124,19 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f8031956b88462b48afafda4264a0ba6
-      internalID: 2110994274
+      spriteID: bcce57e5bc7256f44ab2da81f52cdde9
+      internalID: 1211319567
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: 2_1
+      name: 4_1
       rect:
         serializedVersion: 2
-        x: 1057
+        x: 1195
         y: 1056
-        width: 923
-        height: 970
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ceda512fa97ce6944807005a30c80b96
-      internalID: -2140292447
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 2_2
-      rect:
-        serializedVersion: 2
-        x: 55
-        y: 0
-        width: 945
+        width: 674
         height: 992
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -166,19 +145,40 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 92f9a9d2edff8a34fbcf482fedbbe1a1
-      internalID: -260539666
+      spriteID: 633dbbc39162293439679ba1e31abd93
+      internalID: -1292933002
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: 2_3
+      name: 4_2
       rect:
         serializedVersion: 2
-        x: 1046
+        x: 203
         y: 0
-        width: 922
+        width: 675
+        height: 944
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65c0f10283f8c164eb26acd24e52a5d5
+      internalID: -1606494028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_3
+      rect:
+        serializedVersion: 2
+        x: 1195
+        y: 0
+        width: 650
         height: 992
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -187,29 +187,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: df2c7e45bb569a445b1c85bc6bfed158
-      internalID: 1192769205
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 2_4
-      rect:
-        serializedVersion: 2
-        x: 1940
-        y: 694
-        width: 52
-        height: 50
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 104d6461eccd80b4e9c3f6dcb2ee2867
-      internalID: 582051214
+      spriteID: ddc2123cc8ee3ec4ebea6d80e262d3a1
+      internalID: 631729133
       vertices: []
       indices: 
       edges: []
@@ -225,11 +204,10 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      2_0: 2110994274
-      2_1: -2140292447
-      2_2: -260539666
-      2_3: 1192769205
-      2_4: 582051214
+      4_0: 1211319567
+      4_1: -1292933002
+      4_2: -1606494028
+      4_3: 631729133
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
