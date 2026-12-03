@@ -1,2 +1,228 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Unity .gitattributes Template (Enhanced for Cross-Platform LF, Smart Merge & Binary Protection)
+# Base Source: https://github.com/gitattributes/gitattributes/blob/master/Unity.gitattributes
+#
+# Note on Smart Merge (`unityyamlmerge`):
+#   Configure the merge driver locally once so Git uses UnityYAMLMerge on conflicts:
+#   git config --global merge.unityyamlmerge.name "Unity SmartMerge"
+#   git config --global merge.unityyamlmerge.driver "'<UnityPath>/Editor/Data/Tools/UnityYAMLMerge' merge -p %O %B %A %A"
+
+# Default text behavior: normalize line endings to LF across Windows & macOS
+* text=auto eol=lf
+
+# Define macros (only works in top-level .gitattributes files)
+# Binary / LFS strategy:
+# - Git LFS is disabled for this project (uses `binary` to protect assets without LFS quota risk).
+# - To enable Git LFS later, comment out `[attr]lfs binary` and uncomment the LFS line below.
+# [attr]lfs             filter=lfs diff=lfs merge=lfs -text
+[attr]lfs               binary
+
+[attr]unity-json        text eol=lf linguist-language=json
+[attr]unity-yaml        merge=unityyamlmerge text eol=lf linguist-language=yaml
+
+# Optionally collapse Unity YAML files on GitHub diffs
+# [attr]unity-yaml      merge=unityyamlmerge text eol=lf linguist-language=yaml linguist-generated
+
+# Unity source & shader files
+*.cginc                 text eol=lf
+*.compute               text eol=lf linguist-language=hlsl
+*.cs                    text eol=lf diff=csharp
+*.glslinc               text eol=lf
+*.hlsl                  text eol=lf linguist-language=hlsl
+*.hlslinc               text eol=lf linguist-language=hlsl
+*.raytrace              text eol=lf linguist-language=hlsl
+*.shader                text eol=lf
+
+# Unity & standard JSON / config / text files
+*.json                  unity-json
+*.asmdef                unity-json
+*.asmref                unity-json
+*.index                 unity-json
+*.inputactions          unity-json
+*.shadergraph           unity-json
+*.shadersubgraph        unity-json
+*.spriteLib             unity-json
+*.xml                   text eol=lf
+*.yaml                  text eol=lf
+*.yml                   text eol=lf
+*.md                    text eol=lf
+*.txt                   text eol=lf
+
+# Shell & Windows scripts
+*.sh                    text eol=lf
+*.bat                   text eol=crlf
+*.cmd                   text eol=crlf
+*.ps1                   text eol=crlf
+
+# Unity UI Toolkit files
+*.tss                   text eol=lf diff=css linguist-language=css
+*.uss                   text eol=lf diff=css linguist-language=css
+*.uxml                  text eol=lf linguist-language=xml linguist-detectable
+
+# Unity YAML files (Smart Merge enabled)
+*.anim                  unity-yaml
+*.asset                 unity-yaml
+*.brush                 unity-yaml
+*.controller            unity-yaml
+*.flare                 unity-yaml
+*.fontsettings          unity-yaml
+*.giparams              unity-yaml
+*.guiskin               unity-yaml
+*.lighting              unity-yaml
+*.mask                  unity-yaml
+*.mat                   unity-yaml
+*.meta                  unity-yaml
+*.mixer                 unity-yaml
+*.overrideController    unity-yaml
+*.playable              unity-yaml
+*.prefab                unity-yaml
+*.preset                unity-yaml
+*.renderTexture         unity-yaml
+*.scenetemplate         unity-yaml
+*.shadervariants        unity-yaml
+*.signal                unity-yaml
+*.spriteatlas           unity-yaml
+*.spriteatlasv2         unity-yaml
+*.terrainlayer          unity-yaml
+*.unity                 unity-yaml
+*.vfx                   unity-yaml
+*.vfxblock              unity-yaml
+*.vfxoperator           unity-yaml
+
+# Physics materials (Unity 6 adds .physicsMaterial alongside legacy .physicMaterial)
+*.physicMaterial        unity-yaml
+*.physicsMaterial       unity-yaml
+*.physicsMaterial2D     unity-yaml
+
+# Exclude from GitHub language stats and default PR diffs
+Assets/Plugins/**           linguist-generated
+Packages/packages-lock.json linguist-generated
+
+# Unity binary assets
+*.bytes                 lfs
+*.cubemap               lfs
+*.unitypackage          lfs
+
+# 3D models (case-sensitive extensions)
+*.3dm                   lfs
+*.3ds                   lfs
+*.blend                 lfs
+*.c4d                   lfs
+*.collada               lfs
+*.dae                   lfs
+*.DAE                   lfs
+*.dxf                   lfs
+*.fbx                   lfs
+*.FBX                   lfs
+*.glb                   lfs
+*.GLB                   lfs
+*.gltf                  lfs
+*.GLTF                  lfs
+*.jas                   lfs
+*.lws                   lfs
+*.lxo                   lfs
+*.ma                    lfs
+*.max                   lfs
+*.mb                    lfs
+*.obj                   lfs
+*.OBJ                   lfs
+*.ply                   lfs
+*.skp                   lfs
+*.stl                   lfs
+*.STL                   lfs
+*.ztl                   lfs
+
+# Audio
+*.aif                   lfs
+*.AIF                   lfs
+*.aiff                  lfs
+*.AIFF                  lfs
+*.it                    lfs
+*.mod                   lfs
+*.mp3                   lfs
+*.MP3                   lfs
+*.ogg                   lfs
+*.OGG                   lfs
+*.s3m                   lfs
+*.wav                   lfs
+*.WAV                   lfs
+*.xm                    lfs
+
+# Video
+*.asf                   lfs
+*.avi                   lfs
+*.AVI                   lfs
+*.flv                   lfs
+*.mov                   lfs
+*.MOV                   lfs
+*.mp4                   lfs
+*.MP4                   lfs
+*.mpeg                  lfs
+*.mpg                   lfs
+*.ogv                   lfs
+*.wmv                   lfs
+*.WMV                   lfs
+
+# Images
+*.bmp                   lfs
+*.BMP                   lfs
+*.exr                   lfs
+*.EXR                   lfs
+*.gif                   lfs
+*.GIF                   lfs
+*.hdr                   lfs
+*.HDR                   lfs
+*.iff                   lfs
+*.jpeg                  lfs
+*.JPEG                  lfs
+*.jpg                   lfs
+*.JPG                   lfs
+*.pict                  lfs
+*.png                   lfs
+*.PNG                   lfs
+*.psd                   lfs
+*.PSD                   lfs
+*.tga                   lfs
+*.TGA                   lfs
+*.tif                   lfs
+*.TIF                   lfs
+*.tiff                  lfs
+*.TIFF                  lfs
+*.webp                  lfs
+*.WEBP                  lfs
+
+# Compressed Archives (includes UPM .tgz packages)
+*.7z                    lfs
+*.bz2                   lfs
+*.gz                    lfs
+*.rar                   lfs
+*.tar                   lfs
+*.tgz                   lfs
+*.zip                   lfs
+
+# Compiled Dynamic Libraries
+*.dll                   lfs
+*.dylib                 lfs
+*.so                    lfs
+
+# Fonts
+*.otf                   lfs
+*.OTF                   lfs
+*.ttf                   lfs
+*.TTF                   lfs
+
+# Executables / Installers
+*.apk                   lfs
+*.exe                   lfs
+
+# Documents
+*.pdf                   lfs
+
+# Misc binary
+*.a                     lfs
+*.reason                lfs
+*.rns                   lfs
+
+# Exceptions for binary .asset files (must stay after `*.asset unity-yaml`)
+LightingData.asset      binary
+NavMesh.asset           binary
+NavMesh-*.asset         binary
