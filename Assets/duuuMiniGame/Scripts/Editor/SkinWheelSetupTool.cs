@@ -93,7 +93,7 @@ namespace DuuuMiniGame.EditorTools
 
             var config = ScriptableObject.CreateInstance<SkinWheelConfig>();
             config.maxClockwiseStep = 2;
-            config.initialConfirmedSlotIndex = 0;
+            config.initialConfirmedSlotIndex = -1;
             config.slots = new SkinWheelSlotConfig[12];
 
             var skinDb = AssetDatabase.LoadAssetAtPath<CharacterSkinDatabase>(SkinDatabasePath);
@@ -101,8 +101,8 @@ namespace DuuuMiniGame.EditorTools
 
             for (int i = 0; i < 12; i++)
             {
-                // 索引 0 = 6点，顺时针递增：6, 7, 8, 9, 10, 11, 12, 1, 2, 3, 4, 5
-                int hour = ((6 + i - 1) % 12) + 1;
+                // 索引 0 = 12点，顺时针递增：12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11
+                int hour = i == 0 ? 12 : i;
                 var skin = skinDb != null && i < skinDb.Count ? skinDb.GetByIndex(i) : null;
 
                 var slot = new SkinWheelSlotConfig
@@ -196,15 +196,15 @@ namespace DuuuMiniGame.EditorTools
             wheelRt.sizeDelta = new Vector2(680f, 680f);
             wheelRt.anchoredPosition = new Vector2(0f, 25f);
 
-            // 12 个顺时针时钟头像槽位（索引 0 = 6点正下方 -90°，顺时针每步 -30°）
+            // 12 个顺时针时钟头像槽位（索引 0 = 12点正上方 +90°，顺时针每步 -30°）
             Sprite circleSprite = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/Knob.psd");
             var slotViews = new List<SkinWheelSlotView>();
             const float radius = 245f;
 
             for (int i = 0; i < 12; i++)
             {
-                int hour = ((6 + i - 1) % 12) + 1;
-                float angleDeg = -90f - i * 30f;
+                int hour = i == 0 ? 12 : i;
+                float angleDeg = 90f - i * 30f;
                 float rad = angleDeg * Mathf.Deg2Rad;
                 Vector2 pos = new Vector2(Mathf.Cos(rad) * radius, Mathf.Sin(rad) * radius);
 

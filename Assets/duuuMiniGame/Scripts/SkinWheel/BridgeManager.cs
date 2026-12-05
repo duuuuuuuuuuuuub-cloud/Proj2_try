@@ -12,8 +12,8 @@ namespace DuuuMiniGame.SkinWheel
         [Tooltip("中心 Island 物体的 Transform（用于自动判断桥从 Island 向外岛铺开的方向）")]
         public Transform islandCenter;
 
-        [Tooltip("切换新皮肤时是否隐藏之前已展开的其他桥（默认 false，保持已解锁的桥可见）")]
-        public bool hideOtherBridgesOnSwitch = false;
+        [Tooltip("切换新皮肤时是否反向收回之前已展开的其他桥")]
+        public bool hideOtherBridgesOnSwitch = true;
 
         [SerializeField]
         private List<BridgeRevealAnimator> bridges = new List<BridgeRevealAnimator>();
@@ -74,15 +74,37 @@ namespace DuuuMiniGame.SkinWheel
 
             if (hideOtherBridgesOnSwitch)
             {
-                foreach (var kv in _bridgeMap)
-                {
-                    if (kv.Value != null && kv.Value != target)
-                        kv.Value.HideImmediate();
-                }
+                HideAllRevealedBridgesAnimated(exceptBridgeName: bridgeObjectName);
             }
 
             target.Reveal(islandCenter);
             return true;
+        }
+
+        /// <summary>
+        /// 用 PrimeTween 非线性动画反向收回所有当前已展开的桥（可排除指定桥名）
+        /// </summary>
+        public void HideAllRevealedBridgesAnimated(string exceptBridgeName = null)
+        {
+            if (_bridgeMap.Count == 0)
+                RebuildRegistry();
+
+            foreach (var kv in _bridgeMap)
+            {
+                if (kv.Value == null)
+                    continue;
+
+                if (!string.IsNullOrEmpty(exceptBridgeName) &&
+                    string.Equals(kv.Key, exceptBridgeName, StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
+                if (kv.Value.IsRevealed || kv.Value.gameObject.activeSelf)
+                {
+                    kv.Value.HideAnimated(islandCenter);
+                }
+            }
         }
     }
 }

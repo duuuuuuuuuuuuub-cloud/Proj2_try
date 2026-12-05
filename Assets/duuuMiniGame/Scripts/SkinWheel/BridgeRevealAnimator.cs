@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using PrimeTween;
@@ -25,6 +26,13 @@ namespace DuuuMiniGame.SkinWheel
         [Min(0.05f)] public float cubeDuration = 0.35f;
         [Min(0f)] public float cubeStagger = 0.06f;
         public Ease cubeEase = Ease.OutBack;
+
+        [Header("反向收回动画（PrimeTween 非线性）")]
+        [Min(0.05f)] public float hideSegmentDuration = 0.45f;
+        public Ease hideSegmentEase = Ease.InCubic;
+        [Min(0.05f)] public float hideCubeDuration = 0.22f;
+        [Min(0f)] public float hideCubeStagger = 0.04f;
+        public Ease hideCubeEase = Ease.InBack;
 
         public bool IsRevealed { get; private set; }
 
@@ -226,6 +234,107 @@ namespace DuuuMiniGame.SkinWheel
 
                 _activeSequence.Chain(cubesSeq);
             }
+        }
+
+        /// <summary>
+        /// 反向收回并消失（PrimeTween 非线性缓动）：
+        /// 先将内部 Cube 从远到近弹性缩回，再将嵌套桥段从外岛向 Island 方向依次缩回并隐藏。
+        /// </summary>
+        public void HideAnimated(Transform islandCenter = null, Action onCompleted = null)
+        {
+            InitializeIfNeeded(islandCenter);
+
+            if (!gameObject.activeSelf && !IsRevealed)
+            {
+                onCompleted?.Invoke();
+                return;
+            }
+
+            StopActiveSequence();
+            IsRevealed = false;
+
+            _activeSequence = Sequence.Create();
+
+            // 阶段 1：内部 Cube 按离 Island 从远到近依次缩回消失
+            var activeCubes = _cubes.Where(c => c.transform != null && c.transform.gameObject.activeSelf).ToList();
+            if (activeCubes.Count > 0)
+            {
+                Sequence hideCubesSeq = Sequence.Create();
+                for (int i = activeCubes.Count - 1; i >= 0; i--)
+                {
+                    CubeSnapshot cube = activeCubes[i];
+                    int order = (activeCubes.Count - 1) - i;
+                    float delay = order * hideCubeStagger;
+
+                    hideCubesSeq.Group(
+                        Sequence.Create()
+                            .ChainDelay(delay)
+                            .Chain(Tween.Scale(
+                                cube.transform,
+                                cube.transform.localScale,
+                                Vector3.zero,
+                                hideCubeDuration,
+                                hideCubeEase))
+                            .ChainCallback(() =>
+                            {
+                                if (cube.transform == null) return;
+                                cube.transform.gameObject.SetActive(false);
+                                cube.transform.localScale = cube.origLocalScale;
+                            }));
+                }
+
+                _activeSequence.Chain(hideCubesSeq);
+            }
+
+            // 阶段 2：桥段按离 Island 从远到近（先嵌套子桥，最后主桥）反向缩回桥头并隐藏
+            for (int i = _segments.Count - 1; i >= 0; i--)
+            {
+                SegmentSnapshot seg = _segments[i];
+                if (seg.transform == null || !seg.transform.gameObject.activeSelf)
+                    continue;
+
+                float startT = EstimateSegmentProgress(seg);
+
+                _activeSequence.Chain(Tween.Custom(
+                    startT,
+                    0.001f,
+                    hideSegmentDuration * Mathf.Clamp01(startT),
+                    onValueChange: t =>
+                    {
+                        if (seg.transform != null)
+                            ApplySegmentProgress(seg, t);
+                    },
+                    ease: hideSegmentEase));
+
+                _activeSequence.ChainCallback(() =>
+                {
+                    if (seg.transform == null) return;
+                    seg.transform.gameObject.SetActive(false);
+                    seg.transform.localPosition = seg.origLocalPos;
+                    seg.transform.localScale = seg.origLocalScale;
+                });
+            }
+
+            _activeSequence.ChainCallback(() =>
+            {
+                gameObject.SetActive(false);
+                onCompleted?.Invoke();
+            });
+        }
+
+        private static float EstimateSegmentProgress(SegmentSnapshot seg)
+        {
+            float origAxis = seg.stretchAxis == 0 ? seg.origLocalScale.x
+                           : seg.stretchAxis == 1 ? seg.origLocalScale.y
+                           : seg.origLocalScale.z;
+            float currAxis = seg.stretchAxis == 0 ? seg.transform.localScale.x
+                           : seg.stretchAxis == 1 ? seg.transform.localScale.y
+                           : seg.transform.localScale.z;
+
+            if (Mathf.Abs(origAxis) < 0.0001f)
+                return 1f;
+
+            return Mathf.Clamp(currAxis / origAxis, 0.01f, 1f);
         }
 
         private void ApplySegmentProgress(SegmentSnapshot seg, float t)

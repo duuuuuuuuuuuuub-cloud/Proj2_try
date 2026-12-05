@@ -127,7 +127,7 @@ namespace DuuuMiniGame.SkinWheel
                 _scaleTween.Stop();
 
             Vector3 targetVec = Vector3.one * target;
-            if (!animate || !gameObject.activeInHierarchy)
+            if (!animate || !gameObject.activeInHierarchy || (transform.localScale - targetVec).sqrMagnitude < 0.00001f)
             {
                 transform.localScale = targetVec;
                 return;

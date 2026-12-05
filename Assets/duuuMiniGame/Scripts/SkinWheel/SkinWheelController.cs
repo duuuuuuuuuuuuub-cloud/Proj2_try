@@ -53,11 +53,20 @@ namespace DuuuMiniGame.SkinWheel
                 interactable.OnInteractRequested += OpenWheel;
             }
 
-            // 应用初始槽位对应的皮肤（若有配置）
-            var initialSlot = wheelConfig.GetSlot(_rules.ConfirmedSlotIndex);
-            if (initialSlot != null && !string.IsNullOrEmpty(initialSlot.skinId) && player != null)
+            // 应用开局默认皮肤（未选中任何轮盘槽位时用 defaultSkinId，否则用对应槽位皮肤）
+            if (player != null)
             {
-                player.SetSkin(initialSlot.skinId);
+                if (_rules.ConfirmedSlotIndex < 0)
+                {
+                    if (!string.IsNullOrEmpty(wheelConfig.defaultSkinId))
+                        player.SetSkin(wheelConfig.defaultSkinId);
+                }
+                else
+                {
+                    var initialSlot = wheelConfig.GetSlot(_rules.ConfirmedSlotIndex);
+                    if (initialSlot != null && !string.IsNullOrEmpty(initialSlot.skinId))
+                        player.SetSkin(initialSlot.skinId);
+                }
             }
         }
 
@@ -131,10 +140,13 @@ namespace DuuuMiniGame.SkinWheel
                     player.SetSkin(slot.skinId);
                 }
 
-                // 2. 触发对应桥的 PrimeTween 非线性铺开动画
-                if (bridgeManager != null && !string.IsNullOrEmpty(slot.bridgeObjectName))
+                // 2. 反向收回之前已展开的旧桥，并铺开新选皮肤对应的桥
+                if (bridgeManager != null)
                 {
-                    bridgeManager.RevealBridge(slot.bridgeObjectName);
+                    if (!string.IsNullOrEmpty(slot.bridgeObjectName))
+                        bridgeManager.RevealBridge(slot.bridgeObjectName);
+                    else
+                        bridgeManager.HideAllRevealedBridgesAnimated();
                 }
             });
         }

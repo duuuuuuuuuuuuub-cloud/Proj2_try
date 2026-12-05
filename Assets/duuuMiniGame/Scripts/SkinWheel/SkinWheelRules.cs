@@ -14,22 +14,25 @@ namespace DuuuMiniGame.SkinWheel
         public int ConfirmedSlotIndex { get; private set; }
         public int PendingSlotIndex { get; private set; }
 
-        public bool HasPendingChange => PendingSlotIndex != ConfirmedSlotIndex;
+        public bool HasPendingChange => PendingSlotIndex >= 0 && PendingSlotIndex != ConfirmedSlotIndex;
 
         public SkinWheelRules(int slotCount, int initialConfirmedIndex, int maxClockwiseStep)
         {
             SlotCount = Mathf.Max(1, slotCount);
             MaxClockwiseStep = Mathf.Clamp(maxClockwiseStep, 1, Mathf.Max(1, SlotCount - 1));
-            ConfirmedSlotIndex = NormalizeIndex(initialConfirmedIndex);
+            ConfirmedSlotIndex = initialConfirmedIndex < 0 ? -1 : NormalizeIndex(initialConfirmedIndex);
             PendingSlotIndex = ConfirmedSlotIndex;
         }
 
         /// <summary>
-        /// 计算从当前已确认槽位顺时针到达目标槽位的步数（0 ~ SlotCount-1）
+        /// 计算从当前已确认槽位顺时针到达目标槽位的步数（若尚未确认任何槽位，则以 -1 之前的起点计：索引 0 为第 1 步）
         /// </summary>
         public int GetClockwiseStepsFromConfirmed(int targetIndex)
         {
             int normalized = NormalizeIndex(targetIndex);
+            if (ConfirmedSlotIndex < 0)
+                return normalized + 1;
+
             return (normalized - ConfirmedSlotIndex + SlotCount) % SlotCount;
         }
 

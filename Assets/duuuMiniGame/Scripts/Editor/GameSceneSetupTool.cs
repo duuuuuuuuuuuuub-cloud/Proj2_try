@@ -274,8 +274,19 @@ namespace DuuuMiniGame.EditorTools
                     {
                         if (lowerName.Contains("water"))
                         {
-                            var box = Undo.AddComponent<BoxCollider>(go);
-                            box.isTrigger = true;
+                            // BoxCollider 不支持负缩放，负缩放水面改用 convex MeshCollider (Trigger)
+                            if (HasNegativeScale(go.transform))
+                            {
+                                var mc = Undo.AddComponent<MeshCollider>(go);
+                                mc.sharedMesh = meshFilter.sharedMesh;
+                                mc.convex = true;
+                                mc.isTrigger = true;
+                            }
+                            else
+                            {
+                                var box = Undo.AddComponent<BoxCollider>(go);
+                                box.isTrigger = true;
+                            }
                             addedWaterColliders++;
                         }
                         else
@@ -457,17 +468,39 @@ namespace DuuuMiniGame.EditorTools
             Debug.Log($"[GameSceneSetup] 已创建并应用 URP 2D Cutout (ZWrite On) 材质：{CutoutMaterialPath}");
         }
 
-        [MenuItem("Tools/duuuMiniGame/场景工具/6. 清理当前场景重复的碰撞器", priority = 25)]
+        [MenuItem("Tools/duuuMiniGame/场景工具/6. 清理当前场景重复与负缩放碰撞器", priority = 25)]
         public static void RemoveDuplicateCollidersInCurrentScene()
         {
             var activeScene = SceneManager.GetActiveScene();
             int removedCount = 0;
+            int fixedNegativeBoxCount = 0;
             int affectedObjects = 0;
 
             foreach (GameObject root in activeScene.GetRootGameObjects())
             {
                 foreach (Transform t in root.GetComponentsInChildren<Transform>(includeInactive: true))
                 {
+                    // 修复带负缩放的 BoxCollider（如 LowPolyWaterv2），替换为 convex MeshCollider 消除 Unity 警告
+                    if (HasNegativeScale(t))
+                    {
+                        var badBox = t.GetComponent<BoxCollider>();
+                        if (badBox != null)
+                        {
+                            bool wasTrigger = badBox.isTrigger;
+                            var mf = t.GetComponent<MeshFilter>();
+                            Undo.DestroyObjectImmediate(badBox);
+                            if (mf != null && mf.sharedMesh != null && t.GetComponent<MeshCollider>() == null)
+                            {
+                                var mc = Undo.AddComponent<MeshCollider>(t.gameObject);
+                                mc.sharedMesh = mf.sharedMesh;
+                                mc.convex = true;
+                                mc.isTrigger = wasTrigger;
+                            }
+                            fixedNegativeBoxCount++;
+                            affectedObjects++;
+                        }
+                    }
+
                     Collider[] colliders = t.GetComponents<Collider>();
                     if (colliders.Length <= 1)
                         continue;
@@ -536,12 +569,18 @@ namespace DuuuMiniGame.EditorTools
                 }
             }
 
-            if (removedCount > 0)
+            if (removedCount > 0 || fixedNegativeBoxCount > 0)
             {
                 EditorSceneManager.MarkSceneDirty(activeScene);
             }
 
-            Debug.Log($"[GameSceneSetup] 重复碰撞器清理完成：共从 {affectedObjects} 个物体上移除 {removedCount} 个重复碰撞器（支持 Ctrl+Z 撤销）。");
+            Debug.Log($"[GameSceneSetup] 碰撞器清理完成：移除重复碰撞器 {removedCount} 个，修复负缩放 BoxCollider {fixedNegativeBoxCount} 个（共影响 {affectedObjects} 个物体，支持 Ctrl+Z 撤销）。");
+        }
+
+        private static bool HasNegativeScale(Transform t)
+        {
+            Vector3 s = t.lossyScale;
+            return s.x < 0f || s.y < 0f || s.z < 0f;
         }
 
         private static void EnsureFolderExists(string folderPath)

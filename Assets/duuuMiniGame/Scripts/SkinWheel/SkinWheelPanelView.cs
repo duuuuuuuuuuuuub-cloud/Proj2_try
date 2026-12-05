@@ -18,7 +18,7 @@ namespace DuuuMiniGame.SkinWheel
         [SerializeField] private Button confirmButton;
         [SerializeField] private Button closeButton;
 
-        [Header("12 个时钟槽位（按顺时针顺序：索引 0 为 6 点方向）")]
+        [Header("12 个时钟槽位（按顺时针顺序：索引 0 为 12 点方向）")]
         [SerializeField] private List<SkinWheelSlotView> slotViews = new List<SkinWheelSlotView>();
 
         [Header("中心掉落物图标尺寸")]
@@ -120,10 +120,11 @@ namespace DuuuMiniGame.SkinWheel
             }
 
             _panelSequence = Sequence.Create();
-            if (canvasGroup != null)
+            if (canvasGroup != null && Mathf.Abs(canvasGroup.alpha) > 0.001f)
                 _panelSequence.Group(Tween.Alpha(canvasGroup, canvasGroup.alpha, 0f, closeDuration, Ease.InQuad));
-            if (wheelRoot != null)
-                _panelSequence.Group(Tween.Scale(wheelRoot, wheelRoot.localScale, Vector3.one * 0.78f, closeDuration, Ease.InBack));
+            Vector3 closeScale = Vector3.one * 0.78f;
+            if (wheelRoot != null && (wheelRoot.localScale - closeScale).sqrMagnitude > 0.00001f)
+                _panelSequence.Group(Tween.Scale(wheelRoot, wheelRoot.localScale, closeScale, closeDuration, Ease.InBack));
 
             _panelSequence.ChainCallback(() =>
             {
