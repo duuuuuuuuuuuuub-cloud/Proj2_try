@@ -1,63 +1,96 @@
-using System.Collections;
-using System.Collections.Generic;
+using DuuuMiniGame.Skin;
 using UnityEngine;
 
 public class Player : MonoBehaviour
 {
-    [Header("ÒÆ¶¯ÉèÖÃ")]
-    public float moveSpeed = 5f;       // ÒÆ¶¯ËÙ¶È
-    public float smoothTime = 0.1f;    // ËÙ¶ÈÆ½»¬Ê±¼ä£¨ÈÃÆğ²½ºÍÍ£Ö¹¸ü×ÔÈ»£©
+    [Header("ç§»åŠ¨è®¾ç½®")]
+    public float moveSpeed = 5f;       // ç§»åŠ¨é€Ÿåº¦
+    public float smoothTime = 0.1f;    // é€Ÿåº¦å¹³æ»‘æ—¶é—´ï¼ˆè®©èµ·æ­¥å’Œåœæ­¢æ›´è‡ªç„¶ï¼‰
+
+    [Header("æ¢è‚¤è°ƒè¯•å¿«æ·é”®ï¼ˆå¯é€‰ï¼‰")]
+    public bool enableDebugSkinHotkeys = true;
+    public KeyCode previousSkinKey = KeyCode.Q;
+    public KeyCode nextSkinKey = KeyCode.E;
 
     private Rigidbody rb;
     private Animator animator;
     private SpriteRenderer spriteRenderer;
+    private PlayerSpriteAnimator spriteAnimator;
 
-    private Vector3 currentVelocity;   // µ±Ç°ÒÆ¶¯ËÙ¶È
-    private Vector3 targetVelocity;    // Ä¿±êÒÆ¶¯ËÙ¶È
+    private Vector3 currentVelocity;   // å½“å‰ç§»åŠ¨é€Ÿåº¦
+    private Vector3 targetVelocity;    // ç›®æ ‡ç§»åŠ¨é€Ÿåº¦
+    private Vector3 velocitySmoothRef; // SmoothDamp å†…éƒ¨é€Ÿåº¦ç¼“å­˜
 
     void Start()
     {
         rb = GetComponent<Rigidbody>();
         animator = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();
+        spriteAnimator = GetComponent<PlayerSpriteAnimator>();
     }
 
     void Update()
     {
-        // 1. »ñÈ¡ÊäÈë£¨Ë®Æ½Îª×óÓÒ XÖá£¬´¹Ö±ÎªÇ°ºó ZÖá£©
+        // 1. è·å–è¾“å…¥ï¼ˆæ°´å¹³ä¸ºå·¦å³ Xè½´ï¼Œå‚ç›´ä¸ºå‰å Zè½´ï¼‰
         float inputX = Input.GetAxisRaw("Horizontal");
         float inputZ = Input.GetAxisRaw("Vertical");
 
-        // 2. ¹¹½¨3D¿Õ¼äÖĞµÄÒÆ¶¯ÏòÁ¿
+        // 2. æ„å»º3Dç©ºé—´ä¸­çš„ç§»åŠ¨å‘é‡
         Vector3 inputDir = new Vector3(inputX, 0f, inputZ).normalized;
         targetVelocity = inputDir * moveSpeed;
 
-        // 3. ¿ØÖÆ½ÇÉ«×óÓÒ·­×ª£¨Sprite·­×ª£©
-        // Èç¹ûÍù×ó×ß£¬·­×ªÍ¼Æ¬£»ÍùÓÒ×ß£¬»Ö¸´Õı³£
+        // 3. æ§åˆ¶è§’è‰²å·¦å³ç¿»è½¬ï¼ˆSpriteç¿»è½¬ï¼‰
+        // å¦‚æœå¾€å·¦èµ°ï¼Œç¿»è½¬å›¾ç‰‡ï¼›å¾€å³èµ°ï¼Œæ¢å¤æ­£å¸¸
         if (inputX > 0.01f)
         {
-            spriteRenderer.flipX = false; // ¼ÙÉèÔ­Í¼Ãæ³¯ÓÒ
+            spriteRenderer.flipX = false; // å‡è®¾åŸå›¾é¢æœå³
         }
         else if (inputX < -0.01f)
         {
             spriteRenderer.flipX = true;
         }
 
-        // 4. ¸üĞÂ¶¯»­²ÎÊı
-        // »ñÈ¡µ±Ç°ÕæÊµµÄÒÆ¶¯ËÙ¶È´óĞ¡£¬´«¸øAnimator
+        // 4. æ›´æ–°åŠ¨ç”»ï¼ˆä¼˜å…ˆä½¿ç”¨æ–¹æ¡ˆ A çš„ PlayerSpriteAnimatorï¼‰
         float currentSpeed = new Vector3(rb.velocity.x, 0f, rb.velocity.z).magnitude;
-        animator.SetFloat("Speed", currentSpeed);
+        if (spriteAnimator != null)
+        {
+            spriteAnimator.SetMoveSpeed(currentSpeed, moveSpeed);
+        }
+        else if (animator != null && animator.enabled)
+        {
+            animator.SetFloat("Speed", currentSpeed);
+        }
 
-        // £¨¿ÉÑ¡£©µ÷Õû¶¯»­²¥·ÅËÙ¶È£¬ÈÃÅÜ¶¯¶¯×÷ºÍÊµ¼ÊÒÆ¶¯ËÙ¶ÈÆ¥Åä
-        // animator.speed = Mathf.Clamp(currentSpeed / moveSpeed, 0.5f, 1.5f);
+        // 5. å¯é€‰ï¼šè°ƒè¯•å¿«æ·é”®åˆ‡æ¢çš®è‚¤
+        if (enableDebugSkinHotkeys && spriteAnimator != null)
+        {
+            if (Input.GetKeyDown(previousSkinKey))
+                spriteAnimator.PreviousSkin();
+            else if (Input.GetKeyDown(nextSkinKey))
+                spriteAnimator.NextSkin();
+        }
     }
 
     void FixedUpdate()
     {
-        // 5. ÎïÀíÒÆ¶¯£¨Ê¹ÓÃ SmoothDamp ÈÃ¼ÓËÙ¶È¸üÆ½»¬£©
-        currentVelocity = Vector3.SmoothDamp(currentVelocity, targetVelocity, ref currentVelocity, smoothTime);
+        // 6. ç‰©ç†ç§»åŠ¨ï¼ˆä½¿ç”¨ SmoothDamp è®©åŠ é€Ÿåº¦æ›´å¹³æ»‘ï¼‰
+        currentVelocity = Vector3.SmoothDamp(currentVelocity, targetVelocity, ref velocitySmoothRef, smoothTime);
 
-        // ±£Áô Y ÖáÔ­ÓĞµÄËÙ¶È£¨±ÈÈçÖØÁ¦ÏÂÂä£©£¬Ö»ĞŞ¸ÄË®Æ½ÒÆ¶¯ (X, Z)
+        // ä¿ç•™ Y è½´åŸæœ‰çš„é€Ÿåº¦ï¼ˆæ¯”å¦‚é‡åŠ›ä¸‹è½ï¼‰ï¼Œåªä¿®æ”¹æ°´å¹³ç§»åŠ¨ (X, Z)
         rb.velocity = new Vector3(currentVelocity.x, rb.velocity.y, currentVelocity.z);
+    }
+
+    /// <summary>æŒ‰çš®è‚¤ç´¢å¼•åˆ‡æ¢è§’è‰²çš®è‚¤</summary>
+    public void SetSkin(int skinIndex)
+    {
+        if (spriteAnimator != null)
+            spriteAnimator.SetSkin(skinIndex);
+    }
+
+    /// <summary>æŒ‰çš®è‚¤ IDï¼ˆå¦‚ "1(1)", "5"ï¼‰åˆ‡æ¢è§’è‰²çš®è‚¤</summary>
+    public void SetSkin(string skinId)
+    {
+        if (spriteAnimator != null)
+            spriteAnimator.SetSkin(skinId);
     }
 }
