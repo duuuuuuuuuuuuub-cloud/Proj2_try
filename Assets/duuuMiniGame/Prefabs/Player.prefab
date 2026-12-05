@@ -88,7 +88,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -205,3 +205,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   moveSpeed: 5
   smoothTime: 0
+  moveRelativeToCamera: 1
+  jumpKey: 32
+  jumpHeight: 2
+  fallGravityMultiplier: 2
+  coyoteTime: 0.1
+  jumpBufferTime: 0.12
+  groundLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  groundCheckRadius: 0.35
+  groundCheckYOffset: 0.05
+  enableDebugSkinHotkeys: 1
+  previousSkinKey: 91
+  nextSkinKey: 93

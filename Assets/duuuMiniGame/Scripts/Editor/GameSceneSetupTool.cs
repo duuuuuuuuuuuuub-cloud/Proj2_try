@@ -23,7 +23,11 @@ namespace DuuuMiniGame.EditorTools
         private const string BridgeFbxPath = "Assets/Plugins/Low Poly Floating Islands/bridge-woodenlow-poly/source/SM_Wooden_Bridge_01.fbx";
         private const string MagmaPrefabPath = "Assets/duuuMiniGame/Prefabs/Scene Prefabs/magma_scene.prefab";
         private const string ScenePrefabsFolder = "Assets/duuuMiniGame/Prefabs/Scene Prefabs";
+        private const string PlayerPrefabPath = "Assets/duuuMiniGame/Prefabs/Player.prefab";
         private const string EnvironmentImagesFolder = "Assets/duuuMiniGame/Art/Images/environment";
+        private const string CutoutShaderName = "duuuMiniGame/URP/Sprite Cutout (ZWrite On)";
+        private const string CutoutMaterialFolder = "Assets/duuuMiniGame/Art/Materials";
+        private const string CutoutMaterialPath = CutoutMaterialFolder + "/M_SpriteCutout_URP.mat";
 
         private static readonly string[] CollectibleKeywords = { "gold", "crystal", "boneknife", "brain", "coin", "collect", "item" };
         private static readonly string[] ObstacleSpriteKeywords = { "tree", "tentacle", "rock", "pillar", "cactus", "trunk", "ufo", "hand" };
@@ -383,6 +387,89 @@ namespace DuuuMiniGame.EditorTools
 
             EditorSceneManager.MarkSceneDirty(activeScene);
             Debug.Log($"[GameSceneSetup] 已在 \"{camHost.name}\" 上配置 DontStarveCameraController（Q/E 每次平滑旋转 45°）。");
+        }
+
+        [MenuItem("Tools/duuuMiniGame/场景工具/5. 创建并应用 URP 2D Cutout (ZWrite On) 材质到 Player", priority = 24)]
+        public static void CreateAndApplySpriteCutoutMaterial()
+        {
+            Shader shader = Shader.Find(CutoutShaderName);
+            if (shader == null)
+            {
+                Debug.LogError($"[GameSceneSetup] 未找到 Shader \"{CutoutShaderName}\"，请确认 SpriteCutout_URP.shader 已成功编译。");
+                return;
+            }
+
+            EnsureFolderExists(CutoutMaterialFolder);
+
+            Material mat = AssetDatabase.LoadAssetAtPath<Material>(CutoutMaterialPath);
+            if (mat == null)
+            {
+                mat = new Material(shader);
+                mat.SetColor("_Color", Color.white);
+                mat.SetFloat("_Cutoff", 0.5f);
+                AssetDatabase.CreateAsset(mat, CutoutMaterialPath);
+            }
+            else if (mat.shader != shader)
+            {
+                mat.shader = shader;
+                EditorUtility.SetDirty(mat);
+            }
+
+            // 1. 应用到 Player.prefab
+            if (!string.IsNullOrEmpty(AssetDatabase.AssetPathToGUID(PlayerPrefabPath)))
+            {
+                GameObject prefabRoot = PrefabUtility.LoadPrefabContents(PlayerPrefabPath);
+                if (prefabRoot != null)
+                {
+                    try
+                    {
+                        var sr = prefabRoot.GetComponent<SpriteRenderer>();
+                        if (sr != null)
+                        {
+                            sr.sharedMaterial = mat;
+                            PrefabUtility.SaveAsPrefabAsset(prefabRoot, PlayerPrefabPath);
+                        }
+                    }
+                    finally
+                    {
+                        PrefabUtility.UnloadPrefabContents(prefabRoot);
+                    }
+                }
+            }
+
+            // 2. 同步应用到当前场景中的 Player 实例
+            var player = UnityEngine.Object.FindObjectOfType<Player>();
+            if (player != null)
+            {
+                var sr = player.GetComponent<SpriteRenderer>();
+                if (sr != null)
+                {
+                    Undo.RecordObject(sr, "Assign Sprite Cutout Material");
+                    sr.sharedMaterial = mat;
+                    EditorUtility.SetDirty(sr);
+                }
+            }
+
+            AssetDatabase.SaveAssets();
+            EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+            EditorGUIUtility.PingObject(mat);
+            Debug.Log($"[GameSceneSetup] 已创建并应用 URP 2D Cutout (ZWrite On) 材质：{CutoutMaterialPath}");
+        }
+
+        private static void EnsureFolderExists(string folderPath)
+        {
+            if (AssetDatabase.IsValidFolder(folderPath))
+                return;
+
+            string[] parts = folderPath.Split('/');
+            string current = parts[0];
+            for (int i = 1; i < parts.Length; i++)
+            {
+                string next = $"{current}/{parts[i]}";
+                if (!AssetDatabase.IsValidFolder(next))
+                    AssetDatabase.CreateFolder(current, parts[i]);
+                current = next;
+            }
         }
 
         private static int CompensatePrefabs(Dictionary<string, Vector3> spriteDeltaMap)
