@@ -26,6 +26,7 @@ public class Player : MonoBehaviour
     public KeyCode nextSkinKey = KeyCode.RightBracket;     // ] 键
 
     public bool IsGrounded { get; private set; }
+    public bool InputEnabled { get; private set; } = true;
 
     private Rigidbody rb;
     private Collider playerCollider;
@@ -52,6 +53,14 @@ public class Player : MonoBehaviour
 
     void Update()
     {
+        if (!InputEnabled)
+        {
+            targetVelocity = Vector3.zero;
+            if (spriteAnimator != null)
+                spriteAnimator.SetMoveSpeed(0f, moveSpeed);
+            return;
+        }
+
         // 1. 获取输入（水平为左右，垂直为前后）
         float inputX = Input.GetAxisRaw("Horizontal");
         float inputZ = Input.GetAxisRaw("Vertical");
@@ -193,6 +202,25 @@ public class Player : MonoBehaviour
     {
         Gizmos.color = IsGrounded ? Color.green : Color.red;
         Gizmos.DrawWireSphere(GetGroundCheckPosition(), groundCheckRadius);
+    }
+
+    /// <summary>启用或禁用玩家输入控制（打开 UI 时调用）</summary>
+    public void SetInputEnabled(bool enabled)
+    {
+        InputEnabled = enabled;
+        if (!enabled)
+        {
+            targetVelocity = Vector3.zero;
+            currentVelocity = Vector3.zero;
+            velocitySmoothRef = Vector3.zero;
+            jumpBufferTimer = 0f;
+
+            if (rb != null)
+                rb.velocity = new Vector3(0f, rb.velocity.y, 0f);
+
+            if (spriteAnimator != null)
+                spriteAnimator.SetMoveSpeed(0f, moveSpeed);
+        }
     }
 
     /// <summary>按皮肤索引切换角色皮肤</summary>

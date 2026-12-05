@@ -35,6 +35,7 @@ namespace DuuuMiniGame.CameraSystem
 
         public float CurrentYaw => _currentYaw;
         public float TargetYaw => _targetYaw;
+        public bool InputEnabled { get; set; } = true;
 
         private float _currentYaw;
         private float _targetYaw;
@@ -72,6 +73,9 @@ namespace DuuuMiniGame.CameraSystem
 
         private void Update()
         {
+            if (!InputEnabled)
+                return;
+
             if (Input.GetKeyDown(rotateLeftKey))
             {
                 _targetYaw += stepAngle;
