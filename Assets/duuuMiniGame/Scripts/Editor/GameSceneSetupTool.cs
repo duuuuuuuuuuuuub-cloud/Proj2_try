@@ -40,6 +40,7 @@ namespace DuuuMiniGame.EditorTools
         {
             FixEnvironmentSpritePivotsAndCompensate();
             FixCollidersInCurrentScene();
+            RemoveDuplicateCollidersInCurrentScene();
             AddBillboardsToAllSprites();
             SetupDontStarveCamera();
             EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
@@ -454,6 +455,93 @@ namespace DuuuMiniGame.EditorTools
             EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
             EditorGUIUtility.PingObject(mat);
             Debug.Log($"[GameSceneSetup] 已创建并应用 URP 2D Cutout (ZWrite On) 材质：{CutoutMaterialPath}");
+        }
+
+        [MenuItem("Tools/duuuMiniGame/场景工具/6. 清理当前场景重复的碰撞器", priority = 25)]
+        public static void RemoveDuplicateCollidersInCurrentScene()
+        {
+            var activeScene = SceneManager.GetActiveScene();
+            int removedCount = 0;
+            int affectedObjects = 0;
+
+            foreach (GameObject root in activeScene.GetRootGameObjects())
+            {
+                foreach (Transform t in root.GetComponentsInChildren<Transform>(includeInactive: true))
+                {
+                    Collider[] colliders = t.GetComponents<Collider>();
+                    if (colliders.Length <= 1)
+                        continue;
+
+                    // 按碰撞器类型分组（如多个 MeshCollider、多个 BoxCollider 等）
+                    var byType = colliders.GroupBy(c => c.GetType());
+                    bool objectCleaned = false;
+
+                    foreach (var group in byType)
+                    {
+                        var list = group.ToList();
+                        if (list.Count <= 1)
+                            continue;
+
+                        // 优先保留 Prefab / FBX 原生自带的碰撞器，优先删除场景中叠加添加的重复覆盖项
+                        list.Sort((a, b) =>
+                        {
+                            bool aAdded = PrefabUtility.IsAddedComponentOverride(a);
+                            bool bAdded = PrefabUtility.IsAddedComponentOverride(b);
+                            return aAdded.CompareTo(bAdded); // false(原生) 排前面，true(覆盖新增) 排后面
+                        });
+
+                        // 对 MeshCollider 仅去重相同 sharedMesh 的项；其他基础碰撞体若为新增覆盖或完全重复则只保留第一个
+                        var keptMeshes = new HashSet<Mesh>();
+                        bool keptNonMesh = false;
+
+                        for (int i = 0; i < list.Count; i++)
+                        {
+                            Collider col = list[i];
+                            bool isDuplicate = false;
+
+                            if (col is MeshCollider mc)
+                            {
+                                if (keptMeshes.Contains(mc.sharedMesh))
+                                {
+                                    isDuplicate = true;
+                                }
+                                else
+                                {
+                                    keptMeshes.Add(mc.sharedMesh);
+                                }
+                            }
+                            else
+                            {
+                                if (keptNonMesh && PrefabUtility.IsAddedComponentOverride(col))
+                                {
+                                    isDuplicate = true;
+                                }
+                                else if (!keptNonMesh)
+                                {
+                                    keptNonMesh = true;
+                                }
+                            }
+
+                            if (isDuplicate)
+                            {
+                                Undo.DestroyObjectImmediate(col);
+                                removedCount++;
+                                objectCleaned = true;
+                            }
+                        }
+                    }
+
+                    if (objectCleaned)
+                        affectedObjects++;
+                }
+            }
+
+            if (removedCount > 0)
+            {
+                EditorSceneManager.MarkSceneDirty(activeScene);
+            }
+
+            Debug.Log($"[GameSceneSetup] 重复碰撞器清理完成：共从 {affectedObjects} 个物体上移除 {removedCount} 个重复碰撞器（支持 Ctrl+Z 撤销）。");
         }
 
         private static void EnsureFolderExists(string folderPath)

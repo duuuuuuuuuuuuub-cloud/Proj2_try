@@ -626,6 +626,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: -0.04
       objectReference: {fileID: 0}
+    - target: {fileID: 2278115824557489884, guid: 13af7c05563875b48a255bd456235e08, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2373780122511769184, guid: 13af7c05563875b48a255bd456235e08, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -633,6 +637,10 @@ PrefabInstance:
     - target: {fileID: 2451061252678801557, guid: 13af7c05563875b48a255bd456235e08, type: 3}
       propertyPath: m_Name
       value: Island
+      objectReference: {fileID: 0}
+    - target: {fileID: 2451061252678801557, guid: 13af7c05563875b48a255bd456235e08, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2486997135937869828, guid: 13af7c05563875b48a255bd456235e08, type: 3}
       propertyPath: m_IsActive
@@ -938,6 +946,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5316355460655091762, guid: 13af7c05563875b48a255bd456235e08, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5337628244472200628, guid: 13af7c05563875b48a255bd456235e08, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -957,6 +969,10 @@ PrefabInstance:
     - target: {fileID: 5629335694102537795, guid: 13af7c05563875b48a255bd456235e08, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5631591850127149252, guid: 13af7c05563875b48a255bd456235e08, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5639334817834589359, guid: 13af7c05563875b48a255bd456235e08, type: 3}
       propertyPath: m_LocalPosition.x
