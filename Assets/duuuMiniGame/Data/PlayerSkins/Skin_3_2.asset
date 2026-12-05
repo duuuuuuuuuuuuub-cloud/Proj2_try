@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9fe0325964480f44284b28e884de42ca, type: 3}
+  m_Name: Skin_3_2
+  m_EditorClassIdentifier: 
+  skinId: 3(2)
+  displayName: Skin 3(2)
+  idleFrames:
+  - {fileID: 420859815, guid: ac033dda51b92574ba7e50cd3751fa2b, type: 3}
+  - {fileID: -1094271395, guid: ac033dda51b92574ba7e50cd3751fa2b, type: 3}
+  - {fileID: -466372055, guid: ac033dda51b92574ba7e50cd3751fa2b, type: 3}
+  - {fileID: 79530024, guid: ac033dda51b92574ba7e50cd3751fa2b, type: 3}
+  runFrames:
+  - {fileID: -876336730, guid: 673d0b118d001864f94d370f677ec5d6, type: 3}
+  - {fileID: -1174461867, guid: 673d0b118d001864f94d370f677ec5d6, type: 3}
+  - {fileID: 1786015336, guid: 673d0b118d001864f94d370f677ec5d6, type: 3}
+  - {fileID: 1968509882, guid: 673d0b118d001864f94d370f677ec5d6, type: 3}
+  overrideAnimationSpeed: 0
+  customIdleFps: 6
+  customRunFps: 10

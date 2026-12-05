@@ -7,12 +7,27 @@ public class Player : MonoBehaviour
     public float moveSpeed = 5f;       // 移动速度
     public float smoothTime = 0.1f;    // 速度平滑时间（让起步和停止更自然）
 
+    [Header("跳跃设置")]
+    public KeyCode jumpKey = KeyCode.Space;
+    [Min(0.1f)] public float jumpHeight = 2f;          // 跳跃高度（米）
+    [Min(1f)] public float fallGravityMultiplier = 2f; // 下落重力倍率（减少漂浮感）
+    [Min(0f)] public float coyoteTime = 0.1f;          // 离地缓冲时间（边缘起跳更顺手）
+    [Min(0f)] public float jumpBufferTime = 0.12f;     // 预输入缓冲时间（落地前按空格也能跳）
+
+    [Header("地面检测")]
+    public LayerMask groundLayers = ~0;                // 默认检测所有层（代码内自动忽略自身碰撞体）
+    [Min(0.05f)] public float groundCheckRadius = 0.35f;
+    public float groundCheckYOffset = 0.05f;
+
     [Header("换肤调试快捷键（可选）")]
     public bool enableDebugSkinHotkeys = true;
-    public KeyCode previousSkinKey = KeyCode.Q;
-    public KeyCode nextSkinKey = KeyCode.E;
+    public KeyCode previousSkinKey = KeyCode.LeftBracket;  // [ 键，避免与 Q/E 旋转视角冲突
+    public KeyCode nextSkinKey = KeyCode.RightBracket;     // ] 键
+
+    public bool IsGrounded { get; private set; }
 
     private Rigidbody rb;
+    private Collider playerCollider;
     private Animator animator;
     private SpriteRenderer spriteRenderer;
     private PlayerSpriteAnimator spriteAnimator;
@@ -21,9 +36,14 @@ public class Player : MonoBehaviour
     private Vector3 targetVelocity;    // 目标移动速度
     private Vector3 velocitySmoothRef; // SmoothDamp 内部速度缓存
 
+    private float coyoteTimer;
+    private float jumpBufferTimer;
+    private readonly Collider[] groundHits = new Collider[8];
+
     void Start()
     {
         rb = GetComponent<Rigidbody>();
+        playerCollider = GetComponent<Collider>();
         animator = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();
         spriteAnimator = GetComponent<PlayerSpriteAnimator>();
@@ -39,8 +59,17 @@ public class Player : MonoBehaviour
         Vector3 inputDir = new Vector3(inputX, 0f, inputZ).normalized;
         targetVelocity = inputDir * moveSpeed;
 
-        // 3. 控制角色左右翻转（Sprite翻转）
-        // 如果往左走，翻转图片；往右走，恢复正常
+        // 3. 记录空格跳跃预输入
+        if (Input.GetKeyDown(jumpKey))
+        {
+            jumpBufferTimer = jumpBufferTime;
+        }
+        else if (jumpBufferTimer > 0f)
+        {
+            jumpBufferTimer -= Time.deltaTime;
+        }
+
+        // 4. 控制角色左右翻转（Sprite翻转）
         if (inputX > 0.01f)
         {
             spriteRenderer.flipX = false; // 假设原图面朝右
@@ -50,7 +79,7 @@ public class Player : MonoBehaviour
             spriteRenderer.flipX = true;
         }
 
-        // 4. 更新动画（优先使用方案 A 的 PlayerSpriteAnimator）
+        // 5. 更新动画（优先使用方案 A 的 PlayerSpriteAnimator）
         float currentSpeed = new Vector3(rb.velocity.x, 0f, rb.velocity.z).magnitude;
         if (spriteAnimator != null)
         {
@@ -61,7 +90,7 @@ public class Player : MonoBehaviour
             animator.SetFloat("Speed", currentSpeed);
         }
 
-        // 5. 可选：调试快捷键切换皮肤
+        // 6. 可选：调试快捷键切换皮肤
         if (enableDebugSkinHotkeys && spriteAnimator != null)
         {
             if (Input.GetKeyDown(previousSkinKey))
@@ -73,11 +102,74 @@ public class Player : MonoBehaviour
 
     void FixedUpdate()
     {
-        // 6. 物理移动（使用 SmoothDamp 让加速度更平滑）
-        currentVelocity = Vector3.SmoothDamp(currentVelocity, targetVelocity, ref velocitySmoothRef, smoothTime);
+        // 1. 更新地面检测与土狼时间
+        IsGrounded = CheckGrounded();
+        if (IsGrounded && rb.velocity.y <= 0.1f)
+        {
+            coyoteTimer = coyoteTime;
+        }
+        else if (coyoteTimer > 0f)
+        {
+            coyoteTimer -= Time.fixedDeltaTime;
+        }
 
-        // 保留 Y 轴原有的速度（比如重力下落），只修改水平移动 (X, Z)
-        rb.velocity = new Vector3(currentVelocity.x, rb.velocity.y, currentVelocity.z);
+        // 2. 物理水平移动（使用 SmoothDamp 让加速度更平滑）
+        currentVelocity = Vector3.SmoothDamp(currentVelocity, targetVelocity, ref velocitySmoothRef, smoothTime);
+        float verticalVelocity = rb.velocity.y;
+
+        // 3. 触发跳跃
+        if (jumpBufferTimer > 0f && coyoteTimer > 0f)
+        {
+            float gravity = Mathf.Abs(Physics.gravity.y);
+            verticalVelocity = Mathf.Sqrt(2f * gravity * jumpHeight);
+            jumpBufferTimer = 0f;
+            coyoteTimer = 0f;
+            IsGrounded = false;
+        }
+        else if (verticalVelocity < 0f && fallGravityMultiplier > 1f)
+        {
+            // 下落加速，优化跳跃手感
+            verticalVelocity += Physics.gravity.y * (fallGravityMultiplier - 1f) * Time.fixedDeltaTime;
+        }
+
+        rb.velocity = new Vector3(currentVelocity.x, verticalVelocity, currentVelocity.z);
+    }
+
+    private bool CheckGrounded()
+    {
+        Vector3 checkPos = GetGroundCheckPosition();
+        int hitCount = Physics.OverlapSphereNonAlloc(
+            checkPos,
+            groundCheckRadius,
+            groundHits,
+            groundLayers,
+            QueryTriggerInteraction.Ignore);
+
+        for (int i = 0; i < hitCount; i++)
+        {
+            Collider hit = groundHits[i];
+            if (hit != null && !hit.transform.IsChildOf(transform))
+                return true;
+        }
+
+        return false;
+    }
+
+    private Vector3 GetGroundCheckPosition()
+    {
+        if (playerCollider != null)
+        {
+            Bounds b = playerCollider.bounds;
+            return new Vector3(b.center.x, b.min.y + groundCheckYOffset, b.center.z);
+        }
+
+        return transform.position + Vector3.up * groundCheckYOffset;
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = IsGrounded ? Color.green : Color.red;
+        Gizmos.DrawWireSphere(GetGroundCheckPosition(), groundCheckRadius);
     }
 
     /// <summary>按皮肤索引切换角色皮肤</summary>
