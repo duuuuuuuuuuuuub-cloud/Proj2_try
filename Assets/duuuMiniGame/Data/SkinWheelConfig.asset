@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d6a4460c936dc94cb5ffc4ede3420ad, type: 3}
+  m_Name: SkinWheelConfig
+  m_EditorClassIdentifier: 
+  slots:
+  - clockHour: 6
+    skinId: 1(1)
+    avatarIcon: {fileID: 947877530, guid: 47cdf90eff28bb646b6efb86ad9583ac, type: 3}
+    islandDropIcons: []
+    bridgeObjectName: Bridge_01
+  - clockHour: 7
+    skinId: 1(2)
+    avatarIcon: {fileID: -1616166270, guid: 395182e2b5f613c4dbda972dffe01a30, type: 3}
+    islandDropIcons: []
+    bridgeObjectName: Bridge_01 (1)
+  - clockHour: 8
+    skinId: 2
+    avatarIcon: {fileID: -767752165, guid: ebd441002e433b64b8a9a5ccd8c545ac, type: 3}
+    islandDropIcons: []
+    bridgeObjectName: Bridge_01 (2)
+  - clockHour: 9
+    skinId: 3(1)
+    avatarIcon: {fileID: 1184504086, guid: 179ae0686d1189e47b3ec187712c5197, type: 3}
+    islandDropIcons: []
+    bridgeObjectName: Bridge_01 (3)
+  - clockHour: 10
+    skinId: 3(2)
+    avatarIcon: {fileID: 420859815, guid: ac033dda51b92574ba7e50cd3751fa2b, type: 3}
+    islandDropIcons: []
+    bridgeObjectName: Bridge_01 (4)
+  - clockHour: 11
+    skinId: 4
+    avatarIcon: {fileID: 51985427, guid: 573276baeba55074dad4e1c7565be1e5, type: 3}
+    islandDropIcons: []
+    bridgeObjectName: Bridge_01 (5)
+  - clockHour: 12
+    skinId: 5
+    avatarIcon: {fileID: 245010691, guid: 5761e8bf2ced4cb48a4f0f2bcda5c089, type: 3}
+    islandDropIcons: []
+    bridgeObjectName: Bridge_01 (6)
+  - clockHour: 1
+    skinId: 6
+    avatarIcon: {fileID: -334558628, guid: 865ed024492a6264a95be7f3b8bed491, type: 3}
+    islandDropIcons: []
+    bridgeObjectName: Bridge_01 (7)
+  - clockHour: 2
+    skinId: 7(1)
+    avatarIcon: {fileID: -1249825815, guid: 762b3818b653f97469b8bd9e49759b10, type: 3}
+    islandDropIcons: []
+    bridgeObjectName: 
+  - clockHour: 3
+    skinId: 7(2)
+    avatarIcon: {fileID: -998750296, guid: ab3428587cb831e4183d986a2b6b3668, type: 3}
+    islandDropIcons: []
+    bridgeObjectName: 
+  - clockHour: 4
+    skinId: 8
+    avatarIcon: {fileID: -205100701, guid: bdc219b3d59eedf49b02f0f1725009c1, type: 3}
+    islandDropIcons: []
+    bridgeObjectName: 
+  - clockHour: 5
+    skinId: 9(1)
+    avatarIcon: {fileID: 1820124260, guid: e15d19598db06164b904088ee32e2a6c, type: 3}
+    islandDropIcons: []
+    bridgeObjectName: 
+  maxClockwiseStep: 2
+  initialConfirmedSlotIndex: 0
