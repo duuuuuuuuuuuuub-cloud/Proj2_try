@@ -6,6 +6,7 @@ public class Player : MonoBehaviour
     [Header("移动设置")]
     public float moveSpeed = 5f;       // 移动速度
     public float smoothTime = 0.1f;    // 速度平滑时间（让起步和停止更自然）
+    public bool moveRelativeToCamera = true; // 跟随当前摄像机朝向移动（适配 Q/E 旋转视角）
 
     [Header("跳跃设置")]
     public KeyCode jumpKey = KeyCode.Space;
@@ -51,12 +52,12 @@ public class Player : MonoBehaviour
 
     void Update()
     {
-        // 1. 获取输入（水平为左右 X轴，垂直为前后 Z轴）
+        // 1. 获取输入（水平为左右，垂直为前后）
         float inputX = Input.GetAxisRaw("Horizontal");
         float inputZ = Input.GetAxisRaw("Vertical");
 
-        // 2. 构建3D空间中的移动向量
-        Vector3 inputDir = new Vector3(inputX, 0f, inputZ).normalized;
+        // 2. 构建3D空间中的移动向量（默认跟随主摄像机水平朝向）
+        Vector3 inputDir = GetMoveDirection(inputX, inputZ);
         targetVelocity = inputDir * moveSpeed;
 
         // 3. 记录空格跳跃预输入
@@ -133,6 +134,28 @@ public class Player : MonoBehaviour
         }
 
         rb.velocity = new Vector3(currentVelocity.x, verticalVelocity, currentVelocity.z);
+    }
+
+    private Vector3 GetMoveDirection(float inputX, float inputZ)
+    {
+        if (Mathf.Approximately(inputX, 0f) && Mathf.Approximately(inputZ, 0f))
+            return Vector3.zero;
+
+        if (moveRelativeToCamera && Camera.main != null)
+        {
+            Transform cam = Camera.main.transform;
+            Vector3 forward = cam.forward;
+            forward.y = 0f;
+            forward.Normalize();
+
+            Vector3 right = cam.right;
+            right.y = 0f;
+            right.Normalize();
+
+            return (right * inputX + forward * inputZ).normalized;
+        }
+
+        return new Vector3(inputX, 0f, inputZ).normalized;
     }
 
     private bool CheckGrounded()

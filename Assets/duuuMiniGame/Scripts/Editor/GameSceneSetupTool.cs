@@ -1,0 +1,674 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using DuuuMiniGame.CameraSystem;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEditor.U2D.Sprites;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace DuuuMiniGame.EditorTools
+{
+    /// <summary>
+    /// GameScene 一键场景配置工具：
+    /// 1. 自动识别环境 Sprite 非透明区域，将 Pivot 精准移至可见主体底部中心，并自动补偿 Prefab 与场景位置（防穿模/漂移）
+    /// 2. 开启木桥 FBX Generate Colliders，并补齐场景内缺失碰撞器的 3D 地形/岩石/水面与 2D 收集物/树木（3D Collider）
+    /// 3. 为场景内所有立式 2D SpriteRenderer 挂载 SpriteBillboard，并自动过滤/移除平铺物体（如荷叶、水面贴图）的 Billboard
+    /// 4. 为摄像机挂载 DontStarveCameraController 并自动绑定玩家
+    /// </summary>
+    public static class GameSceneSetupTool
+    {
+        private const string BridgeFbxPath = "Assets/Plugins/Low Poly Floating Islands/bridge-woodenlow-poly/source/SM_Wooden_Bridge_01.fbx";
+        private const string MagmaPrefabPath = "Assets/duuuMiniGame/Prefabs/Scene Prefabs/magma_scene.prefab";
+        private const string ScenePrefabsFolder = "Assets/duuuMiniGame/Prefabs/Scene Prefabs";
+        private const string EnvironmentImagesFolder = "Assets/duuuMiniGame/Art/Images/environment";
+
+        private static readonly string[] CollectibleKeywords = { "gold", "crystal", "boneknife", "brain", "coin", "collect", "item" };
+        private static readonly string[] ObstacleSpriteKeywords = { "tree", "tentacle", "rock", "pillar", "cactus", "trunk", "ufo", "hand" };
+        private static readonly string[] FlatSpriteKeywords = { "lotusleaf", "ground", "floor", "water", "carpet", "shadow", "puddle", "road", "path", "rug" };
+
+        private const byte AlphaThreshold = 12;
+
+        [MenuItem("Tools/duuuMiniGame/场景工具/一键配置当前场景 (修正Pivot + 碰撞器 + 2D朝向 + 饥荒摄像机)", priority = 1)]
+        public static void RunAllSceneSetup()
+        {
+            FixEnvironmentSpritePivotsAndCompensate();
+            FixCollidersInCurrentScene();
+            AddBillboardsToAllSprites();
+            SetupDontStarveCamera();
+            EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+            Debug.Log("[GameSceneSetup] 全部配置完成，请记得按 Ctrl+S 保存当前场景！");
+        }
+
+        [MenuItem("Tools/duuuMiniGame/场景工具/1. 修正环境 Sprite Pivot 到可见主体底部中心 (自动补偿位置)", priority = 20)]
+        public static void FixEnvironmentSpritePivotsAndCompensate()
+        {
+            if (!AssetDatabase.IsValidFolder(EnvironmentImagesFolder))
+            {
+                Debug.LogWarning($"[GameSceneSetup] 未找到目录：{EnvironmentImagesFolder}");
+                return;
+            }
+
+            // key = (assetPath, spriteName), value = 局部坐标系位移补偿 deltaLocal（米）
+            var spriteDeltaMap = new Dictionary<string, Vector3>(StringComparer.Ordinal);
+            var texturesToUpdate = new List<PendingTexturePivotUpdate>();
+
+            string[] texGuids = AssetDatabase.FindAssets("t:Texture2D", new[] { EnvironmentImagesFolder });
+            foreach (string guid in texGuids)
+            {
+                string assetPath = AssetDatabase.GUIDToAssetPath(guid);
+                var importer = AssetImporter.GetAtPath(assetPath) as TextureImporter;
+                if (importer == null || importer.textureType != TextureImporterType.Sprite)
+                    continue;
+                if (importer.spriteImportMode == SpriteImportMode.None)
+                    continue;
+
+                byte[] rawBytes;
+                try
+                {
+                    rawBytes = File.ReadAllBytes(assetPath);
+                }
+                catch (Exception ex)
+                {
+                    Debug.LogWarning($"[GameSceneSetup] 读取贴图失败：{assetPath} ({ex.Message})");
+                    continue;
+                }
+
+                Texture2D rawTex = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+                try
+                {
+                    if (!rawTex.LoadImage(rawBytes))
+                        continue;
+
+                    int texW = rawTex.width;
+                    int texH = rawTex.height;
+                    Color32[] pixels = rawTex.GetPixels32();
+
+                    Sprite[] sprites = AssetDatabase.LoadAllAssetsAtPath(assetPath).OfType<Sprite>().ToArray();
+                    if (sprites.Length == 0)
+                        continue;
+
+                    var pending = new PendingTexturePivotUpdate
+                    {
+                        AssetPath = assetPath,
+                        ImportMode = importer.spriteImportMode,
+                        SpriteNewPivots = new Dictionary<string, Vector2>(StringComparer.Ordinal)
+                    };
+
+                    foreach (Sprite sp in sprites)
+                    {
+                        Rect rect = sp.rect;
+                        // 若导入设置因 maxTextureSize 缩放了贴图，按比例映射到原图像素坐标
+                        float scaleX = sp.texture != null && sp.texture.width > 0 ? (float)texW / sp.texture.width : 1f;
+                        float scaleY = sp.texture != null && sp.texture.height > 0 ? (float)texH / sp.texture.height : 1f;
+
+                        int rxMin = Mathf.Clamp(Mathf.FloorToInt(rect.xMin * scaleX), 0, texW - 1);
+                        int rxMax = Mathf.Clamp(Mathf.CeilToInt(rect.xMax * scaleX) - 1, 0, texW - 1);
+                        int ryMin = Mathf.Clamp(Mathf.FloorToInt(rect.yMin * scaleY), 0, texH - 1);
+                        int ryMax = Mathf.Clamp(Mathf.CeilToInt(rect.yMax * scaleY) - 1, 0, texH - 1);
+
+                        if (!TryFindAlphaBounds(pixels, texW, rxMin, rxMax, ryMin, ryMax, out int minX, out int maxX, out int minY))
+                            continue;
+
+                        float rectW = Mathf.Max(1f, rxMax - rxMin + 1);
+                        float rectH = Mathf.Max(1f, ryMax - ryMin + 1);
+
+                        float newPivotNormX = Mathf.Clamp01(((minX + maxX + 1) * 0.5f - rxMin) / rectW);
+                        float newPivotNormY = Mathf.Clamp01((minY - ryMin) / rectH);
+                        Vector2 newPivotNorm = new Vector2(newPivotNormX, newPivotNormY);
+
+                        // 用当前 Sprite 的像素坐标系计算精确位移（幂等：差值小于 0.5 像素则跳过）
+                        Vector2 oldPivotPx = sp.pivot;
+                        Vector2 newPivotPx = new Vector2(newPivotNorm.x * rect.width, newPivotNorm.y * rect.height);
+                        Vector2 deltaPx = newPivotPx - oldPivotPx;
+
+                        if (deltaPx.sqrMagnitude < 0.25f)
+                            continue;
+
+                        float ppu = Mathf.Max(0.0001f, sp.pixelsPerUnit);
+                        Vector3 deltaLocal = new Vector3(deltaPx.x / ppu, deltaPx.y / ppu, 0f);
+
+                        pending.SpriteNewPivots[sp.name] = newPivotNorm;
+                        spriteDeltaMap[BuildSpriteKey(assetPath, sp.name)] = deltaLocal;
+                    }
+
+                    if (pending.SpriteNewPivots.Count > 0)
+                    {
+                        texturesToUpdate.Add(pending);
+                    }
+                }
+                finally
+                {
+                    UnityEngine.Object.DestroyImmediate(rawTex);
+                }
+            }
+
+            if (texturesToUpdate.Count == 0)
+            {
+                Debug.Log("[GameSceneSetup] 所有环境 Sprite 的 Pivot 已位于可见主体底部中心，无需修改。");
+                return;
+            }
+
+            // Step 1: 批量写入新的 Pivot 并重新导入
+            var factory = new SpriteDataProviderFactories();
+            factory.Init();
+
+            int updatedSpriteCount = 0;
+            try
+            {
+                AssetDatabase.StartAssetEditing();
+                foreach (var item in texturesToUpdate)
+                {
+                    var importer = AssetImporter.GetAtPath(item.AssetPath) as TextureImporter;
+                    if (importer == null)
+                        continue;
+
+                    if (item.ImportMode == SpriteImportMode.Single)
+                    {
+                        Vector2 newPivot = item.SpriteNewPivots.Values.First();
+                        var texSettings = new TextureImporterSettings();
+                        importer.ReadTextureSettings(texSettings);
+                        texSettings.spriteAlignment = (int)SpriteAlignment.Custom;
+                        texSettings.spritePivot = newPivot;
+                        importer.SetTextureSettings(texSettings);
+                    }
+
+                    var dataProvider = factory.GetSpriteEditorDataProviderFromObject(importer);
+                    if (dataProvider != null)
+                    {
+                        dataProvider.InitSpriteEditorDataProvider();
+                        var rects = dataProvider.GetSpriteRects();
+                        if (rects != null && rects.Length > 0)
+                        {
+                            bool changed = false;
+                            for (int i = 0; i < rects.Length; i++)
+                            {
+                                if (item.ImportMode == SpriteImportMode.Single && rects.Length == 1)
+                                {
+                                    rects[i].alignment = SpriteAlignment.Custom;
+                                    rects[i].pivot = item.SpriteNewPivots.Values.First();
+                                    changed = true;
+                                    updatedSpriteCount++;
+                                }
+                                else if (item.SpriteNewPivots.TryGetValue(rects[i].name, out Vector2 normPivot))
+                                {
+                                    rects[i].alignment = SpriteAlignment.Custom;
+                                    rects[i].pivot = normPivot;
+                                    changed = true;
+                                    updatedSpriteCount++;
+                                }
+                            }
+
+                            if (changed)
+                            {
+                                dataProvider.SetSpriteRects(rects);
+                                dataProvider.Apply();
+                            }
+                        }
+                        else if (item.ImportMode == SpriteImportMode.Single)
+                        {
+                            updatedSpriteCount++;
+                        }
+                    }
+
+                    importer.SaveAndReimport();
+                }
+            }
+            finally
+            {
+                AssetDatabase.StopAssetEditing();
+            }
+
+            // Step 2: 补偿 Scene Prefabs 内部已摆放的 Sprite 位置
+            int compensatedInPrefabs = CompensatePrefabs(spriteDeltaMap);
+
+            // Step 3: 补偿当前打开场景中的 Sprite 位置（自动跳过已从 Prefab 继承位置的未覆盖子物体，防止重复偏移）
+            int compensatedInScene = CompensateActiveScene(spriteDeltaMap);
+
+            AssetDatabase.SaveAssets();
+            EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+            Debug.Log(
+                $"[GameSceneSetup] 环境 Sprite Pivot 修正完成：共修正 {texturesToUpdate.Count} 张贴图 / {updatedSpriteCount} 个 Sprite，" +
+                $"已自动补偿位置（Prefab 内 {compensatedInPrefabs} 个，当前场景 {compensatedInScene} 个）。");
+        }
+
+        [MenuItem("Tools/duuuMiniGame/场景工具/2. 补齐木桥与场景 3D/2D 碰撞器", priority = 21)]
+        public static void FixCollidersInCurrentScene()
+        {
+            EnableFbxColliders(BridgeFbxPath);
+            FixPrefabMeshColliders(MagmaPrefabPath);
+
+            var activeScene = SceneManager.GetActiveScene();
+            var player = UnityEngine.Object.FindObjectOfType<Player>();
+            Transform playerRoot = player != null ? player.transform : null;
+
+            int addedMeshColliders = 0;
+            int addedWaterColliders = 0;
+            int addedCollectibleTriggers = 0;
+            int addedTreeColliders = 0;
+
+            foreach (GameObject root in activeScene.GetRootGameObjects())
+            {
+                foreach (Transform t in root.GetComponentsInChildren<Transform>(includeInactive: false))
+                {
+                    if (playerRoot != null && t.IsChildOf(playerRoot))
+                        continue;
+
+                    GameObject go = t.gameObject;
+                    string lowerName = go.name.ToLowerInvariant();
+
+                    if (go.GetComponent<Collider>() != null)
+                        continue;
+
+                    // 3D Mesh 物体
+                    var meshFilter = go.GetComponent<MeshFilter>();
+                    var meshRenderer = go.GetComponent<MeshRenderer>();
+                    if (meshFilter != null && meshRenderer != null && meshFilter.sharedMesh != null)
+                    {
+                        if (lowerName.Contains("water"))
+                        {
+                            var box = Undo.AddComponent<BoxCollider>(go);
+                            box.isTrigger = true;
+                            addedWaterColliders++;
+                        }
+                        else
+                        {
+                            var meshCol = Undo.AddComponent<MeshCollider>(go);
+                            meshCol.sharedMesh = meshFilter.sharedMesh;
+                            addedMeshColliders++;
+                        }
+                        continue;
+                    }
+
+                    // 2D Sprite 物体（玩家为 3D Rigidbody，必须使用 3D Collider）
+                    var sr = go.GetComponent<SpriteRenderer>();
+                    if (sr != null)
+                    {
+                        if (IsFlatSprite(sr))
+                            continue;
+
+                        if (ContainsAny(lowerName, CollectibleKeywords))
+                        {
+                            var sphere = Undo.AddComponent<SphereCollider>(go);
+                            sphere.isTrigger = true;
+                            FitSphereToSprite(sphere, sr);
+                            addedCollectibleTriggers++;
+                        }
+                        else if (ContainsAny(lowerName, ObstacleSpriteKeywords))
+                        {
+                            var capsule = Undo.AddComponent<CapsuleCollider>(go);
+                            capsule.isTrigger = false;
+                            FitTrunkCapsuleToSprite(capsule, sr);
+                            addedTreeColliders++;
+                        }
+                    }
+                }
+            }
+
+            EditorSceneManager.MarkSceneDirty(activeScene);
+            Debug.Log(
+                $"[GameSceneSetup] 碰撞器补齐完成：" +
+                $"3D MeshCollider +{addedMeshColliders}，水面 Trigger +{addedWaterColliders}，" +
+                $"2D 收集物 3D Trigger +{addedCollectibleTriggers}，2D 树木/障碍 3D CapsuleCollider +{addedTreeColliders}。");
+        }
+
+        [MenuItem("Tools/duuuMiniGame/场景工具/3. 为立式 2D Sprite 挂载 SpriteBillboard (自动过滤平铺物体)", priority = 22)]
+        public static void AddBillboardsToAllSprites()
+        {
+            var activeScene = SceneManager.GetActiveScene();
+            int addedCount = 0;
+            int removedFlatCount = 0;
+
+            foreach (GameObject root in activeScene.GetRootGameObjects())
+            {
+                foreach (SpriteRenderer sr in root.GetComponentsInChildren<SpriteRenderer>(includeInactive: true))
+                {
+                    var existing = sr.GetComponent<SpriteBillboard>();
+
+                    if (IsFlatSprite(sr))
+                    {
+                        if (existing != null)
+                        {
+                            Undo.DestroyObjectImmediate(existing);
+                            removedFlatCount++;
+                        }
+                        continue;
+                    }
+
+                    if (existing == null)
+                    {
+                        var bb = Undo.AddComponent<SpriteBillboard>(sr.gameObject);
+                        bb.lockYAxis = true;
+                        addedCount++;
+                    }
+                }
+            }
+
+            EditorSceneManager.MarkSceneDirty(activeScene);
+            Debug.Log(
+                $"[GameSceneSetup] SpriteBillboard 处理完成：新增挂载 {addedCount} 个立式 2D Sprite，" +
+                $"已过滤/移除 {removedFlatCount} 个平铺物体（如荷叶/地面贴图）的 Billboard。");
+        }
+
+        [MenuItem("Tools/duuuMiniGame/场景工具/4. 为摄像机挂载饥荒式 Q/E 旋转控制器", priority = 23)]
+        public static void SetupDontStarveCamera()
+        {
+            var activeScene = SceneManager.GetActiveScene();
+            var player = UnityEngine.Object.FindObjectOfType<Player>();
+
+            GameObject camHost = GameObject.Find("PlayerFollowCamera");
+            if (camHost == null && Camera.main != null)
+                camHost = Camera.main.gameObject;
+
+            if (camHost == null)
+            {
+                Debug.LogWarning("[GameSceneSetup] 未在当前场景找到 PlayerFollowCamera 或 MainCamera。");
+                return;
+            }
+
+            var controller = camHost.GetComponent<DontStarveCameraController>();
+            if (controller == null)
+            {
+                controller = Undo.AddComponent<DontStarveCameraController>(camHost);
+            }
+
+            if (player != null)
+            {
+                Undo.RecordObject(controller, "Assign Camera Target");
+                controller.target = player.transform;
+                EditorUtility.SetDirty(controller);
+            }
+
+            EditorSceneManager.MarkSceneDirty(activeScene);
+            Debug.Log($"[GameSceneSetup] 已在 \"{camHost.name}\" 上配置 DontStarveCameraController（Q/E 每次平滑旋转 45°）。");
+        }
+
+        private static int CompensatePrefabs(Dictionary<string, Vector3> spriteDeltaMap)
+        {
+            if (!AssetDatabase.IsValidFolder(ScenePrefabsFolder))
+                return 0;
+
+            int compensatedCount = 0;
+            string[] prefabGuids = AssetDatabase.FindAssets("t:Prefab", new[] { ScenePrefabsFolder });
+
+            foreach (string guid in prefabGuids)
+            {
+                string prefabPath = AssetDatabase.GUIDToAssetPath(guid);
+                GameObject root = PrefabUtility.LoadPrefabContents(prefabPath);
+                if (root == null)
+                    continue;
+
+                bool modified = false;
+                try
+                {
+                    foreach (SpriteRenderer sr in root.GetComponentsInChildren<SpriteRenderer>(includeInactive: true))
+                    {
+                        if (TryGetDeltaForRenderer(sr, spriteDeltaMap, out Vector3 deltaLocal))
+                        {
+                            ApplyLocalPositionCompensation(sr, deltaLocal, recordUndo: false);
+                            modified = true;
+                            compensatedCount++;
+                        }
+                    }
+
+                    if (modified)
+                    {
+                        PrefabUtility.SaveAsPrefabAsset(root, prefabPath);
+                    }
+                }
+                finally
+                {
+                    PrefabUtility.UnloadPrefabContents(root);
+                }
+            }
+
+            return compensatedCount;
+        }
+
+        private static int CompensateActiveScene(Dictionary<string, Vector3> spriteDeltaMap)
+        {
+            var activeScene = SceneManager.GetActiveScene();
+            int compensatedCount = 0;
+
+            foreach (GameObject root in activeScene.GetRootGameObjects())
+            {
+                foreach (SpriteRenderer sr in root.GetComponentsInChildren<SpriteRenderer>(includeInactive: true))
+                {
+                    if (!TryGetDeltaForRenderer(sr, spriteDeltaMap, out Vector3 deltaLocal))
+                        continue;
+
+                    // 若该物体属于 Scene Prefabs 的实例且未在场景中覆盖 localPosition，则已从 Prefab 自动继承，避免重复补偿
+                    if (IsInheritedFromCompensatedPrefab(sr.transform))
+                        continue;
+
+                    ApplyLocalPositionCompensation(sr, deltaLocal, recordUndo: true);
+                    compensatedCount++;
+                }
+            }
+
+            return compensatedCount;
+        }
+
+        private static bool IsInheritedFromCompensatedPrefab(Transform t)
+        {
+            if (!PrefabUtility.IsPartOfPrefabInstance(t))
+                return false;
+
+            string prefabPath = PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(t);
+            if (string.IsNullOrEmpty(prefabPath) || !prefabPath.StartsWith(ScenePrefabsFolder, StringComparison.OrdinalIgnoreCase))
+                return false;
+
+            // 检查场景实例是否覆盖了该 Transform 的 m_LocalPosition
+            var nearestRoot = PrefabUtility.GetNearestPrefabInstanceRoot(t);
+            var mods = PrefabUtility.GetPropertyModifications(nearestRoot);
+            if (mods == null)
+                return true;
+
+            var sourceTransform = PrefabUtility.GetCorrespondingObjectFromSource(t);
+            foreach (var mod in mods)
+            {
+                if (mod.target == sourceTransform &&
+                    mod.propertyPath.StartsWith("m_LocalPosition", StringComparison.Ordinal))
+                {
+                    return false; // 场景实例有独立位置覆盖，需要单独补偿
+                }
+            }
+
+            return true;
+        }
+
+        private static bool TryGetDeltaForRenderer(SpriteRenderer sr, Dictionary<string, Vector3> spriteDeltaMap, out Vector3 deltaLocal)
+        {
+            deltaLocal = Vector3.zero;
+            if (sr == null || sr.sprite == null)
+                return false;
+
+            string path = AssetDatabase.GetAssetPath(sr.sprite);
+            if (string.IsNullOrEmpty(path))
+                return false;
+
+            return spriteDeltaMap.TryGetValue(BuildSpriteKey(path, sr.sprite.name), out deltaLocal);
+        }
+
+        private static void ApplyLocalPositionCompensation(SpriteRenderer sr, Vector3 deltaLocal, bool recordUndo)
+        {
+            Transform t = sr.transform;
+            Vector3 adjustedDelta = new Vector3(
+                sr.flipX ? -deltaLocal.x : deltaLocal.x,
+                sr.flipY ? -deltaLocal.y : deltaLocal.y,
+                deltaLocal.z);
+
+            Vector3 parentSpaceOffset = t.localRotation * Vector3.Scale(t.localScale, adjustedDelta);
+
+            if (recordUndo)
+                Undo.RecordObject(t, "Compensate Sprite Pivot Position");
+
+            t.localPosition += parentSpaceOffset;
+            EditorUtility.SetDirty(t);
+
+            // 若同物体上已有 3D 基础碰撞体，同步偏移 center 保持碰撞区对齐
+            var box = sr.GetComponent<BoxCollider>();
+            if (box != null)
+            {
+                if (recordUndo) Undo.RecordObject(box, "Compensate BoxCollider Center");
+                box.center -= adjustedDelta;
+            }
+
+            var sphere = sr.GetComponent<SphereCollider>();
+            if (sphere != null)
+            {
+                if (recordUndo) Undo.RecordObject(sphere, "Compensate SphereCollider Center");
+                sphere.center -= adjustedDelta;
+            }
+
+            var capsule = sr.GetComponent<CapsuleCollider>();
+            if (capsule != null)
+            {
+                if (recordUndo) Undo.RecordObject(capsule, "Compensate CapsuleCollider Center");
+                capsule.center -= adjustedDelta;
+            }
+        }
+
+        private static bool TryFindAlphaBounds(
+            Color32[] pixels, int texWidth,
+            int rxMin, int rxMax, int ryMin, int ryMax,
+            out int minX, out int maxX, out int minY)
+        {
+            minX = int.MaxValue;
+            maxX = int.MinValue;
+            minY = int.MaxValue;
+            bool found = false;
+
+            for (int y = ryMin; y <= ryMax; y++)
+            {
+                int rowOffset = y * texWidth;
+                for (int x = rxMin; x <= rxMax; x++)
+                {
+                    if (pixels[rowOffset + x].a > AlphaThreshold)
+                    {
+                        if (x < minX) minX = x;
+                        if (x > maxX) maxX = x;
+                        if (y < minY) minY = y;
+                        found = true;
+                    }
+                }
+            }
+
+            return found;
+        }
+
+        private static bool IsFlatSprite(SpriteRenderer sr)
+        {
+            if (sr == null)
+                return false;
+
+            string lowerName = sr.gameObject.name.ToLowerInvariant();
+            if (ContainsAny(lowerName, FlatSpriteKeywords))
+                return true;
+
+            // 几何姿态判定：如果 Sprite 被放平（倾斜超过约 45°），视为平铺物体
+            float uprightDot = Mathf.Abs(Vector3.Dot(sr.transform.up, Vector3.up));
+            return uprightDot < 0.7f;
+        }
+
+        private static string BuildSpriteKey(string assetPath, string spriteName) => $"{assetPath}::{spriteName}";
+
+        private static void EnableFbxColliders(string assetPath)
+        {
+            var importer = AssetImporter.GetAtPath(assetPath) as ModelImporter;
+            if (importer == null)
+                return;
+
+            if (!importer.addCollider)
+            {
+                importer.addCollider = true;
+                importer.SaveAndReimport();
+                Debug.Log($"[GameSceneSetup] 已开启木桥 FBX 的 Generate Colliders：{assetPath}");
+            }
+        }
+
+        private static void FixPrefabMeshColliders(string prefabPath)
+        {
+            if (string.IsNullOrEmpty(AssetDatabase.AssetPathToGUID(prefabPath)))
+                return;
+
+            GameObject prefabRoot = PrefabUtility.LoadPrefabContents(prefabPath);
+            if (prefabRoot == null)
+                return;
+
+            int added = 0;
+            try
+            {
+                foreach (MeshFilter mf in prefabRoot.GetComponentsInChildren<MeshFilter>(includeInactive: true))
+                {
+                    if (mf.sharedMesh != null && mf.GetComponent<MeshRenderer>() != null && mf.GetComponent<Collider>() == null)
+                    {
+                        var mc = mf.gameObject.AddComponent<MeshCollider>();
+                        mc.sharedMesh = mf.sharedMesh;
+                        added++;
+                    }
+                }
+
+                if (added > 0)
+                {
+                    PrefabUtility.SaveAsPrefabAsset(prefabRoot, prefabPath);
+                    Debug.Log($"[GameSceneSetup] 已为 Prefab {prefabPath} 补齐 {added} 个 MeshCollider。");
+                }
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(prefabRoot);
+            }
+        }
+
+        private static void FitSphereToSprite(SphereCollider sphere, SpriteRenderer sr)
+        {
+            if (sr.sprite == null)
+            {
+                sphere.radius = 0.5f;
+                return;
+            }
+
+            Bounds localBounds = sr.sprite.bounds;
+            sphere.center = localBounds.center;
+            sphere.radius = Mathf.Clamp(Mathf.Max(localBounds.extents.x, localBounds.extents.y) * 0.8f, 0.25f, 1.5f);
+        }
+
+        private static void FitTrunkCapsuleToSprite(CapsuleCollider capsule, SpriteRenderer sr)
+        {
+            if (sr.sprite == null)
+            {
+                capsule.radius = 0.35f;
+                capsule.height = 1.5f;
+                capsule.center = new Vector3(0f, 0.75f, 0f);
+                return;
+            }
+
+            Bounds localBounds = sr.sprite.bounds;
+            float radius = Mathf.Clamp(localBounds.extents.x * 0.35f, 0.2f, 1.2f);
+            float height = Mathf.Max(localBounds.size.y * 0.8f, radius * 2f);
+            capsule.radius = radius;
+            capsule.height = height;
+            capsule.center = new Vector3(localBounds.center.x, localBounds.min.y + height * 0.5f, 0f);
+        }
+
+        private static bool ContainsAny(string text, string[] keywords)
+        {
+            for (int i = 0; i < keywords.Length; i++)
+            {
+                if (text.Contains(keywords[i]))
+                    return true;
+            }
+            return false;
+        }
+
+        private class PendingTexturePivotUpdate
+        {
+            public string AssetPath;
+            public SpriteImportMode ImportMode;
+            public Dictionary<string, Vector2> SpriteNewPivots;
+        }
+    }
+}

@@ -1,0 +1,116 @@
+using Cinemachine;
+using UnityEngine;
+
+namespace DuuuMiniGame.CameraSystem
+{
+    /// <summary>
+    /// 《饥荒》风格视角控制器：
+    /// - 按 Q / E 每次绕目标平滑旋转固定角度（默认 45°）
+    /// - 兼容挂载在 CinemachineVirtualCamera（如 PlayerFollowCamera）或普通 MainCamera 上
+    /// </summary>
+    public class DontStarveCameraController : MonoBehaviour
+    {
+        [Header("跟随目标")]
+        public Transform target;
+        public Vector3 targetOffset = new Vector3(0f, 1.2f, 0f);
+
+        [Header("视角距离与俯仰")]
+        [Min(2f)] public float distance = 14f;
+        [Range(5f, 75f)] public float pitchAngle = 25f;
+        [Min(0.01f)] public float followSmoothTime = 0.12f;
+
+        [Header("Q / E 饥荒式旋转")]
+        public KeyCode rotateLeftKey = KeyCode.Q;
+        public KeyCode rotateRightKey = KeyCode.E;
+        [Tooltip("每次按键旋转的角度（经典饥荒为 45°，也可设为 90°）")]
+        public float stepAngle = 45f;
+        [Tooltip("单次旋转平滑耗时（秒）")]
+        [Min(0.02f)] public float rotateSmoothTime = 0.12f;
+
+        [Header("滚轮缩放（可选）")]
+        public bool enableScrollZoom = true;
+        public float zoomSpeed = 4f;
+        public float minDistance = 6f;
+        public float maxDistance = 28f;
+
+        public float CurrentYaw => _currentYaw;
+        public float TargetYaw => _targetYaw;
+
+        private float _currentYaw;
+        private float _targetYaw;
+        private float _yawVelocity;
+        private Vector3 _focusPosition;
+        private Vector3 _focusVelocity;
+
+        private void Start()
+        {
+            if (target == null)
+            {
+                var player = FindObjectOfType<Player>();
+                if (player != null)
+                    target = player.transform;
+            }
+
+            // 若挂在 CinemachineVirtualCamera 上，解除 Follow/LookAt 防止与 3rdPersonFollow 抢写位置
+            var vcam = GetComponent<CinemachineVirtualCamera>();
+            if (vcam != null)
+            {
+                vcam.Follow = null;
+                vcam.LookAt = null;
+            }
+
+            // 继承初始水平朝向
+            _currentYaw = transform.eulerAngles.y;
+            _targetYaw = _currentYaw;
+
+            if (target != null)
+            {
+                _focusPosition = target.position + targetOffset;
+                ApplyTransformImmediate();
+            }
+        }
+
+        private void Update()
+        {
+            if (Input.GetKeyDown(rotateLeftKey))
+            {
+                _targetYaw += stepAngle;
+            }
+            else if (Input.GetKeyDown(rotateRightKey))
+            {
+                _targetYaw -= stepAngle;
+            }
+
+            if (enableScrollZoom)
+            {
+                float scroll = Input.GetAxis("Mouse ScrollWheel");
+                if (Mathf.Abs(scroll) > 0.001f)
+                {
+                    distance = Mathf.Clamp(distance - scroll * zoomSpeed, minDistance, maxDistance);
+                }
+            }
+        }
+
+        private void LateUpdate()
+        {
+            if (target == null)
+                return;
+
+            // 平滑插值跟随点与水平角度
+            Vector3 desiredFocus = target.position + targetOffset;
+            _focusPosition = Vector3.SmoothDamp(_focusPosition, desiredFocus, ref _focusVelocity, followSmoothTime);
+            _currentYaw = Mathf.SmoothDampAngle(_currentYaw, _targetYaw, ref _yawVelocity, rotateSmoothTime);
+
+            ApplyTransformImmediate();
+        }
+
+        private void ApplyTransformImmediate()
+        {
+            Quaternion rotation = Quaternion.Euler(pitchAngle, _currentYaw, 0f);
+            Vector3 offset = rotation * new Vector3(0f, 0f, -distance);
+
+            transform.position = _focusPosition + offset;
+            transform.rotation = rotation;
+        }
+    }
+}
