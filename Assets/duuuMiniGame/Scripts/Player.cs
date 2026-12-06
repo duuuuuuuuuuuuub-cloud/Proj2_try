@@ -10,10 +10,13 @@ public class Player : MonoBehaviour
 
     [Header("跳跃设置")]
     public KeyCode jumpKey = KeyCode.Space;
-    [Min(0.1f)] public float jumpHeight = 2f;          // 跳跃高度（米）
-    [Min(1f)] public float fallGravityMultiplier = 2f; // 下落重力倍率（减少漂浮感）
-    [Min(0f)] public float coyoteTime = 0.1f;          // 离地缓冲时间（边缘起跳更顺手）
-    [Min(0f)] public float jumpBufferTime = 0.12f;     // 预输入缓冲时间（落地前按空格也能跳）
+    [Min(0.1f)] public float jumpHeight = 1.8f;           // 跳跃高度（米）
+    [Min(0.5f)] public float gravityScale = 2.4f;         // 整体重力倍率（消除月球漂浮感，起跳更利落）
+    [Min(1f)] public float fallGravityMultiplier = 1.35f; // 下落阶段相对上升的额外重力倍率（温和自然）
+    [Min(1f)] public float lowJumpMultiplier = 1.8f;      // 提前松开空格时的重力倍率（支持轻按小跳/长按大跳）
+    [Min(1f)] public float maxFallSpeed = 22f;            // 最大下落速度限制（防高处穿模）
+    [Min(0f)] public float coyoteTime = 0.1f;             // 离地缓冲时间（边缘起跳更顺手）
+    [Min(0f)] public float jumpBufferTime = 0.12f;        // 预输入缓冲时间（落地前按空格也能跳）
 
     [Header("地面检测")]
     public LayerMask groundLayers = ~0;                // 默认检测所有层（代码内自动忽略自身碰撞体）
@@ -40,6 +43,8 @@ public class Player : MonoBehaviour
 
     private float coyoteTimer;
     private float jumpBufferTimer;
+    private float jumpIgnoreGroundTimer;
+    private bool isJumpKeyHeld;
     private readonly Collider[] groundHits = new Collider[8];
 
     void Start()
@@ -49,6 +54,12 @@ public class Player : MonoBehaviour
         animator = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();
         spriteAnimator = GetComponent<PlayerSpriteAnimator>();
+
+        if (rb != null)
+        {
+            // 开启物理插值，消除跳跃和移动时的画面帧抖动
+            rb.interpolation = RigidbodyInterpolation.Interpolate;
+        }
     }
 
     void Update()
@@ -69,7 +80,8 @@ public class Player : MonoBehaviour
         Vector3 inputDir = GetMoveDirection(inputX, inputZ);
         targetVelocity = inputDir * moveSpeed;
 
-        // 3. 记录空格跳跃预输入
+        // 3. 记录空格跳跃输入与按住状态（支持轻按小跳/长按大跳）
+        isJumpKeyHeld = Input.GetKey(jumpKey);
         if (Input.GetKeyDown(jumpKey))
         {
             jumpBufferTimer = jumpBufferTime;
@@ -112,34 +124,60 @@ public class Player : MonoBehaviour
 
     void FixedUpdate()
     {
-        // 1. 更新地面检测与土狼时间
-        IsGrounded = CheckGrounded();
+        float dt = Time.fixedDeltaTime;
+
+        // 1. 更新地面检测与土狼时间（起跳瞬间短暂忽略地面检测，避免刚起跳被误判落地）
+        if (jumpIgnoreGroundTimer > 0f)
+        {
+            jumpIgnoreGroundTimer -= dt;
+            IsGrounded = false;
+        }
+        else
+        {
+            IsGrounded = CheckGrounded();
+        }
+
         if (IsGrounded && rb.velocity.y <= 0.1f)
         {
             coyoteTimer = coyoteTime;
         }
         else if (coyoteTimer > 0f)
         {
-            coyoteTimer -= Time.fixedDeltaTime;
+            coyoteTimer -= dt;
         }
 
-        // 2. 物理水平移动（使用 SmoothDamp 让加速度更平滑）
-        currentVelocity = Vector3.SmoothDamp(currentVelocity, targetVelocity, ref velocitySmoothRef, smoothTime);
+        // 2. 物理水平移动（显式传入 fixedDeltaTime，保证与物理步长同步）
+        currentVelocity = Vector3.SmoothDamp(currentVelocity, targetVelocity, ref velocitySmoothRef, smoothTime, Mathf.Infinity, dt);
         float verticalVelocity = rb.velocity.y;
+        float baseGravity = Physics.gravity.y; // 默认 -9.81
 
-        // 3. 触发跳跃
+        // 3. 触发跳跃（按实际生效重力反推初速度，保证高度精确等于 jumpHeight）
         if (jumpBufferTimer > 0f && coyoteTimer > 0f)
         {
-            float gravity = Mathf.Abs(Physics.gravity.y);
-            verticalVelocity = Mathf.Sqrt(2f * gravity * jumpHeight);
+            float effectiveGravity = Mathf.Abs(baseGravity) * gravityScale;
+            verticalVelocity = Mathf.Sqrt(2f * effectiveGravity * jumpHeight);
             jumpBufferTimer = 0f;
             coyoteTimer = 0f;
+            jumpIgnoreGroundTimer = 0.1f;
             IsGrounded = false;
         }
-        else if (verticalVelocity < 0f && fallGravityMultiplier > 1f)
+        else if (!IsGrounded)
         {
-            // 下落加速，优化跳跃手感
-            verticalVelocity += Physics.gravity.y * (fallGravityMultiplier - 1f) * Time.fixedDeltaTime;
+            // 仅在空中施加自定义分段重力，避免在地面/斜坡上被额外下压
+            float targetScale = gravityScale;
+            if (verticalVelocity < 0f)
+            {
+                targetScale *= fallGravityMultiplier;
+            }
+            else if (!isJumpKeyHeld)
+            {
+                targetScale *= lowJumpMultiplier;
+            }
+
+            // Unity 自带 1 倍重力，这里补足剩余 (targetScale - 1) 倍
+            verticalVelocity += baseGravity * (targetScale - 1f) * dt;
+            if (verticalVelocity < -maxFallSpeed)
+                verticalVelocity = -maxFallSpeed;
         }
 
         rb.velocity = new Vector3(currentVelocity.x, verticalVelocity, currentVelocity.z);
