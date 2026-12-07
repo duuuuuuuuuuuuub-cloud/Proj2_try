@@ -12,65 +12,65 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d6a4460c936dc94cb5ffc4ede3420ad, type: 3}
   m_Name: SkinWheelConfig
   m_EditorClassIdentifier: 
-  defaultSkinId: 13
+  defaultSkinId: 5
   slots:
   - clockHour: 12
-    skinId: 1(1)
+    skinId: 8
     avatarIcon: {fileID: 21300000, guid: a713ec3e51bfbb740863c965cf60db0f, type: 3}
     islandDropIcons: []
     bridgeObjectName: Bridge_01
   - clockHour: 1
-    skinId: 1(2)
+    skinId: 7(1)
     avatarIcon: {fileID: 21300000, guid: cbc52e17f4f54dc418edb3a90abe254b, type: 3}
     islandDropIcons: []
     bridgeObjectName: Bridge_01 (1)
   - clockHour: 2
-    skinId: 2
+    skinId: 7(2)
     avatarIcon: {fileID: 21300000, guid: f6c27022815e67e418aff24b54293bc6, type: 3}
     islandDropIcons: []
     bridgeObjectName: Bridge_01 (2)
   - clockHour: 3
-    skinId: 3(1)
+    skinId: 4
     avatarIcon: {fileID: 21300000, guid: 1492d59cc2b02a54c9356912be086da2, type: 3}
     islandDropIcons: []
     bridgeObjectName: Bridge_01 (3)
   - clockHour: 4
-    skinId: 3(2)
+    skinId: 1(1)
     avatarIcon: {fileID: 21300000, guid: 125461ad3ef15a741891dbc3ab790785, type: 3}
     islandDropIcons: []
     bridgeObjectName: Bridge_01 (4)
   - clockHour: 5
-    skinId: 4
+    skinId: 1(2)
     avatarIcon: {fileID: 21300000, guid: 26de6318e4b080b40bc5822e6f54f314, type: 3}
     islandDropIcons: []
     bridgeObjectName: Bridge_01 (5)
   - clockHour: 6
-    skinId: 5
+    skinId: 2
     avatarIcon: {fileID: 21300000, guid: 73000e99dd1177b4584c2645d78c8dcd, type: 3}
     islandDropIcons: []
     bridgeObjectName: Bridge_01 (6)
   - clockHour: 7
-    skinId: 6
+    skinId: 3(1)
     avatarIcon: {fileID: 21300000, guid: b8b5e144fa66f2f47a57bd16d185b85b, type: 3}
     islandDropIcons: []
     bridgeObjectName: Bridge_01 (7)
   - clockHour: 8
-    skinId: 7(1)
+    skinId: 3(2)
     avatarIcon: {fileID: 21300000, guid: 5390be0283ad51e488bcc3bb3e9a9198, type: 3}
     islandDropIcons: []
     bridgeObjectName: 
   - clockHour: 9
-    skinId: 7(2)
+    skinId: 6
     avatarIcon: {fileID: 21300000, guid: 3061cf9afddb5f349929315b2c934db8, type: 3}
     islandDropIcons: []
     bridgeObjectName: 
   - clockHour: 10
-    skinId: 8
+    skinId: 9(1)
     avatarIcon: {fileID: 21300000, guid: 88a99ad5c20e15a449caf62d942679e2, type: 3}
     islandDropIcons: []
     bridgeObjectName: 
   - clockHour: 11
-    skinId: 9(1)
+    skinId: 9(2)
     avatarIcon: {fileID: 21300000, guid: a2d1499246fccde4b948b144f4a901db, type: 3}
     islandDropIcons: []
     bridgeObjectName: 

@@ -10,6 +10,7 @@ namespace DuuuMiniGame.SkinWheel
     public class SkinWheelController : MonoBehaviour
     {
         [Header("数据与核心引用")]
+        public GameObject SkinWheelPanel;
         public SkinWheelConfig wheelConfig;
         public SkinWheelPanelView panelView;
         public SkinWheelInteractable interactable;
@@ -25,6 +26,7 @@ namespace DuuuMiniGame.SkinWheel
 
         private void Start()
         {
+            SkinWheelPanel.SetActive(true);
             if (player == null) player = FindObjectOfType<Player>();
             if (cameraController == null) cameraController = FindObjectOfType<DontStarveCameraController>();
             if (bridgeManager == null) bridgeManager = FindObjectOfType<BridgeManager>();
