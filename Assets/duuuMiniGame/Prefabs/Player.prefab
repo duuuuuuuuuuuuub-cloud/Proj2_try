@@ -114,7 +114,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 6.4, y: 9.92}
+  m_Size: {x: 1.0666667, y: 1.6533333}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -208,7 +208,10 @@ MonoBehaviour:
   moveRelativeToCamera: 1
   jumpKey: 32
   jumpHeight: 2
+  gravityScale: 2.4
   fallGravityMultiplier: 2
+  lowJumpMultiplier: 1.8
+  maxFallSpeed: 22
   coyoteTime: 0.1
   jumpBufferTime: 0.12
   groundLayers:
