@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using DuuuMiniGame.CameraSystem;
+using DuuuMiniGame.Environment;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEditor.U2D.Sprites;
@@ -32,6 +33,13 @@ namespace DuuuMiniGame.EditorTools
         private static readonly string[] CollectibleKeywords = { "gold", "crystal", "boneknife", "brain", "coin", "collect", "item" };
         private static readonly string[] ObstacleSpriteKeywords = { "tree", "tentacle", "rock", "pillar", "cactus", "trunk", "ufo", "hand" };
         private static readonly string[] FlatSpriteKeywords = { "lotusleaf", "ground", "floor", "water", "carpet", "shadow", "puddle", "road", "path", "rug" };
+        // 装饰性低矮软植物关键词（不加实心 MeshCollider，防止玩家移动卡脚）
+        private static readonly string[] SoftVegetationKeywords =
+        {
+            "fern", "vine", "creeper", "bush", "grass", "flower", "plant", "weed",
+            "moss", "reed", "ivy", "shrub", "lily", "mushroom", "leaf", "leaves",
+            "foliage", "clover", "twig", "herb"
+        };
 
         private const byte AlphaThreshold = 12;
 
@@ -272,6 +280,10 @@ namespace DuuuMiniGame.EditorTools
                     var meshRenderer = go.GetComponent<MeshRenderer>();
                     if (meshFilter != null && meshRenderer != null && meshFilter.sharedMesh != null)
                     {
+                        // 跳过低矮装饰植物（蕨类、藤蔓、草丛等），避免玩家移动卡脚
+                        if (IsSoftVegetationMesh(lowerName))
+                            continue;
+
                         if (lowerName.Contains("water"))
                         {
                             // BoxCollider 不支持负缩放，负缩放水面改用 convex MeshCollider (Trigger)
@@ -581,6 +593,119 @@ namespace DuuuMiniGame.EditorTools
         {
             Vector3 s = t.lossyScale;
             return s.x < 0f || s.y < 0f || s.z < 0f;
+        }
+
+        [MenuItem("Tools/duuuMiniGame/场景工具/13. 清理植被防卡脚碰撞器 & 添加池塘鱼游动 & 修正Plane朝向", priority = 48)]
+        public static void PolishVegetationFishAndPlanes()
+        {
+            var activeScene = SceneManager.GetActiveScene();
+            int vegRemoved = 0;
+            int vegDisabled = 0;
+            int fishConfigured = 0;
+            int planeFixed = 0;
+
+            // 先定位 pool_scene 里的水面 LowPolyWaterv2
+            Renderer poolWater = FindPoolSceneWater(activeScene);
+
+            foreach (GameObject root in activeScene.GetRootGameObjects())
+            {
+                foreach (Transform t in root.GetComponentsInChildren<Transform>(includeInactive: true))
+                {
+                    GameObject go = t.gameObject;
+                    string lowerName = go.name.ToLowerInvariant();
+
+                    // 1. 清理/禁用所有装饰性低矮植物（如 Vegetation_Fern_01 / Vegetation_Vine_Creeper_01 等）的 MeshCollider
+                    if (IsSoftVegetationMesh(lowerName))
+                    {
+                        foreach (Collider col in go.GetComponents<Collider>())
+                        {
+                            if (PrefabUtility.IsAddedComponentOverride(col) || !PrefabUtility.IsPartOfPrefabInstance(col))
+                            {
+                                Undo.DestroyObjectImmediate(col);
+                                vegRemoved++;
+                            }
+                            else if (col.enabled)
+                            {
+                                Undo.RecordObject(col, "Disable Soft Vegetation Collider");
+                                col.enabled = false;
+                                EditorUtility.SetDirty(col);
+                                vegDisabled++;
+                            }
+                        }
+                    }
+
+                    // 2. 为 pool_scene 下的鱼（Animal_Fish_*）挂载 FishSwimController 并绑定水域 LowPolyWaterv2
+                    if (lowerName.Contains("animal_fish"))
+                    {
+                        var swim = go.GetComponent<FishSwimController>();
+                        if (swim == null)
+                            swim = Undo.AddComponent<FishSwimController>(go);
+
+                        Undo.RecordObject(swim, "Configure FishSwimController");
+                        if (swim.waterBoundsRenderer == null && poolWater != null)
+                            swim.waterBoundsRenderer = poolWater;
+                        EditorUtility.SetDirty(swim);
+                        fishConfigured++;
+                    }
+
+                    // 3. 修正挂在 Unity Plane 上的 SpriteBillboard 朝向模式
+                    var bb = go.GetComponent<SpriteBillboard>();
+                    var mf = go.GetComponent<MeshFilter>();
+                    if (bb != null && mf != null && mf.sharedMesh != null &&
+                        mf.sharedMesh.name.IndexOf("Plane", StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        Undo.RecordObject(bb, "Set Plane Billboard Mode");
+                        bb.axisMode = BillboardAxisMode.UnityPlane;
+                        EditorUtility.SetDirty(bb);
+                        planeFixed++;
+                    }
+                }
+            }
+
+            EditorSceneManager.MarkSceneDirty(activeScene);
+            Debug.Log(
+                $"[GameSceneSetup] 场景细节优化完成：\n" +
+                $"  - 装饰植被碰撞器：移除 {vegRemoved} 个、禁用 Prefab 原生 {vegDisabled} 个（不再卡脚）；\n" +
+                $"  - 池塘鱼游动：已为 {fishConfigured} 条鱼配置 FishSwimController（水域：{(poolWater != null ? poolWater.name : "运行时自动查找")}）；\n" +
+                $"  - Plane Billboard：已修正 {planeFixed} 个 Plane 为 UnityPlane 模式。\n" +
+                "请按 Ctrl+S 保存场景（均支持 Ctrl+Z 撤销）。");
+        }
+
+        private static bool IsSoftVegetationMesh(string lowerName)
+        {
+            // 保护地形/地面/桥/树木主干，避免误判（例如 Terrain_Plateau_Grass_01 是地形块，不是软草！）
+            if (lowerName.Contains("terrain") || lowerName.Contains("plateau") ||
+                lowerName.Contains("ground") || lowerName.Contains("bridge") ||
+                lowerName.Contains("base") || lowerName.Contains("landscape") ||
+                lowerName.Contains("stairs") || lowerName.Contains("cliff") ||
+                lowerName.Contains("rock"))
+            {
+                return false;
+            }
+
+            if (lowerName.StartsWith("vegetation_") && !lowerName.Contains("tree"))
+                return true;
+
+            return ContainsAny(lowerName, SoftVegetationKeywords);
+        }
+
+        private static Renderer FindPoolSceneWater(Scene activeScene)
+        {
+            foreach (GameObject root in activeScene.GetRootGameObjects())
+            {
+                foreach (Transform t in root.GetComponentsInChildren<Transform>(includeInactive: true))
+                {
+                    if (t.name.IndexOf("pool_scene", System.StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        foreach (var r in t.GetComponentsInChildren<Renderer>(true))
+                        {
+                            if (r.gameObject.name.IndexOf("LowPolyWater", System.StringComparison.OrdinalIgnoreCase) >= 0)
+                                return r;
+                        }
+                    }
+                }
+            }
+            return null;
         }
 
         private static void EnsureFolderExists(string folderPath)

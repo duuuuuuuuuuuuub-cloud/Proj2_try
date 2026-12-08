@@ -11954,6 +11954,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 576289145}
+  - component: {fileID: 576289146}
   m_Layer: 0
   m_Name: Collet GameObject
   m_TagString: collect
@@ -11976,6 +11977,39 @@ Transform:
   m_Children: []
   m_Father: {fileID: 675983452}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &576289146
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 576289144}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cc158a53db1a4e46970332796153858, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemId: Bridge_01 (6)
+  dropSprite: {fileID: -1909680687, guid: dbb678cd76438f044b67cd439b186ca7, type: 3}
+  pickupSpriteMaterial: {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
+  overrideDropScale: 0
+  customDropScale: {x: 0.45, y: 0.45, z: 0.45}
+  triggerMode: 1
+  dropKey: 102
+  detectRadius: 2.8
+  onlyAllowOnePerIsland: 0
+  allowRepeatDrop: 1
+  repeatCooldown: 2
+  requireLeaveRangeToRepeat: 1
+  promptObject: {fileID: 0}
+  hideVisualAfterDrop: 0
+  visualRoot: {fileID: 0}
+  spawnStartOffset: {x: 0, y: 1, z: 0}
+  dropHorizontalDistance: 1.6
+  dropArcHeight: 2
+  dropDuration: 0.65
+  groundClearance: 0.2
+  pickupTriggerRadius: 1.15
 --- !u!64 &576768085
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -12810,7 +12844,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   wheelConfig: {fileID: 11400000, guid: 1a845f4c506f95d4cbb958b8afc3540f, type: 2}
   defaultDropScale: {x: 0.45, y: 0.45, z: 0.45}
-  perItemScaleOverrides: []
+  perItemScaleOverrides:
+  - itemId: Bridge_01 (3)
+    dropScale: {x: 1.5, y: 1.5, z: 1.5}
   collectedIdsDebug: []
 --- !u!4 &628444545
 Transform:
@@ -13333,6 +13369,10 @@ PrefabInstance:
     - target: {fileID: 2867378945633191798, guid: c4b52f2231930ba4a9908d7d4bc99a12, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2913533438807291044, guid: c4b52f2231930ba4a9908d7d4bc99a12, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3112361027734882072, guid: c4b52f2231930ba4a9908d7d4bc99a12, type: 3}
       propertyPath: m_IsActive
@@ -28328,6 +28368,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1539815662}
+  - component: {fileID: 1539815663}
   m_Layer: 0
   m_Name: Collet GameObject
   m_TagString: collect
@@ -28350,6 +28391,39 @@ Transform:
   m_Children: []
   m_Father: {fileID: 266660926}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1539815663
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1539815661}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cc158a53db1a4e46970332796153858, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemId: Bridge_01 (3)
+  dropSprite: {fileID: 29019632, guid: 9a8e4bfc495185649a3d71afde302b19, type: 3}
+  pickupSpriteMaterial: {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
+  overrideDropScale: 0
+  customDropScale: {x: 0.45, y: 0.45, z: 0.45}
+  triggerMode: 1
+  dropKey: 102
+  detectRadius: 2.8
+  onlyAllowOnePerIsland: 0
+  allowRepeatDrop: 1
+  repeatCooldown: 2
+  requireLeaveRangeToRepeat: 1
+  promptObject: {fileID: 0}
+  hideVisualAfterDrop: 0
+  visualRoot: {fileID: 0}
+  spawnStartOffset: {x: 0, y: 1, z: 0}
+  dropHorizontalDistance: 1.6
+  dropArcHeight: 2
+  dropDuration: 0.65
+  groundClearance: 0.2
+  pickupTriggerRadius: 1.15
 --- !u!1 &1542251297 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7549610213626040785, guid: c735da138a9ac854e826ca7a141f64ec, type: 3}
@@ -29191,6 +29265,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1605026465}
+  - component: {fileID: 1605026466}
   m_Layer: 0
   m_Name: Collet GameObject
   m_TagString: collect
@@ -29213,6 +29288,39 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1957731928}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1605026466
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1605026464}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cc158a53db1a4e46970332796153858, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemId: Bridge_01
+  dropSprite: {fileID: 634579628, guid: b35c7a9720708d04fb89ecb4b7b1e71b, type: 3}
+  pickupSpriteMaterial: {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
+  overrideDropScale: 0
+  customDropScale: {x: 0.45, y: 0.45, z: 0.45}
+  triggerMode: 1
+  dropKey: 102
+  detectRadius: 2.8
+  onlyAllowOnePerIsland: 0
+  allowRepeatDrop: 1
+  repeatCooldown: 2
+  requireLeaveRangeToRepeat: 1
+  promptObject: {fileID: 0}
+  hideVisualAfterDrop: 0
+  visualRoot: {fileID: 0}
+  spawnStartOffset: {x: 0, y: 1, z: 0}
+  dropHorizontalDistance: 1.6
+  dropArcHeight: 2
+  dropDuration: 0.65
+  groundClearance: 0.2
+  pickupTriggerRadius: 1.15
 --- !u!64 &1607076163
 MeshCollider:
   m_ObjectHideFlags: 0
