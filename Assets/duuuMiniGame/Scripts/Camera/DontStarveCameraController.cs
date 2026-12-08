@@ -19,6 +19,11 @@ namespace DuuuMiniGame.CameraSystem
         [Range(5f, 75f)] public float pitchAngle = 25f;
         [Min(0.01f)] public float followSmoothTime = 0.12f;
 
+        [Header("防跌落追踪保护")]
+        [Tooltip("开启后，当玩家 Y 坐标低于 minFollowY（掉出岛屿）时，镜头停止继续向下追踪")]
+        public bool stopFollowBelowMinY = true;
+        public float minFollowY = -2.5f;
+
         [Header("Q / E 饥荒式旋转")]
         public KeyCode rotateLeftKey = KeyCode.Q;
         public KeyCode rotateRightKey = KeyCode.E;
@@ -36,6 +41,7 @@ namespace DuuuMiniGame.CameraSystem
         public float CurrentYaw => _currentYaw;
         public float TargetYaw => _targetYaw;
         public bool InputEnabled { get; set; } = true;
+        public bool FollowPaused { get; private set; }
 
         private float _currentYaw;
         private float _targetYaw;
@@ -100,12 +106,35 @@ namespace DuuuMiniGame.CameraSystem
             if (target == null)
                 return;
 
-            // 平滑插值跟随点与水平角度
-            Vector3 desiredFocus = target.position + targetOffset;
-            _focusPosition = Vector3.SmoothDamp(_focusPosition, desiredFocus, ref _focusVelocity, followSmoothTime);
+            // 玩家掉出岛屿低于 minFollowY 或外部显式暂停追踪时，镜头停留在原安全焦点，不再追着往下掉
+            bool belowSafeHeight = stopFollowBelowMinY && target.position.y < minFollowY;
+            if (!FollowPaused && !belowSafeHeight)
+            {
+                Vector3 desiredFocus = target.position + targetOffset;
+                _focusPosition = Vector3.SmoothDamp(_focusPosition, desiredFocus, ref _focusVelocity, followSmoothTime);
+            }
+
             _currentYaw = Mathf.SmoothDampAngle(_currentYaw, _targetYaw, ref _yawVelocity, rotateSmoothTime);
 
             ApplyTransformImmediate();
+        }
+
+        /// <summary>
+        /// 暂停或恢复镜头对目标的追踪（用于玩家跌落/重生过程）
+        /// </summary>
+        public void SetFollowPaused(bool paused, bool snapToTargetWhenResumed = false)
+        {
+            FollowPaused = paused;
+            if (paused)
+            {
+                _focusVelocity = Vector3.zero;
+            }
+            else if (snapToTargetWhenResumed && target != null)
+            {
+                _focusPosition = target.position + targetOffset;
+                _focusVelocity = Vector3.zero;
+                ApplyTransformImmediate();
+            }
         }
 
         private void ApplyTransformImmediate()

@@ -261,6 +261,29 @@ public class Player : MonoBehaviour
         }
     }
 
+    /// <summary>安全瞬移到指定世界坐标并彻底清零物理速度（用于 CheckPoint 重生）</summary>
+    public void TeleportTo(Vector3 worldPosition)
+    {
+        targetVelocity = Vector3.zero;
+        currentVelocity = Vector3.zero;
+        velocitySmoothRef = Vector3.zero;
+        jumpBufferTimer = 0f;
+        coyoteTimer = 0f;
+        jumpIgnoreGroundTimer = 0f;
+
+        if (rb != null)
+        {
+            rb.velocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+            rb.position = worldPosition;
+        }
+
+        transform.position = worldPosition;
+
+        if (spriteAnimator != null)
+            spriteAnimator.SetMoveSpeed(0f, moveSpeed);
+    }
+
     /// <summary>按皮肤索引切换角色皮肤</summary>
     public void SetSkin(int skinIndex)
     {
