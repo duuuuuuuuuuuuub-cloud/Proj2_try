@@ -6,7 +6,7 @@ namespace DuuuMiniGame.Ending
 {
     /// <summary>
     /// 结局流程总控：
-    /// 锁定玩家输入 -> 摄像机平滑切换跟随 UFO -> 播放 UFO 启动飞走动画 -> 飞离后半段触发黑屏结束
+    /// 锁定玩家输入 -> 摄像机平滑切换跟随 UFO -> 播放 UFO 点火/悬浮/加速缩小飞离/星星闪光 -> 闪光完成后黑屏结束
     /// </summary>
     public class EndingSequenceController : MonoBehaviour
     {
@@ -25,8 +25,8 @@ namespace DuuuMiniGame.Ending
         [Min(0f)] public float delayBeforeTakeoff = 0.7f;
 
         [Header("黑屏淡入时机")]
-        [Tooltip("UFO 开始高速飞离后延迟多少秒启动黑屏淡入")]
-        [Min(0f)] public float fadeStartDelayAfterFlyAway = 1.1f;
+        [Tooltip("星星闪光结束后延迟多少秒开始黑屏淡入（默认 0.15s 衔接最自然）")]
+        [Min(0f)] public float fadeDelayAfterStarFlash = 0.15f;
 
         private Sequence _endingSequence;
         private Sequence _fadeDelaySequence;
@@ -63,28 +63,23 @@ namespace DuuuMiniGame.Ending
             if (delayBeforeTakeoff > 0.01f)
                 _endingSequence.ChainDelay(delayBeforeTakeoff);
 
-            // 2. 启动 UFO 点火 -> 悬浮 -> 飞走动画
+            // 2. 启动 UFO 点火 -> 悬浮 -> 缩小飞走 -> 天空星星闪光 -> 黑屏结束
             _endingSequence.ChainCallback(() =>
             {
                 if (ufoAnimator != null)
                 {
                     ufoAnimator.PlayTakeoff(
-                        onFlyAwayStarted: ScheduleFadeToBlack,
-                        onCompleted: () =>
-                        {
-                            // 兜底：若尚未淡入则立即黑屏
-                            if (endingFadeView != null && !endingFadeView.gameObject.activeSelf)
-                                endingFadeView.FadeToBlack();
-                        });
+                        onStarFlashStarted: null,
+                        onCompleted: TriggerFadeToBlack);
                 }
-                else if (endingFadeView != null)
+                else
                 {
-                    endingFadeView.FadeToBlack();
+                    TriggerFadeToBlack();
                 }
             });
         }
 
-        private void ScheduleFadeToBlack()
+        private void TriggerFadeToBlack()
         {
             if (endingFadeView == null)
                 return;
@@ -92,10 +87,10 @@ namespace DuuuMiniGame.Ending
             if (_fadeDelaySequence.isAlive)
                 _fadeDelaySequence.Stop();
 
-            if (fadeStartDelayAfterFlyAway > 0.01f)
+            if (fadeDelayAfterStarFlash > 0.01f)
             {
                 _fadeDelaySequence = Sequence.Create()
-                    .ChainDelay(fadeStartDelayAfterFlyAway)
+                    .ChainDelay(fadeDelayAfterStarFlash)
                     .ChainCallback(() =>
                     {
                         if (endingFadeView != null)
