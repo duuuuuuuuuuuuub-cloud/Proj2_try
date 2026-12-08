@@ -13,6 +13,14 @@ namespace DuuuMiniGame.Collectibles
         public Sprite icon;
     }
 
+    [Serializable]
+    public class CollectibleDropScaleOverride
+    {
+        [Tooltip("物品 ID（对应桥名，如 Bridge_01）")]
+        public string itemId;
+        public Vector3 dropScale = Vector3.one * 0.45f;
+    }
+
     /// <summary>
     /// 8 种岛屿收集物品的全局进度管理器（单一数据源：自动从 SkinWheelConfig.slots 提取唯一掉落物）
     /// </summary>
@@ -20,6 +28,13 @@ namespace DuuuMiniGame.Collectibles
     {
         [Header("数据源")]
         public SkinWheelConfig wheelConfig;
+
+        [Header("掉落物品大小全局配置")]
+        [Tooltip("全场景掉落到地面的物品默认缩放大小")]
+        public Vector3 defaultDropScale = Vector3.one * 0.45f;
+
+        [Tooltip("可选：按 itemId（桥名）为特定岛屿的掉落物品单独设置缩放大小")]
+        public List<CollectibleDropScaleOverride> perItemScaleOverrides = new List<CollectibleDropScaleOverride>();
 
         [Header("运行时调试（只读）")]
         [SerializeField] private List<string> collectedIdsDebug = new List<string>();
@@ -112,6 +127,24 @@ namespace DuuuMiniGame.Collectibles
                 return null;
 
             return _entryMap.TryGetValue(itemId, out var entry) ? entry : null;
+        }
+
+        /// <summary>
+        /// 获取指定收集物的掉落缩放大小（优先按 itemId 覆盖表，否则返回 defaultDropScale）
+        /// </summary>
+        public Vector3 GetDropScale(string itemId)
+        {
+            if (!string.IsNullOrEmpty(itemId) && perItemScaleOverrides != null)
+            {
+                for (int i = 0; i < perItemScaleOverrides.Count; i++)
+                {
+                    var ov = perItemScaleOverrides[i];
+                    if (ov != null && string.Equals(ov.itemId, itemId, StringComparison.OrdinalIgnoreCase))
+                        return ov.dropScale;
+                }
+            }
+
+            return defaultDropScale;
         }
 
         public bool IsCollected(string itemId)

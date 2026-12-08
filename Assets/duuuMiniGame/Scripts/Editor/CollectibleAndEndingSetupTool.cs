@@ -78,8 +78,8 @@ namespace DuuuMiniGame.EditorTools
                 Debug.LogWarning("[CollectibleSetup] 未在场景中找到 SkinWheelPanelView，跳过 UI 搭建。");
             }
 
-            // 3. 在 8 个外岛分别生成 IslandDropSource（按 SkinWheelConfig 提取的 8 种唯一掉落物）
-            int dropSourceCount = SetupEightIslandDropSources(wheelConfig);
+            // 3. 扫描当前场景中所有 Tag 为 collect（兼容 collet）的物体并挂载 IslandDropSource
+            int dropSourceCount = ConfigureCollectTaggedDropSources(wheelConfig);
 
             // 4. 为 UFO 挂载 UfoTakeoffAnimator 并配置 EndingSequenceController
             UfoTakeoffAnimator ufoAnimator = SetupUfoAnimator();
@@ -112,9 +112,24 @@ namespace DuuuMiniGame.EditorTools
             Debug.Log(
                 $"[CollectibleSetup] 搭建完成！\n" +
                 $"1) 已在 SkinWheelPanel 左侧添加 8 物品 Scroll View，并将 Select / Close 移至右下角上下排列；\n" +
-                $"2) 已在 8 个外岛布置 {dropSourceCount} 个 IslandDropSource（可在 Scene 视图微调各岛具体位置，默认靠近按 F 掉落，也可在 Inspector 改为靠近自动掉落）；\n" +
-                $"3) 已为 UFO 绑定 UfoTakeoffAnimator 与黑屏结束遮罩（测试时可在 Play 模式下右键 CollectibleManager ->「调试：一键收集全部物品」直接验证 Repair 融合与 UFO 起飞结局！）；\n" +
+                $"2) 已为场景中 {dropSourceCount} 个 Tag=collect 的岛屿景物挂载并配置 IslandDropSource；\n" +
+                $"3) 已为 UFO 绑定 UfoTakeoffAnimator 与黑屏结束遮罩；\n" +
                 "4) 请按 Ctrl+S 保存场景。");
+        }
+
+        [MenuItem("Tools/duuuMiniGame/场景工具/12. 重新扫描 Tag=collect 物体并配置岛屿掉落源", priority = 47)]
+        public static void ReconfigureCollectTaggedDropSourcesMenu()
+        {
+            var wheelConfig = AssetDatabase.LoadAssetAtPath<SkinWheelConfig>(ConfigAssetPath);
+            if (wheelConfig == null)
+            {
+                Debug.LogError($"[CollectibleSetup] 未找到 {ConfigAssetPath}，请先执行菜单 9。");
+                return;
+            }
+
+            int count = ConfigureCollectTaggedDropSources(wheelConfig);
+            EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+            Debug.Log($"[CollectibleSetup] 已完成 Tag=collect 掉落源重新配置，共配置 {count} 个物体！请按 Ctrl+S 保存场景。");
         }
 
         private static CollectibleScrollView EnsureLeftCollectibleScrollView(Transform panelTransform)
@@ -343,14 +358,22 @@ namespace DuuuMiniGame.EditorTools
             return fadeView;
         }
 
-        private static int SetupEightIslandDropSources(SkinWheelConfig wheelConfig)
+        private static int ConfigureCollectTaggedDropSources(SkinWheelConfig wheelConfig)
         {
+            // 1. 清理之前旧版本创建的占位父节点 IslandDropSources（避免重复掉落源）
+            GameObject legacyRoot = GameObject.Find("IslandDropSources");
+            if (legacyRoot != null)
+            {
+                Undo.DestroyObjectImmediate(legacyRoot);
+                Debug.Log("[CollectibleSetup] 已清理旧的占位节点 IslandDropSources，改为直接挂载在岛屿 Tag=collect 物体上。");
+            }
+
+            Material cutoutMat = AssetDatabase.LoadAssetAtPath<Material>(CutoutMatPath);
             var islandObj = GameObject.Find("Island");
             Vector3 islandCenter = islandObj != null ? islandObj.transform.position : Vector3.zero;
-            Material cutoutMat = AssetDatabase.LoadAssetAtPath<Material>(CutoutMatPath);
 
-            // 提取 SkinWheelConfig 中 8 种唯一的岛屿掉落物
-            var uniqueItems = new List<(string itemId, Sprite icon)>();
+            // 2. 从 SkinWheelConfig 提取 8 座桥及其唯一掉落物图标，并建立每座桥对应的外岛锚点坐标
+            var islandTargets = new List<(string itemId, Sprite icon, Vector3 anchorPos)>();
             var seenIds = new HashSet<string>();
             var seenSprites = new HashSet<Sprite>();
 
@@ -365,77 +388,97 @@ namespace DuuuMiniGame.EditorTools
                 string id = !string.IsNullOrEmpty(slot.bridgeObjectName) ? slot.bridgeObjectName : icon.name;
                 if (seenIds.Add(id) && seenSprites.Add(icon))
                 {
-                    uniqueItems.Add((id, icon));
+                    Vector3 anchor = ResolveIslandAnchorPosition(id, islandCenter);
+                    islandTargets.Add((id, icon, anchor));
                 }
             }
 
-            GameObject root = GameObject.Find("IslandDropSources");
-            if (root == null)
+            if (islandTargets.Count == 0)
             {
-                root = new GameObject("IslandDropSources");
-                Undo.RegisterCreatedObjectUndo(root, "Create IslandDropSources");
+                Debug.LogWarning("[CollectibleSetup] SkinWheelConfig 中未找到任何 Island Drop Icons。");
+                return 0;
             }
 
-            int createdOrUpdated = 0;
-            foreach (var (itemId, icon) in uniqueItems)
+            // 3. 扫描当前场景中所有 Tag 为 "collect"（或 "collet"）的物体
+            var activeScene = SceneManager.GetActiveScene();
+            var matchedPerIsland = new Dictionary<string, int>();
+            foreach (var target in islandTargets)
+                matchedPerIsland[target.itemId] = 0;
+
+            int configuredCount = 0;
+            foreach (GameObject root in activeScene.GetRootGameObjects())
             {
-                string goName = $"DropSource_{itemId}";
-                Transform existing = root.transform.Find(goName);
-                GameObject go;
-
-                if (existing != null)
+                foreach (Transform t in root.GetComponentsInChildren<Transform>(includeInactive: true))
                 {
-                    go = existing.gameObject;
+                    if (!IsCollectTagged(t.gameObject))
+                        continue;
+
+                    // 根据水平距离找到该物体所属的最近外岛（对应桥名与掉落物 Sprite）
+                    var nearest = FindNearestIsland(t.position, islandTargets);
+
+                    var source = t.GetComponent<IslandDropSource>();
+                    if (source == null)
+                        source = Undo.AddComponent<IslandDropSource>(t.gameObject);
+
+                    Undo.RecordObject(source, "Configure IslandDropSource on collect object");
+                    source.itemId = nearest.itemId;
+                    source.dropSprite = nearest.icon;
+                    source.pickupSpriteMaterial = cutoutMat;
+                    source.triggerMode = DropTriggerMode.AutoOnTriggerEnter;
+                    source.hideVisualAfterDrop = false;
+                    source.stopIfItemAlreadyCollected = true;
+                    EditorUtility.SetDirty(source);
+
+                    matchedPerIsland[nearest.itemId]++;
+                    configuredCount++;
                 }
-                else
-                {
-                    go = new GameObject(goName, typeof(SphereCollider), typeof(IslandDropSource));
-                    Undo.RegisterCreatedObjectUndo(go, $"Create {goName}");
-                    go.transform.SetParent(root.transform, true);
-                    go.transform.position = CalculateIslandDropPosition(itemId, islandCenter);
-
-                    // 创建默认可见视觉提示子节点（后续可自行替换为你喜欢的宝箱/祭坛/石头模型）
-                    GameObject visual = new GameObject("Visual", typeof(SpriteRenderer), typeof(SpriteBillboard));
-                    visual.transform.SetParent(go.transform, false);
-                    visual.transform.localPosition = new Vector3(0f, 0.8f, 0f);
-                    visual.transform.localScale = Vector3.one * 0.55f;
-
-                    var sr = visual.GetComponent<SpriteRenderer>();
-                    sr.sprite = icon;
-                    if (cutoutMat != null)
-                        sr.sharedMaterial = cutoutMat;
-
-                    visual.GetComponent<SpriteBillboard>().lockYAxis = true;
-                }
-
-                var col = go.GetComponent<SphereCollider>();
-                if (col == null) col = Undo.AddComponent<SphereCollider>(go);
-                col.isTrigger = true;
-                col.radius = 2.2f;
-                col.center = new Vector3(0f, 0.8f, 0f);
-
-                var source = go.GetComponent<IslandDropSource>();
-                if (source == null) source = Undo.AddComponent<IslandDropSource>(go);
-                Undo.RecordObject(source, "Configure IslandDropSource");
-                source.itemId = itemId;
-                source.dropSprite = icon;
-                source.pickupSpriteMaterial = cutoutMat;
-                source.triggerMode = DropTriggerMode.PressKeyInRange;
-                source.dropKey = KeyCode.F;
-                var visualTf = go.transform.Find("Visual");
-                if (visualTf != null)
-                    source.visualRoot = visualTf.gameObject;
-                EditorUtility.SetDirty(source);
-
-                createdOrUpdated++;
             }
 
-            return createdOrUpdated;
+            // 输出每个岛的配置统计，方便一眼看出哪些岛还未给景物打上 collect 标签
+            var summary = new System.Text.StringBuilder("[CollectibleSetup] 各岛 Tag=collect 掉落源配置统计：\n");
+            foreach (var kv in matchedPerIsland)
+            {
+                string status = kv.Value > 0 ? $"{kv.Value} 个景物" : "0 个（尚未发现 Tag=collect 物体，标记后再执行一次菜单 12 即可）";
+                summary.AppendLine($"  - {kv.Key}: {status}");
+            }
+            Debug.Log(summary.ToString());
+
+            return configuredCount;
         }
 
-        private static Vector3 CalculateIslandDropPosition(string bridgeName, Vector3 islandCenter)
+        private static bool IsCollectTagged(GameObject go)
         {
-            // 优先基于已布置的桥头 CheckPoint，再往外岛深处延伸 4.5m 并射线贴地
+            if (go == null)
+                return false;
+
+            string tag = go.tag;
+            return string.Equals(tag, "collect", System.StringComparison.OrdinalIgnoreCase)
+                || string.Equals(tag, "collet", System.StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static (string itemId, Sprite icon, Vector3 anchorPos) FindNearestIsland(
+            Vector3 objPos,
+            List<(string itemId, Sprite icon, Vector3 anchorPos)> targets)
+        {
+            var best = targets[0];
+            float bestSqrDist = float.MaxValue;
+
+            for (int i = 0; i < targets.Count; i++)
+            {
+                Vector3 d = objPos - targets[i].anchorPos;
+                float sqrDist = d.x * d.x + d.z * d.z;
+                if (sqrDist < bestSqrDist)
+                {
+                    bestSqrDist = sqrDist;
+                    best = targets[i];
+                }
+            }
+
+            return best;
+        }
+
+        private static Vector3 ResolveIslandAnchorPosition(string bridgeName, Vector3 islandCenter)
+        {
             GameObject cp = GameObject.Find($"CheckPoint_{bridgeName}");
             Vector3 anchor = cp != null ? cp.transform.position : islandCenter;
 
@@ -452,13 +495,7 @@ namespace DuuuMiniGame.EditorTools
                 radialDir = Vector3.forward;
             radialDir.Normalize();
 
-            Vector3 candidate = anchor + radialDir * 4.5f;
-            if (Physics.Raycast(candidate + Vector3.up * 8f, Vector3.down, out RaycastHit hit, 20f, ~0, QueryTriggerInteraction.Ignore))
-            {
-                return hit.point;
-            }
-
-            return anchor;
+            return anchor + radialDir * 5.0f;
         }
 
         private static UfoTakeoffAnimator SetupUfoAnimator()

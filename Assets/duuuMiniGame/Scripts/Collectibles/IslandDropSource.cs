@@ -11,10 +11,11 @@ namespace DuuuMiniGame.Collectibles
     }
 
     /// <summary>
-    /// 放置在每个外岛上的收集物掉落源：
-    /// 玩家靠近按 F（或自动）触发后，用 PrimeTween 非线性抛物线将对应收集物弹落到地面上，供玩家走近拾取。
+    /// 挂载在岛屿上 Tag = collect 的景物（如 tree_01、gold_01、crystal_01、boneknife_01、触手等）上：
+    /// - 基于水平距离检测玩家靠近（兼容物体本身已有的实心 Collider，无需额外 Trigger）
+    /// - 靠近自动或按 F 触发后，用 PrimeTween 非线性抛物线将对应收集物抖落到地面上，供玩家拾取
+    /// - 支持单物体或通过 CollectibleManager 全局配置掉落物品的缩放大小
     /// </summary>
-    [RequireComponent(typeof(Collider))]
     public class IslandDropSource : MonoBehaviour
     {
         [Header("掉落物品配置")]
@@ -22,15 +23,25 @@ namespace DuuuMiniGame.Collectibles
         public string itemId;
         [Tooltip("留空则自动从 CollectibleManager 按 itemId 读取图标")]
         public Sprite dropSprite;
-        [Tooltip("可选：掉落物 Sprite 使用的 Cutout 材质（防半透明排序穿帮）")]
+        [Tooltip("可选：掉落物 Sprite 使用的 Cutout 材质（防半透明水面排序穿帮）")]
         public Material pickupSpriteMaterial;
 
-        [Header("触发方式")]
-        public DropTriggerMode triggerMode = DropTriggerMode.PressKeyInRange;
+        [Header("掉落物品大小配置")]
+        [Tooltip("勾选后使用下方自定义大小；不勾选则使用 CollectibleManager 的全局/按物品大小配置")]
+        public bool overrideDropScale = false;
+        public Vector3 customDropScale = Vector3.one * 0.45f;
+
+        [Header("触发方式与检测范围")]
+        public DropTriggerMode triggerMode = DropTriggerMode.AutoOnTriggerEnter;
         public KeyCode dropKey = KeyCode.F;
+        [Tooltip("玩家靠近到该半径内即可触发掉落（米）")]
+        [Min(0.5f)] public float detectRadius = 2.8f;
+        [Tooltip("该岛对应的收集物一旦已被玩家拾取，同岛其余 collect 景物是否停止再掉落")]
+        public bool stopIfItemAlreadyCollected = true;
         [Tooltip("可选：靠近时显示的提示物体（如 [F] 提示）")]
         public GameObject promptObject;
-        [Tooltip("可选：掉落后隐藏自身的视觉子节点")]
+        [Tooltip("掉落后是否隐藏本景物（默认 false，保留树/矿石/触手本身）")]
+        public bool hideVisualAfterDrop = false;
         public GameObject visualRoot;
 
         [Header("PrimeTween 掉落抛物线动画")]
@@ -38,20 +49,20 @@ namespace DuuuMiniGame.Collectibles
         public float dropHorizontalDistance = 1.6f;
         public float dropArcHeight = 2.0f;
         [Min(0.1f)] public float dropDuration = 0.65f;
-        public Vector3 pickupScale = Vector3.one * 0.45f;
         public float pickupTriggerRadius = 1.15f;
 
         public bool HasDropped { get; private set; }
 
         private CollectibleManager _collectibleManager;
+        private Player _player;
         private bool _isPlayerInRange;
-        private Transform _lastPlayerTransform;
         private Sequence _dropSequence;
         private Tween _sourcePunchTween;
 
         private void Start()
         {
             _collectibleManager = FindObjectOfType<CollectibleManager>();
+            _player = FindObjectOfType<Player>();
 
             if (dropSprite == null && _collectibleManager != null)
             {
@@ -63,56 +74,53 @@ namespace DuuuMiniGame.Collectibles
             if (promptObject != null)
                 promptObject.SetActive(false);
 
-            // 若初始就已收集，隐藏状态
-            if (_collectibleManager != null && _collectibleManager.IsCollected(itemId))
+            if (stopIfItemAlreadyCollected && _collectibleManager != null && _collectibleManager.IsCollected(itemId))
             {
                 HasDropped = true;
-                if (visualRoot != null) visualRoot.SetActive(false);
+                if (hideVisualAfterDrop && visualRoot != null)
+                    visualRoot.SetActive(false);
             }
         }
 
         private void Update()
         {
-            if (HasDropped || !_isPlayerInRange)
+            if (HasDropped)
                 return;
 
-            if (triggerMode == DropTriggerMode.PressKeyInRange && Input.GetKeyDown(dropKey))
+            if (stopIfItemAlreadyCollected && _collectibleManager != null && _collectibleManager.IsCollected(itemId))
+            {
+                HasDropped = true;
+                if (promptObject != null) promptObject.SetActive(false);
+                return;
+            }
+
+            if (_player == null)
+            {
+                _player = FindObjectOfType<Player>();
+                if (_player == null) return;
+            }
+
+            Vector3 diff = _player.transform.position - transform.position;
+            float sqrDist = diff.x * diff.x + diff.z * diff.z;
+            bool inRangeNow = sqrDist <= detectRadius * detectRadius && Mathf.Abs(diff.y) <= 4.0f;
+
+            if (inRangeNow != _isPlayerInRange)
+            {
+                _isPlayerInRange = inRangeNow;
+                if (promptObject != null)
+                    promptObject.SetActive(_isPlayerInRange && triggerMode == DropTriggerMode.PressKeyInRange);
+
+                if (_isPlayerInRange && triggerMode == DropTriggerMode.AutoOnTriggerEnter)
+                {
+                    TriggerDrop();
+                    return;
+                }
+            }
+
+            if (_isPlayerInRange && triggerMode == DropTriggerMode.PressKeyInRange && Input.GetKeyDown(dropKey))
             {
                 TriggerDrop();
             }
-        }
-
-        private void OnTriggerEnter(Collider other)
-        {
-            Player player = other.GetComponentInParent<Player>();
-            if (player == null && !other.CompareTag("Player"))
-                return;
-
-            _isPlayerInRange = true;
-            _lastPlayerTransform = player != null ? player.transform : other.transform;
-
-            if (!HasDropped)
-            {
-                if (triggerMode == DropTriggerMode.AutoOnTriggerEnter)
-                {
-                    TriggerDrop();
-                }
-                else if (promptObject != null)
-                {
-                    promptObject.SetActive(true);
-                }
-            }
-        }
-
-        private void OnTriggerExit(Collider other)
-        {
-            Player player = other.GetComponentInParent<Player>();
-            if (player == null && !other.CompareTag("Player"))
-                return;
-
-            _isPlayerInRange = false;
-            if (promptObject != null)
-                promptObject.SetActive(false);
         }
 
         public void TriggerDrop()
@@ -131,15 +139,17 @@ namespace DuuuMiniGame.Collectibles
                     dropSprite = entry.icon;
             }
 
-            // 1. 源物体弹性抖动反馈
+            Vector3 targetPickupScale = ResolveDropScale();
+
+            // 1. 源景物弹性抖动反馈（摇树/敲矿手感）
             Transform shakeTarget = visualRoot != null ? visualRoot.transform : transform;
             if (_sourcePunchTween.isAlive) _sourcePunchTween.Stop();
-            _sourcePunchTween = Tween.PunchScale(shakeTarget, Vector3.one * 0.25f, 0.3f, frequency: 8);
+            _sourcePunchTween = Tween.PunchScale(shakeTarget, Vector3.one * 0.16f, 0.28f, frequency: 8);
 
-            // 2. 计算落点（朝玩家方向或随机偏移一点，并向下射线贴合地面）
+            // 2. 计算落点（朝向玩家前方落，避免掉到树后面或悬崖外，并射线贴合地面）
             Vector3 startPos = transform.position + spawnStartOffset;
-            Vector3 dir = _lastPlayerTransform != null
-                ? (_lastPlayerTransform.position - transform.position)
+            Vector3 dir = _player != null
+                ? (_player.transform.position - transform.position)
                 : transform.forward;
             dir.y = 0f;
             if (dir.sqrMagnitude < 0.01f)
@@ -173,7 +183,7 @@ namespace DuuuMiniGame.Collectibles
             var pickup = dropGo.AddComponent<CollectiblePickup>();
             pickup.Initialize(itemId, _collectibleManager);
 
-            // 4. PrimeTween 非线性抛物线弹落动画：水平缓出 + 垂直先抛高再落地弹跳 + 缩放弹性弹出
+            // 4. PrimeTween 非线性抛物线弹落动画：水平缓出 + 垂直抛高弹跳落地 + 缩放弹性弹出到配置大小
             float upTime = dropDuration * 0.42f;
             float downTime = dropDuration * 0.58f;
             float peakY = Mathf.Max(startPos.y, landingPos.y) + dropArcHeight;
@@ -198,22 +208,33 @@ namespace DuuuMiniGame.Collectibles
                     .Chain(Tween.PositionY(dropGo.transform, startPos.y, peakY, upTime, Ease.OutQuad))
                     .Chain(Tween.PositionY(dropGo.transform, peakY, landingPos.y, downTime, Ease.OutBounce)));
 
-            _dropSequence.Group(Tween.Scale(dropGo.transform, Vector3.zero, pickupScale, dropDuration * 0.5f, Ease.OutBack));
+            _dropSequence.Group(Tween.Scale(dropGo.transform, Vector3.zero, targetPickupScale, dropDuration * 0.5f, Ease.OutBack));
 
             _dropSequence.ChainCallback(() =>
             {
                 if (pickup != null)
                     pickup.EnablePickup();
 
-                if (visualRoot != null)
+                if (hideVisualAfterDrop && visualRoot != null)
                     visualRoot.SetActive(false);
             });
         }
 
-        private void OnDrawGizmos()
+        private Vector3 ResolveDropScale()
         {
-            Gizmos.color = HasDropped ? Color.gray : new Color(1f, 0.55f, 0.1f, 0.95f);
-            Gizmos.DrawWireSphere(transform.position + Vector3.up * 0.6f, 0.5f);
+            if (overrideDropScale)
+                return customDropScale;
+
+            if (_collectibleManager != null)
+                return _collectibleManager.GetDropScale(itemId);
+
+            return customDropScale;
+        }
+
+        private void OnDrawGizmosSelected()
+        {
+            Gizmos.color = HasDropped ? Color.gray : new Color(1f, 0.7f, 0.1f, 0.9f);
+            Gizmos.DrawWireSphere(transform.position, detectRadius);
         }
 
         private void OnDestroy()
