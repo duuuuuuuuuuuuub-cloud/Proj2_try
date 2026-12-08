@@ -16,7 +16,7 @@ namespace DuuuMiniGame.CameraSystem
 
         [Header("视角距离与俯仰")]
         [Min(2f)] public float distance = 14f;
-        [Range(5f, 75f)] public float pitchAngle = 25f;
+        [Range(-60f, 75f)] public float pitchAngle = 25f;
         [Min(0.01f)] public float followSmoothTime = 0.12f;
 
         [Header("防跌落追踪保护")]
@@ -48,6 +48,8 @@ namespace DuuuMiniGame.CameraSystem
         private float _yawVelocity;
         private Vector3 _focusPosition;
         private Vector3 _focusVelocity;
+        private bool _lookAtTargetOverride;
+        private float _lookAtSmoothSpeed = 4f;
 
         private void Start()
         {
@@ -120,6 +122,31 @@ namespace DuuuMiniGame.CameraSystem
         }
 
         /// <summary>
+        /// 切换镜头追踪目标（如结局时切换跟踪起飞的 UFO）
+        /// </summary>
+        public void FocusOnTarget(
+            Transform newTarget,
+            Vector3 newOffset,
+            float newFollowSmoothTime = 0.35f,
+            float? newPitchAngle = null,
+            float? newDistance = null,
+            bool lookAtTarget = false)
+        {
+            target = newTarget;
+            targetOffset = newOffset;
+            followSmoothTime = Mathf.Max(0.02f, newFollowSmoothTime);
+            stopFollowBelowMinY = false;
+            FollowPaused = false;
+            InputEnabled = false;
+            _lookAtTargetOverride = lookAtTarget;
+
+            if (newPitchAngle.HasValue)
+                pitchAngle = newPitchAngle.Value;
+            if (newDistance.HasValue)
+                distance = Mathf.Max(2f, newDistance.Value);
+        }
+
+        /// <summary>
         /// 暂停或恢复镜头对目标的追踪（用于玩家跌落/重生过程）
         /// </summary>
         public void SetFollowPaused(bool paused, bool snapToTargetWhenResumed = false)
@@ -139,11 +166,24 @@ namespace DuuuMiniGame.CameraSystem
 
         private void ApplyTransformImmediate()
         {
-            Quaternion rotation = Quaternion.Euler(pitchAngle, _currentYaw, 0f);
-            Vector3 offset = rotation * new Vector3(0f, 0f, -distance);
+            Quaternion orbitRotation = Quaternion.Euler(pitchAngle, _currentYaw, 0f);
+            Vector3 offset = orbitRotation * new Vector3(0f, 0f, -distance);
 
             transform.position = _focusPosition + offset;
-            transform.rotation = rotation;
+
+            if (_lookAtTargetOverride && target != null)
+            {
+                Vector3 aimPoint = target.position + targetOffset;
+                Vector3 dir = aimPoint - transform.position;
+                if (dir.sqrMagnitude > 0.001f)
+                {
+                    Quaternion desiredRot = Quaternion.LookRotation(dir.normalized, Vector3.up);
+                    transform.rotation = Quaternion.Slerp(transform.rotation, desiredRot, Time.deltaTime * _lookAtSmoothSpeed);
+                    return;
+                }
+            }
+
+            transform.rotation = orbitRotation;
         }
     }
 }

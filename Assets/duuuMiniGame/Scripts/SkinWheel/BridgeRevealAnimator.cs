@@ -215,21 +215,29 @@ namespace DuuuMiniGame.SkinWheel
                     CubeSnapshot cube = _cubes[i];
                     float delay = i * cubeStagger;
 
-                    cubesSeq.Group(
-                        Sequence.Create()
-                            .ChainDelay(delay)
-                            .ChainCallback(() =>
+                    Sequence itemSeq = Sequence.Create();
+                    if (delay > 0f)
+                        itemSeq.ChainDelay(delay);
+
+                    itemSeq
+                        .ChainCallback(() =>
+                        {
+                            if (cube.transform == null) return;
+                            cube.transform.localScale = Vector3.zero;
+                            cube.transform.gameObject.SetActive(true);
+                        })
+                        .Chain(Tween.Custom(
+                            0f,
+                            1f,
+                            Mathf.Max(0.02f, cubeDuration),
+                            onValueChange: t =>
                             {
-                                if (cube.transform == null) return;
-                                cube.transform.localScale = Vector3.zero;
-                                cube.transform.gameObject.SetActive(true);
-                            })
-                            .Chain(Tween.Scale(
-                                cube.transform,
-                                Vector3.zero,
-                                cube.origLocalScale,
-                                cubeDuration,
-                                cubeEase)));
+                                if (cube.transform != null)
+                                    cube.transform.localScale = cube.origLocalScale * t;
+                            },
+                            ease: cubeEase));
+
+                    cubesSeq.Group(itemSeq);
                 }
 
                 _activeSequence.Chain(cubesSeq);
@@ -263,24 +271,33 @@ namespace DuuuMiniGame.SkinWheel
                 for (int i = activeCubes.Count - 1; i >= 0; i--)
                 {
                     CubeSnapshot cube = activeCubes[i];
+                    Vector3 startScale = cube.transform.localScale;
                     int order = (activeCubes.Count - 1) - i;
                     float delay = order * hideCubeStagger;
 
-                    hideCubesSeq.Group(
-                        Sequence.Create()
-                            .ChainDelay(delay)
-                            .Chain(Tween.Scale(
-                                cube.transform,
-                                cube.transform.localScale,
-                                Vector3.zero,
-                                hideCubeDuration,
-                                hideCubeEase))
-                            .ChainCallback(() =>
+                    Sequence itemSeq = Sequence.Create();
+                    if (delay > 0f)
+                        itemSeq.ChainDelay(delay);
+
+                    itemSeq
+                        .Chain(Tween.Custom(
+                            1f,
+                            0f,
+                            Mathf.Max(0.02f, hideCubeDuration),
+                            onValueChange: t =>
                             {
-                                if (cube.transform == null) return;
-                                cube.transform.gameObject.SetActive(false);
-                                cube.transform.localScale = cube.origLocalScale;
-                            }));
+                                if (cube.transform != null)
+                                    cube.transform.localScale = startScale * t;
+                            },
+                            ease: hideCubeEase))
+                        .ChainCallback(() =>
+                        {
+                            if (cube.transform == null) return;
+                            cube.transform.gameObject.SetActive(false);
+                            cube.transform.localScale = cube.origLocalScale;
+                        });
+
+                    hideCubesSeq.Group(itemSeq);
                 }
 
                 _activeSequence.Chain(hideCubesSeq);
@@ -294,11 +311,12 @@ namespace DuuuMiniGame.SkinWheel
                     continue;
 
                 float startT = EstimateSegmentProgress(seg);
+                float duration = Mathf.Max(0.02f, hideSegmentDuration * Mathf.Clamp01(startT));
 
                 _activeSequence.Chain(Tween.Custom(
                     startT,
                     0.001f,
-                    hideSegmentDuration * Mathf.Clamp01(startT),
+                    duration,
                     onValueChange: t =>
                     {
                         if (seg.transform != null)

@@ -4383,7 +4383,7 @@ MonoBehaviour:
   - {fileID: 1558231034}
   - {fileID: 1891066194}
   - {fileID: 1550744740}
-  dropIconSize: {x: 56, y: 56}
+  dropIconSize: {x: 150, y: 150}
   openDuration: 0.32
   closeDuration: 0.2
 --- !u!225 &195027075
@@ -10131,6 +10131,18 @@ PrefabInstance:
     - target: {fileID: 6385945176146025391, guid: 2e021b4bbd8c1aa4d9fcc8703db43b47, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 8383509666789679437, guid: 2e021b4bbd8c1aa4d9fcc8703db43b47, type: 3}
+      propertyPath: jumpHeight
+      value: 2.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 8383509666789679437, guid: 2e021b4bbd8c1aa4d9fcc8703db43b47, type: 3}
+      propertyPath: gravityScale
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8383509666789679437, guid: 2e021b4bbd8c1aa4d9fcc8703db43b47, type: 3}
+      propertyPath: fallGravityMultiplier
+      value: 1.8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -20762,7 +20774,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 220, y: 80}
+  m_SizeDelta: {x: 220, y: 220}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1078633739
 MonoBehaviour:
@@ -24203,7 +24215,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   target: {fileID: 211674331}
   targetOffset: {x: 0, y: 0.5, z: 0}
-  distance: 10
+  distance: 15
   pitchAngle: 25
   followSmoothTime: 0.12
   stopFollowBelowMinY: 1
@@ -34508,7 +34520,7 @@ MonoBehaviour:
   player: {fileID: 512441746}
   cameraController: {fileID: 1357113020}
   defaultCheckPoint: {fileID: 942752108}
-  cameraStopFollowY: -2.5
+  cameraStopFollowY: -4
   fallRespawnY: -12
   respawnDelay: 0.25
   snapCameraOnRespawn: 0
@@ -35671,6 +35683,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2059134581619719561, guid: cccaa4477347f954b81c275b213a172c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2296600930000019810, guid: cccaa4477347f954b81c275b213a172c, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -35974,6 +35990,10 @@ PrefabInstance:
     - target: {fileID: 8121967274876661208, guid: cccaa4477347f954b81c275b213a172c, type: 3}
       propertyPath: m_Name
       value: abyss
+      objectReference: {fileID: 0}
+    - target: {fileID: 8121967274876661208, guid: cccaa4477347f954b81c275b213a172c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8139917238580934430, guid: cccaa4477347f954b81c275b213a172c, type: 3}
       propertyPath: m_IsActive
@@ -36582,7 +36602,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -39090,6 +39110,8 @@ SceneRoots:
   - {fileID: 691750096}
   - {fileID: 512441744}
   - {fileID: 1572354257}
+  - {fileID: 253973813}
+  - {fileID: 1857031287}
   - {fileID: 1357113018}
   - {fileID: 669024928}
   - {fileID: 1363151227}
@@ -39098,5 +39120,3 @@ SceneRoots:
   - {fileID: 545055288}
   - {fileID: 719071609}
   - {fileID: 438889206}
-  - {fileID: 253973813}
-  - {fileID: 1857031287}

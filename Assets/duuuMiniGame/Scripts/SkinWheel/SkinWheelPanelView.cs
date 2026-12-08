@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using DuuuMiniGame.Collectibles;
 using PrimeTween;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -18,6 +20,16 @@ namespace DuuuMiniGame.SkinWheel
         [SerializeField] private Button confirmButton;
         [SerializeField] private Button closeButton;
 
+        [Header("左侧收集物 Scroll View 与修复融合动效")]
+        [SerializeField] private CollectibleScrollView collectibleScrollView;
+        [SerializeField] private RepairFusionAnimator repairFusionAnimator;
+
+        [Header("确认 / 修复按钮文案与配色")]
+        public string selectButtonLabel = "Select";
+        public string repairButtonLabel = "Repair";
+        public Color selectButtonColor = new Color(0.24f, 0.68f, 0.42f, 1f);
+        public Color repairButtonColor = new Color(0.95f, 0.66f, 0.16f, 1f);
+
         [Header("12 个时钟槽位（按顺时针顺序：索引 0 为 12 点方向）")]
         [SerializeField] private List<SkinWheelSlotView> slotViews = new List<SkinWheelSlotView>();
 
@@ -29,6 +41,7 @@ namespace DuuuMiniGame.SkinWheel
         public float closeDuration = 0.2f;
 
         public bool IsOpen { get; private set; }
+        public bool IsPlayingRepairFusion => repairFusionAnimator != null && repairFusionAnimator.IsPlaying;
 
         public event Action<int> OnSlotClicked;
         public event Action OnConfirmClicked;
@@ -37,6 +50,10 @@ namespace DuuuMiniGame.SkinWheel
         private readonly List<Image> _dropIconPool = new List<Image>();
         private Sequence _panelSequence;
         private Sequence _dropsSequence;
+        private Tween _repairBtnPulseTween;
+        private Text _confirmLegacyText;
+        private TMP_Text _confirmTmpText;
+        private Image _confirmButtonBg;
 
         private void Awake()
         {
@@ -44,6 +61,9 @@ namespace DuuuMiniGame.SkinWheel
             {
                 confirmButton.onClick.RemoveAllListeners();
                 confirmButton.onClick.AddListener(() => OnConfirmClicked?.Invoke());
+                _confirmLegacyText = confirmButton.GetComponentInChildren<Text>(true);
+                _confirmTmpText = confirmButton.GetComponentInChildren<TMP_Text>(true);
+                _confirmButtonBg = confirmButton.GetComponent<Image>();
             }
 
             if (closeButton != null)
@@ -52,23 +72,33 @@ namespace DuuuMiniGame.SkinWheel
                 closeButton.onClick.AddListener(() => OnCloseClicked?.Invoke());
             }
 
+            if (collectibleScrollView == null)
+                collectibleScrollView = GetComponentInChildren<CollectibleScrollView>(true);
+            if (repairFusionAnimator == null)
+                repairFusionAnimator = GetComponent<RepairFusionAnimator>();
+
             gameObject.SetActive(false);
         }
 
-        public void InitializeSlots(SkinWheelConfig config)
+        public void InitializeSlots(SkinWheelConfig config, CollectibleManager collectibleManager = null)
         {
-            if (config == null)
-                return;
-
-            for (int i = 0; i < slotViews.Count; i++)
+            if (config != null)
             {
-                var view = slotViews[i];
-                if (view == null) continue;
+                for (int i = 0; i < slotViews.Count; i++)
+                {
+                    var view = slotViews[i];
+                    if (view == null) continue;
 
-                var slotCfg = config.GetSlot(i);
-                view.Bind(i, slotCfg != null ? slotCfg.avatarIcon : null);
-                view.OnSlotClicked -= HandleSlotClicked;
-                view.OnSlotClicked += HandleSlotClicked;
+                    var slotCfg = config.GetSlot(i);
+                    view.Bind(i, slotCfg != null ? slotCfg.avatarIcon : null);
+                    view.OnSlotClicked -= HandleSlotClicked;
+                    view.OnSlotClicked += HandleSlotClicked;
+                }
+            }
+
+            if (collectibleScrollView != null && collectibleManager != null)
+            {
+                collectibleScrollView.Initialize(collectibleManager);
             }
         }
 
@@ -83,6 +113,9 @@ namespace DuuuMiniGame.SkinWheel
                 canvasGroup.blocksRaycasts = true;
                 canvasGroup.interactable = true;
             }
+
+            if (collectibleScrollView != null)
+                collectibleScrollView.RefreshAll(animate: false);
 
             if (!animate)
             {
@@ -104,6 +137,7 @@ namespace DuuuMiniGame.SkinWheel
         public void Hide(Action onHidden = null, bool animate = true)
         {
             StopPanelSequence();
+            StopRepairButtonPulse();
             IsOpen = false;
 
             if (canvasGroup != null)
@@ -133,7 +167,7 @@ namespace DuuuMiniGame.SkinWheel
             });
         }
 
-        public void RefreshStates(SkinWheelRules rules, SkinWheelConfig config, bool animate = true)
+        public void RefreshStates(SkinWheelRules rules, SkinWheelConfig config, bool isRepairMode, bool animate = true)
         {
             if (rules == null || config == null)
                 return;
@@ -146,7 +180,7 @@ namespace DuuuMiniGame.SkinWheel
                 SlotVisualState state;
                 if (i == rules.PendingSlotIndex)
                     state = SlotVisualState.Selected;
-                else if (rules.CanSelect(i))
+                else if (!isRepairMode && rules.CanSelect(i))
                     state = SlotVisualState.Selectable;
                 else
                     state = SlotVisualState.Locked;
@@ -154,13 +188,71 @@ namespace DuuuMiniGame.SkinWheel
                 view.SetVisualState(state, animate);
             }
 
+            SetConfirmButtonMode(isRepairMode, isRepairMode ? true : rules.HasPendingChange);
+
+            if (isRepairMode)
+            {
+                // Repair 模式下清空中心预览掉落物，为 8 件收集物飞入中心融合腾出空间
+                RefreshCenterDropIcons(null, animate: false);
+            }
+            else
+            {
+                var previewSlot = config.GetSlot(rules.PendingSlotIndex);
+                RefreshCenterDropIcons(previewSlot != null ? previewSlot.islandDropIcons : null, animate);
+            }
+        }
+
+        public void SetConfirmButtonMode(bool isRepairMode, bool interactable)
+        {
+            StopRepairButtonPulse();
+
             if (confirmButton != null)
             {
-                confirmButton.interactable = rules.HasPendingChange;
+                confirmButton.interactable = interactable;
+                confirmButton.transform.localScale = Vector3.one;
             }
 
-            var previewSlot = config.GetSlot(rules.PendingSlotIndex);
-            RefreshCenterDropIcons(previewSlot != null ? previewSlot.islandDropIcons : null, animate);
+            string label = isRepairMode ? repairButtonLabel : selectButtonLabel;
+            if (_confirmLegacyText != null) _confirmLegacyText.text = label;
+            if (_confirmTmpText != null) _confirmTmpText.text = label;
+            if (_confirmButtonBg != null) _confirmButtonBg.color = isRepairMode ? repairButtonColor : selectButtonColor;
+
+            if (isRepairMode && interactable && confirmButton != null && gameObject.activeInHierarchy)
+            {
+                _repairBtnPulseTween = Tween.Scale(
+                    confirmButton.transform,
+                    Vector3.one,
+                    Vector3.one * 1.07f,
+                    0.65f,
+                    Ease.InOutSine,
+                    cycles: -1,
+                    cycleMode: CycleMode.Yoyo);
+            }
+        }
+
+        public void SetPanelInteractable(bool interactable)
+        {
+            if (canvasGroup != null)
+                canvasGroup.interactable = interactable;
+        }
+
+        public void PlayRepairFusion(Action onCompleted)
+        {
+            StopRepairButtonPulse();
+            SetPanelInteractable(false);
+
+            if (repairFusionAnimator == null)
+            {
+                repairFusionAnimator = gameObject.AddComponent<RepairFusionAnimator>();
+            }
+
+            RectTransform centerTarget = centerDropsContainer != null ? centerDropsContainer : wheelRoot;
+            repairFusionAnimator.PlayFusion(
+                collectibleScrollView,
+                (RectTransform)transform,
+                wheelRoot,
+                centerTarget,
+                onCompleted);
         }
 
         public void PlayInvalidClickFeedback(int slotIndex)
@@ -208,10 +300,11 @@ namespace DuuuMiniGame.SkinWheel
                 {
                     img.transform.localScale = Vector3.zero;
                     float delay = i * 0.05f;
-                    _dropsSequence.Group(
-                        Sequence.Create()
-                            .ChainDelay(delay)
-                            .Chain(Tween.Scale(img.transform, Vector3.zero, Vector3.one, 0.25f, Ease.OutBack)));
+                    Sequence itemSeq = Sequence.Create();
+                    if (delay > 0f)
+                        itemSeq.ChainDelay(delay);
+                    itemSeq.Chain(Tween.Scale(img.transform, Vector3.zero, Vector3.one, 0.25f, Ease.OutBack));
+                    _dropsSequence.Group(itemSeq);
                 }
                 else
                 {
@@ -231,9 +324,16 @@ namespace DuuuMiniGame.SkinWheel
             if (_dropsSequence.isAlive) _dropsSequence.Stop();
         }
 
+        private void StopRepairButtonPulse()
+        {
+            if (_repairBtnPulseTween.isAlive)
+                _repairBtnPulseTween.Stop();
+        }
+
         private void OnDestroy()
         {
             StopPanelSequence();
+            StopRepairButtonPulse();
         }
     }
 }
