@@ -44,6 +44,8 @@ namespace DuuuMiniGame.Collectibles
             new Dictionary<string, CollectibleEntry>(StringComparer.OrdinalIgnoreCase);
         private readonly HashSet<string> _collectedIds =
             new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        private readonly Dictionary<string, int> _collectedCounts =
+            new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
 
         private bool _initialized;
 
@@ -155,6 +157,14 @@ namespace DuuuMiniGame.Collectibles
             return _collectedIds.Contains(itemId);
         }
 
+        public int GetCollectedCount(string itemId)
+        {
+            if (string.IsNullOrEmpty(itemId))
+                return 0;
+
+            return _collectedCounts.TryGetValue(itemId, out int count) ? count : 0;
+        }
+
         public bool MarkCollected(string itemId)
         {
             EnsureInitialized();
@@ -164,15 +174,20 @@ namespace DuuuMiniGame.Collectibles
                 return false;
             }
 
-            if (!_collectedIds.Add(itemId))
-                return false;
+            bool wasAllCollected = IsAllCollected;
+            bool isFirstTimeForItem = _collectedIds.Add(itemId);
 
-            collectedIdsDebug.Add(itemId);
+            int currentCount = GetCollectedCount(itemId) + 1;
+            _collectedCounts[itemId] = currentCount;
+
+            if (isFirstTimeForItem)
+                collectedIdsDebug.Add(itemId);
+
             OnItemCollected?.Invoke(entry);
 
-            Debug.Log($"[CollectibleManager] 已收集物品：{itemId}（进度 {CollectedCount}/{TotalCount}）");
+            Debug.Log($"[CollectibleManager] 已拾取物品：{itemId}（该物品累计 {currentCount} 个，总种类进度 {CollectedCount}/{TotalCount}）");
 
-            if (IsAllCollected)
+            if (!wasAllCollected && IsAllCollected)
             {
                 Debug.Log("[CollectibleManager] 全部 8 种物品已集齐！请返回中心岛 SkinWheelAltar 进行修复。");
                 OnAllItemsCollected?.Invoke();

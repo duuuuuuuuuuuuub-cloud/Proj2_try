@@ -90,8 +90,8 @@ namespace DuuuMiniGame.EditorTools
             manager.player = player;
             manager.cameraController = cameraController;
             manager.defaultCheckPoint = centerCp;
-            manager.cameraStopFollowY = -2.5f;
-            manager.fallRespawnY = -12f;
+            manager.cameraStopFollowY = -7f;
+            manager.fallRespawnY = -14f;
             EditorUtility.SetDirty(manager);
 
             // 同步更新镜头防跌落阈值

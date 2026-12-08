@@ -426,7 +426,8 @@ namespace DuuuMiniGame.EditorTools
                     source.pickupSpriteMaterial = cutoutMat;
                     source.triggerMode = DropTriggerMode.AutoOnTriggerEnter;
                     source.hideVisualAfterDrop = false;
-                    source.stopIfItemAlreadyCollected = true;
+                    source.onlyAllowOnePerIsland = false;
+                    source.allowRepeatDrop = true;
                     EditorUtility.SetDirty(source);
 
                     matchedPerIsland[nearest.itemId]++;

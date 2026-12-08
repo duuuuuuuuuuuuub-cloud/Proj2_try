@@ -306,6 +306,7 @@ GameObject:
   - component: {fileID: 14289531}
   - component: {fileID: 14289533}
   - component: {fileID: 14289532}
+  - component: {fileID: 14289534}
   m_Layer: 0
   m_Name: gold_01 (3)
   m_TagString: collect
@@ -415,6 +416,39 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 1.5
   m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &14289534
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 14289529}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cc158a53db1a4e46970332796153858, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemId: Bridge_01 (5)
+  dropSprite: {fileID: 1631612514, guid: a4372484c272a68478c82a444cb429f2, type: 3}
+  pickupSpriteMaterial: {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
+  overrideDropScale: 0
+  customDropScale: {x: 0.45, y: 0.45, z: 0.45}
+  triggerMode: 1
+  dropKey: 102
+  detectRadius: 2.8
+  onlyAllowOnePerIsland: 0
+  allowRepeatDrop: 1
+  repeatCooldown: 2
+  requireLeaveRangeToRepeat: 1
+  promptObject: {fileID: 0}
+  hideVisualAfterDrop: 0
+  visualRoot: {fileID: 0}
+  spawnStartOffset: {x: 0, y: 1, z: 0}
+  dropHorizontalDistance: 1.6
+  dropArcHeight: 2
+  dropDuration: 0.65
+  groundClearance: 0.2
+  pickupTriggerRadius: 1.15
 --- !u!64 &19535196
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -1854,6 +1888,7 @@ GameObject:
   - component: {fileID: 25118967}
   - component: {fileID: 25118969}
   - component: {fileID: 25118968}
+  - component: {fileID: 25118970}
   m_Layer: 0
   m_Name: tree_01 (2)
   m_TagString: collect
@@ -1965,6 +2000,39 @@ CapsuleCollider:
   m_Height: 1.5
   m_Direction: 1
   m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &25118970
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 25118965}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cc158a53db1a4e46970332796153858, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemId: Bridge_01 (1)
+  dropSprite: {fileID: -153619438, guid: e105e7ee1d9ee0645ba7c9c5079eb99b, type: 3}
+  pickupSpriteMaterial: {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
+  overrideDropScale: 0
+  customDropScale: {x: 0.45, y: 0.45, z: 0.45}
+  triggerMode: 1
+  dropKey: 102
+  detectRadius: 2.8
+  onlyAllowOnePerIsland: 0
+  allowRepeatDrop: 1
+  repeatCooldown: 2
+  requireLeaveRangeToRepeat: 1
+  promptObject: {fileID: 0}
+  hideVisualAfterDrop: 0
+  visualRoot: {fileID: 0}
+  spawnStartOffset: {x: 0, y: 1, z: 0}
+  dropHorizontalDistance: 1.6
+  dropArcHeight: 2
+  dropDuration: 0.65
+  groundClearance: 0.2
+  pickupTriggerRadius: 1.15
 --- !u!64 &25247092
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -1987,105 +2055,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -9213707296061409588, guid: 8c21116ca220de242a277bea700cdfe6, type: 3}
---- !u!1 &26206863
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 26206864}
-  - component: {fileID: 26206866}
-  - component: {fileID: 26206865}
-  m_Layer: 0
-  m_Name: Visual
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &26206864
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 26206863}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.8, z: 0}
-  m_LocalScale: {x: 0.55, y: 0.55, z: 0.55}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 109039251}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &26206865
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 26206863}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 591924daeb143754d8d0e31c1da2c617, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  targetCamera: {fileID: 0}
-  lockYAxis: 1
---- !u!212 &26206866
-SpriteRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 26206863}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_Sprite: {fileID: 379008312, guid: 57b2fd6f49e9884439ea0dea7351968b, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 2.51, y: 4.32}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
-  m_SpriteSortPoint: 0
 --- !u!64 &31017746
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -2641,6 +2610,7 @@ GameObject:
   - component: {fileID: 80472703}
   - component: {fileID: 80472705}
   - component: {fileID: 80472704}
+  - component: {fileID: 80472706}
   m_Layer: 0
   m_Name: crystal_01 (1)
   m_TagString: collect
@@ -2750,6 +2720,39 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 1.5
   m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &80472706
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 80472701}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cc158a53db1a4e46970332796153858, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemId: Bridge_01 (2)
+  dropSprite: {fileID: 379008312, guid: 57b2fd6f49e9884439ea0dea7351968b, type: 3}
+  pickupSpriteMaterial: {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
+  overrideDropScale: 0
+  customDropScale: {x: 0.45, y: 0.45, z: 0.45}
+  triggerMode: 1
+  dropKey: 102
+  detectRadius: 2.8
+  onlyAllowOnePerIsland: 0
+  allowRepeatDrop: 1
+  repeatCooldown: 2
+  requireLeaveRangeToRepeat: 1
+  promptObject: {fileID: 0}
+  hideVisualAfterDrop: 0
+  visualRoot: {fileID: 0}
+  spawnStartOffset: {x: 0, y: 1, z: 0}
+  dropHorizontalDistance: 1.6
+  dropArcHeight: 2
+  dropDuration: 0.65
+  groundClearance: 0.2
+  pickupTriggerRadius: 1.15
 --- !u!1 &91723586 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7111477713974359068, guid: 4e607d42e1608bc498c8109096fc2eed, type: 3}
@@ -3124,90 +3127,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 7394641811559891004, guid: a0aa2f16d3f7fa7449c2841f3506f75b, type: 3}
---- !u!1 &109039250
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 109039251}
-  - component: {fileID: 109039253}
-  - component: {fileID: 109039252}
-  m_Layer: 0
-  m_Name: DropSource_Bridge_01 (2)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &109039251
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 109039250}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 28.438435, y: -0.08332276, z: -1.9933106}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 26206864}
-  m_Father: {fileID: 1693217640}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &109039252
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 109039250}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0cc158a53db1a4e46970332796153858, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  itemId: Bridge_01 (2)
-  dropSprite: {fileID: 379008312, guid: 57b2fd6f49e9884439ea0dea7351968b, type: 3}
-  pickupSpriteMaterial: {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
-  overrideDropScale: 0
-  customDropScale: {x: 0.45, y: 0.45, z: 0.45}
-  triggerMode: 1
-  dropKey: 102
-  detectRadius: 2.8
-  stopIfItemAlreadyCollected: 1
-  promptObject: {fileID: 0}
-  hideVisualAfterDrop: 0
-  visualRoot: {fileID: 26206863}
-  spawnStartOffset: {x: 0, y: 1, z: 0}
-  dropHorizontalDistance: 1.6
-  dropArcHeight: 2
-  dropDuration: 0.65
-  pickupTriggerRadius: 1.15
---- !u!135 &109039253
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 109039250}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 2.2
-  m_Center: {x: 0, y: 0.8, z: 0}
 --- !u!64 &114619068
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -4094,6 +4013,7 @@ GameObject:
   - component: {fileID: 174772600}
   - component: {fileID: 174772602}
   - component: {fileID: 174772601}
+  - component: {fileID: 174772603}
   m_Layer: 0
   m_Name: tree_01
   m_TagString: collect
@@ -4205,6 +4125,39 @@ CapsuleCollider:
   m_Height: 1.5
   m_Direction: 1
   m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &174772603
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 174772598}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cc158a53db1a4e46970332796153858, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemId: Bridge_01 (1)
+  dropSprite: {fileID: -153619438, guid: e105e7ee1d9ee0645ba7c9c5079eb99b, type: 3}
+  pickupSpriteMaterial: {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
+  overrideDropScale: 0
+  customDropScale: {x: 0.45, y: 0.45, z: 0.45}
+  triggerMode: 1
+  dropKey: 102
+  detectRadius: 2.8
+  onlyAllowOnePerIsland: 0
+  allowRepeatDrop: 1
+  repeatCooldown: 2
+  requireLeaveRangeToRepeat: 1
+  promptObject: {fileID: 0}
+  hideVisualAfterDrop: 0
+  visualRoot: {fileID: 0}
+  spawnStartOffset: {x: 0, y: 1, z: 0}
+  dropHorizontalDistance: 1.6
+  dropArcHeight: 2
+  dropDuration: 0.65
+  groundClearance: 0.2
+  pickupTriggerRadius: 1.15
 --- !u!64 &175723163
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -4227,105 +4180,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 2463503928864784275, guid: f472f4a75e63bd542b79b92c69adbbde, type: 3}
---- !u!1 &182512304
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 182512305}
-  - component: {fileID: 182512307}
-  - component: {fileID: 182512306}
-  m_Layer: 0
-  m_Name: Visual
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &182512305
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 182512304}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.8, z: 0}
-  m_LocalScale: {x: 0.55, y: 0.55, z: 0.55}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 984208226}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &182512306
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 182512304}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 591924daeb143754d8d0e31c1da2c617, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  targetCamera: {fileID: 0}
-  lockYAxis: 1
---- !u!212 &182512307
-SpriteRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 182512304}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_Sprite: {fileID: 597160604, guid: 90d47d4bf7c67cc43a3e51c3da07f910, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 2.44, y: 6.4}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
-  m_SpriteSortPoint: 0
 --- !u!1 &183341384
 GameObject:
   m_ObjectHideFlags: 0
@@ -4465,6 +4319,7 @@ GameObject:
   - component: {fileID: 187177822}
   - component: {fileID: 187177824}
   - component: {fileID: 187177823}
+  - component: {fileID: 187177825}
   m_Layer: 0
   m_Name: crystal_02 (1)
   m_TagString: collect
@@ -4574,6 +4429,39 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 1
   m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &187177825
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 187177820}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cc158a53db1a4e46970332796153858, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemId: Bridge_01 (2)
+  dropSprite: {fileID: 379008312, guid: 57b2fd6f49e9884439ea0dea7351968b, type: 3}
+  pickupSpriteMaterial: {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
+  overrideDropScale: 0
+  customDropScale: {x: 0.45, y: 0.45, z: 0.45}
+  triggerMode: 1
+  dropKey: 102
+  detectRadius: 2.8
+  onlyAllowOnePerIsland: 0
+  allowRepeatDrop: 1
+  repeatCooldown: 2
+  requireLeaveRangeToRepeat: 1
+  promptObject: {fileID: 0}
+  hideVisualAfterDrop: 0
+  visualRoot: {fileID: 0}
+  spawnStartOffset: {x: 0, y: 1, z: 0}
+  dropHorizontalDistance: 1.6
+  dropArcHeight: 2
+  dropDuration: 0.65
+  groundClearance: 0.2
+  pickupTriggerRadius: 1.15
 --- !u!64 &189460132
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -4596,90 +4484,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -7349622239593669847, guid: f472f4a75e63bd542b79b92c69adbbde, type: 3}
---- !u!1 &191453775
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 191453776}
-  - component: {fileID: 191453778}
-  - component: {fileID: 191453777}
-  m_Layer: 0
-  m_Name: DropSource_Bridge_01 (5)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &191453776
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 191453775}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 26.737041, y: -2.5511, z: -27.130386}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1241813903}
-  m_Father: {fileID: 1693217640}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &191453777
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 191453775}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0cc158a53db1a4e46970332796153858, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  itemId: Bridge_01 (5)
-  dropSprite: {fileID: 1631612514, guid: a4372484c272a68478c82a444cb429f2, type: 3}
-  pickupSpriteMaterial: {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
-  overrideDropScale: 0
-  customDropScale: {x: 0.45, y: 0.45, z: 0.45}
-  triggerMode: 1
-  dropKey: 102
-  detectRadius: 2.8
-  stopIfItemAlreadyCollected: 1
-  promptObject: {fileID: 0}
-  hideVisualAfterDrop: 0
-  visualRoot: {fileID: 1241813902}
-  spawnStartOffset: {x: 0, y: 1, z: 0}
-  dropHorizontalDistance: 1.6
-  dropArcHeight: 2
-  dropDuration: 0.65
-  pickupTriggerRadius: 1.15
---- !u!135 &191453778
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 191453775}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 2.2
-  m_Center: {x: 0, y: 0.8, z: 0}
 --- !u!1 &195027072
 GameObject:
   m_ObjectHideFlags: 0
@@ -7122,6 +6926,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6579706812860633382, guid: a4eea2a61f6e44e44a05a1845763d7df, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1423155270}
+    - targetCorrespondingSourceObject: {fileID: 6579706812860633382, guid: a4eea2a61f6e44e44a05a1845763d7df, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1539815662}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 5462083736756847823, guid: a4eea2a61f6e44e44a05a1845763d7df, type: 3}
       insertIndex: -1
@@ -7570,6 +7377,7 @@ GameObject:
   - component: {fileID: 279593126}
   - component: {fileID: 279593128}
   - component: {fileID: 279593127}
+  - component: {fileID: 279593129}
   m_Layer: 0
   m_Name: crystal_01
   m_TagString: collect
@@ -7679,6 +7487,39 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 1.5
   m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &279593129
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 279593124}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cc158a53db1a4e46970332796153858, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemId: Bridge_01 (2)
+  dropSprite: {fileID: 379008312, guid: 57b2fd6f49e9884439ea0dea7351968b, type: 3}
+  pickupSpriteMaterial: {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
+  overrideDropScale: 0
+  customDropScale: {x: 0.45, y: 0.45, z: 0.45}
+  triggerMode: 1
+  dropKey: 102
+  detectRadius: 2.8
+  onlyAllowOnePerIsland: 0
+  allowRepeatDrop: 1
+  repeatCooldown: 2
+  requireLeaveRangeToRepeat: 1
+  promptObject: {fileID: 0}
+  hideVisualAfterDrop: 0
+  visualRoot: {fileID: 0}
+  spawnStartOffset: {x: 0, y: 1, z: 0}
+  dropHorizontalDistance: 1.6
+  dropArcHeight: 2
+  dropDuration: 0.65
+  groundClearance: 0.2
+  pickupTriggerRadius: 1.15
 --- !u!64 &280918715
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -8003,6 +7844,7 @@ GameObject:
   - component: {fileID: 294498195}
   - component: {fileID: 294498197}
   - component: {fileID: 294498196}
+  - component: {fileID: 294498198}
   m_Layer: 0
   m_Name: crystal_03 (1)
   m_TagString: collect
@@ -8112,6 +7954,39 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 1
   m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &294498198
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 294498193}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cc158a53db1a4e46970332796153858, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemId: Bridge_01 (2)
+  dropSprite: {fileID: 379008312, guid: 57b2fd6f49e9884439ea0dea7351968b, type: 3}
+  pickupSpriteMaterial: {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
+  overrideDropScale: 0
+  customDropScale: {x: 0.45, y: 0.45, z: 0.45}
+  triggerMode: 1
+  dropKey: 102
+  detectRadius: 2.8
+  onlyAllowOnePerIsland: 0
+  allowRepeatDrop: 1
+  repeatCooldown: 2
+  requireLeaveRangeToRepeat: 1
+  promptObject: {fileID: 0}
+  hideVisualAfterDrop: 0
+  visualRoot: {fileID: 0}
+  spawnStartOffset: {x: 0, y: 1, z: 0}
+  dropHorizontalDistance: 1.6
+  dropArcHeight: 2
+  dropDuration: 0.65
+  groundClearance: 0.2
+  pickupTriggerRadius: 1.15
 --- !u!1 &297865191
 GameObject:
   m_ObjectHideFlags: 0
@@ -9119,6 +8994,7 @@ GameObject:
   - component: {fileID: 354201908}
   - component: {fileID: 354201910}
   - component: {fileID: 354201909}
+  - component: {fileID: 354201911}
   m_Layer: 0
   m_Name: tree_03
   m_TagString: collect
@@ -9230,6 +9106,39 @@ CapsuleCollider:
   m_Height: 1.5
   m_Direction: 1
   m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &354201911
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 354201906}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cc158a53db1a4e46970332796153858, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemId: Bridge_01 (1)
+  dropSprite: {fileID: -153619438, guid: e105e7ee1d9ee0645ba7c9c5079eb99b, type: 3}
+  pickupSpriteMaterial: {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
+  overrideDropScale: 0
+  customDropScale: {x: 0.45, y: 0.45, z: 0.45}
+  triggerMode: 1
+  dropKey: 102
+  detectRadius: 2.8
+  onlyAllowOnePerIsland: 0
+  allowRepeatDrop: 1
+  repeatCooldown: 2
+  requireLeaveRangeToRepeat: 1
+  promptObject: {fileID: 0}
+  hideVisualAfterDrop: 0
+  visualRoot: {fileID: 0}
+  spawnStartOffset: {x: 0, y: 1, z: 0}
+  dropHorizontalDistance: 1.6
+  dropArcHeight: 2
+  dropDuration: 0.65
+  groundClearance: 0.2
+  pickupTriggerRadius: 1.15
 --- !u!64 &355190598
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -10981,6 +10890,7 @@ GameObject:
   - component: {fileID: 519655207}
   - component: {fileID: 519655209}
   - component: {fileID: 519655208}
+  - component: {fileID: 519655210}
   m_Layer: 0
   m_Name: gold_01 (2)
   m_TagString: collect
@@ -11090,6 +11000,39 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 1.5
   m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &519655210
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 519655205}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cc158a53db1a4e46970332796153858, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemId: Bridge_01 (5)
+  dropSprite: {fileID: 1631612514, guid: a4372484c272a68478c82a444cb429f2, type: 3}
+  pickupSpriteMaterial: {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
+  overrideDropScale: 0
+  customDropScale: {x: 0.45, y: 0.45, z: 0.45}
+  triggerMode: 1
+  dropKey: 102
+  detectRadius: 2.8
+  onlyAllowOnePerIsland: 0
+  allowRepeatDrop: 1
+  repeatCooldown: 2
+  requireLeaveRangeToRepeat: 1
+  promptObject: {fileID: 0}
+  hideVisualAfterDrop: 0
+  visualRoot: {fileID: 0}
+  spawnStartOffset: {x: 0, y: 1, z: 0}
+  dropHorizontalDistance: 1.6
+  dropArcHeight: 2
+  dropDuration: 0.65
+  groundClearance: 0.2
+  pickupTriggerRadius: 1.15
 --- !u!1 &523924541 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2596464242584234624, guid: c735da138a9ac854e826ca7a141f64ec, type: 3}
@@ -11511,90 +11454,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 556826632}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1 &557796716
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 557796717}
-  - component: {fileID: 557796719}
-  - component: {fileID: 557796718}
-  m_Layer: 0
-  m_Name: DropSource_Bridge_01 (4)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &557796717
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 557796716}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -26.585016, y: -3.7371318, z: -27.033966}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1434041978}
-  m_Father: {fileID: 1693217640}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &557796718
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 557796716}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0cc158a53db1a4e46970332796153858, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  itemId: Bridge_01 (4)
-  dropSprite: {fileID: -1366931307, guid: 4e81e694afc253544acca06ac562f9ce, type: 3}
-  pickupSpriteMaterial: {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
-  overrideDropScale: 0
-  customDropScale: {x: 0.45, y: 0.45, z: 0.45}
-  triggerMode: 1
-  dropKey: 102
-  detectRadius: 2.8
-  stopIfItemAlreadyCollected: 1
-  promptObject: {fileID: 0}
-  hideVisualAfterDrop: 0
-  visualRoot: {fileID: 1434041977}
-  spawnStartOffset: {x: 0, y: 1, z: 0}
-  dropHorizontalDistance: 1.6
-  dropArcHeight: 2
-  dropDuration: 0.65
-  pickupTriggerRadius: 1.15
---- !u!135 &557796719
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 557796716}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 2.2
-  m_Center: {x: 0, y: 0.8, z: 0}
 --- !u!1001 &558650094
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11943,6 +11802,7 @@ GameObject:
   - component: {fileID: 574114023}
   - component: {fileID: 574114022}
   - component: {fileID: 574114021}
+  - component: {fileID: 574114024}
   m_Layer: 0
   m_Name: gold_02 (2)
   m_TagString: collect
@@ -12052,6 +11912,70 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &574114024
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 574114019}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cc158a53db1a4e46970332796153858, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemId: Bridge_01 (5)
+  dropSprite: {fileID: 1631612514, guid: a4372484c272a68478c82a444cb429f2, type: 3}
+  pickupSpriteMaterial: {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
+  overrideDropScale: 0
+  customDropScale: {x: 0.45, y: 0.45, z: 0.45}
+  triggerMode: 1
+  dropKey: 102
+  detectRadius: 2.8
+  onlyAllowOnePerIsland: 0
+  allowRepeatDrop: 1
+  repeatCooldown: 2
+  requireLeaveRangeToRepeat: 1
+  promptObject: {fileID: 0}
+  hideVisualAfterDrop: 0
+  visualRoot: {fileID: 0}
+  spawnStartOffset: {x: 0, y: 1, z: 0}
+  dropHorizontalDistance: 1.6
+  dropArcHeight: 2
+  dropDuration: 0.65
+  groundClearance: 0.2
+  pickupTriggerRadius: 1.15
+--- !u!1 &576289144
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 576289145}
+  m_Layer: 0
+  m_Name: Collet GameObject
+  m_TagString: collect
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &576289145
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 576289144}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.17, y: 0.389, z: 0.939}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 675983452}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!64 &576768085
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -12311,6 +12235,7 @@ GameObject:
   - component: {fileID: 601334301}
   - component: {fileID: 601334303}
   - component: {fileID: 601334302}
+  - component: {fileID: 601334304}
   m_Layer: 0
   m_Name: boneknife_01
   m_TagString: collect
@@ -12420,6 +12345,39 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 1.5
   m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &601334304
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 601334299}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cc158a53db1a4e46970332796153858, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemId: Bridge_01 (4)
+  dropSprite: {fileID: -1366931307, guid: 4e81e694afc253544acca06ac562f9ce, type: 3}
+  pickupSpriteMaterial: {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
+  overrideDropScale: 0
+  customDropScale: {x: 0.45, y: 0.45, z: 0.45}
+  triggerMode: 1
+  dropKey: 102
+  detectRadius: 2.8
+  onlyAllowOnePerIsland: 0
+  allowRepeatDrop: 1
+  repeatCooldown: 2
+  requireLeaveRangeToRepeat: 1
+  promptObject: {fileID: 0}
+  hideVisualAfterDrop: 0
+  visualRoot: {fileID: 0}
+  spawnStartOffset: {x: 0, y: 1, z: 0}
+  dropHorizontalDistance: 1.6
+  dropArcHeight: 2
+  dropDuration: 0.65
+  groundClearance: 0.2
+  pickupTriggerRadius: 1.15
 --- !u!1001 &607707093
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13914,6 +13872,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5693014331421130319, guid: c4b52f2231930ba4a9908d7d4bc99a12, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1472318146}
+    - targetCorrespondingSourceObject: {fileID: 5693014331421130319, guid: c4b52f2231930ba4a9908d7d4bc99a12, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 576289145}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 2744221706929864288, guid: c4b52f2231930ba4a9908d7d4bc99a12, type: 3}
       insertIndex: -1
@@ -14647,90 +14608,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
---- !u!1 &695415132
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 695415133}
-  - component: {fileID: 695415135}
-  - component: {fileID: 695415134}
-  m_Layer: 0
-  m_Name: DropSource_Bridge_01 (6)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &695415133
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 695415132}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 29.698648, y: 1.3708742, z: 32.014797}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1745466673}
-  m_Father: {fileID: 1693217640}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &695415134
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 695415132}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0cc158a53db1a4e46970332796153858, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  itemId: Bridge_01 (6)
-  dropSprite: {fileID: -1909680687, guid: dbb678cd76438f044b67cd439b186ca7, type: 3}
-  pickupSpriteMaterial: {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
-  overrideDropScale: 0
-  customDropScale: {x: 0.45, y: 0.45, z: 0.45}
-  triggerMode: 1
-  dropKey: 102
-  detectRadius: 2.8
-  stopIfItemAlreadyCollected: 1
-  promptObject: {fileID: 0}
-  hideVisualAfterDrop: 0
-  visualRoot: {fileID: 1745466672}
-  spawnStartOffset: {x: 0, y: 1, z: 0}
-  dropHorizontalDistance: 1.6
-  dropArcHeight: 2
-  dropDuration: 0.65
-  pickupTriggerRadius: 1.15
---- !u!135 &695415135
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 695415132}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 2.2
-  m_Center: {x: 0, y: 0.8, z: 0}
 --- !u!1 &695606861 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5288836493283867258, guid: 4e607d42e1608bc498c8109096fc2eed, type: 3}
@@ -15458,6 +15335,7 @@ GameObject:
   - component: {fileID: 758669623}
   - component: {fileID: 758669625}
   - component: {fileID: 758669624}
+  - component: {fileID: 758669626}
   m_Layer: 0
   m_Name: gold_01
   m_TagString: collect
@@ -15567,6 +15445,39 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 1.5
   m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &758669626
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 758669621}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cc158a53db1a4e46970332796153858, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemId: Bridge_01 (5)
+  dropSprite: {fileID: 1631612514, guid: a4372484c272a68478c82a444cb429f2, type: 3}
+  pickupSpriteMaterial: {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
+  overrideDropScale: 0
+  customDropScale: {x: 0.45, y: 0.45, z: 0.45}
+  triggerMode: 1
+  dropKey: 102
+  detectRadius: 2.8
+  onlyAllowOnePerIsland: 0
+  allowRepeatDrop: 1
+  repeatCooldown: 2
+  requireLeaveRangeToRepeat: 1
+  promptObject: {fileID: 0}
+  hideVisualAfterDrop: 0
+  visualRoot: {fileID: 0}
+  spawnStartOffset: {x: 0, y: 1, z: 0}
+  dropHorizontalDistance: 1.6
+  dropArcHeight: 2
+  dropDuration: 0.65
+  groundClearance: 0.2
+  pickupTriggerRadius: 1.15
 --- !u!1 &763427353
 GameObject:
   m_ObjectHideFlags: 0
@@ -16191,90 +16102,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 7083676804783544685, guid: f472f4a75e63bd542b79b92c69adbbde, type: 3}
---- !u!1 &803568201
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 803568202}
-  - component: {fileID: 803568204}
-  - component: {fileID: 803568203}
-  m_Layer: 0
-  m_Name: DropSource_Bridge_01 (3)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &803568202
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 803568201}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.028323412, y: 2.6054118, z: 27.91276}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1461073256}
-  m_Father: {fileID: 1693217640}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &803568203
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 803568201}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0cc158a53db1a4e46970332796153858, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  itemId: Bridge_01 (3)
-  dropSprite: {fileID: 29019632, guid: 9a8e4bfc495185649a3d71afde302b19, type: 3}
-  pickupSpriteMaterial: {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
-  overrideDropScale: 0
-  customDropScale: {x: 0.45, y: 0.45, z: 0.45}
-  triggerMode: 1
-  dropKey: 102
-  detectRadius: 2.8
-  stopIfItemAlreadyCollected: 1
-  promptObject: {fileID: 0}
-  hideVisualAfterDrop: 0
-  visualRoot: {fileID: 1461073255}
-  spawnStartOffset: {x: 0, y: 1, z: 0}
-  dropHorizontalDistance: 1.6
-  dropArcHeight: 2
-  dropDuration: 0.65
-  pickupTriggerRadius: 1.15
---- !u!135 &803568204
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 803568201}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 2.2
-  m_Center: {x: 0, y: 0.8, z: 0}
 --- !u!1 &805198264 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 9034271654528668111, guid: 4e607d42e1608bc498c8109096fc2eed, type: 3}
@@ -18341,6 +18168,7 @@ GameObject:
   - component: {fileID: 819260207}
   - component: {fileID: 819260209}
   - component: {fileID: 819260208}
+  - component: {fileID: 819260210}
   m_Layer: 0
   m_Name: gold_01 (1)
   m_TagString: collect
@@ -18450,6 +18278,39 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 1.5
   m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &819260210
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 819260205}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cc158a53db1a4e46970332796153858, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemId: Bridge_01 (5)
+  dropSprite: {fileID: 1631612514, guid: a4372484c272a68478c82a444cb429f2, type: 3}
+  pickupSpriteMaterial: {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
+  overrideDropScale: 0
+  customDropScale: {x: 0.45, y: 0.45, z: 0.45}
+  triggerMode: 1
+  dropKey: 102
+  detectRadius: 2.8
+  onlyAllowOnePerIsland: 0
+  allowRepeatDrop: 1
+  repeatCooldown: 2
+  requireLeaveRangeToRepeat: 1
+  promptObject: {fileID: 0}
+  hideVisualAfterDrop: 0
+  visualRoot: {fileID: 0}
+  spawnStartOffset: {x: 0, y: 1, z: 0}
+  dropHorizontalDistance: 1.6
+  dropArcHeight: 2
+  dropDuration: 0.65
+  groundClearance: 0.2
+  pickupTriggerRadius: 1.15
 --- !u!1 &821882652 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1133021897792556851, guid: c735da138a9ac854e826ca7a141f64ec, type: 3}
@@ -21152,6 +21013,7 @@ GameObject:
   - component: {fileID: 983722558}
   - component: {fileID: 983722560}
   - component: {fileID: 983722559}
+  - component: {fileID: 983722561}
   m_Layer: 0
   m_Name: boneknife_03 (1)
   m_TagString: collect
@@ -21261,90 +21123,39 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 1.5
   m_Center: {x: 0, y: 1, z: 0}
---- !u!1 &984208225
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 984208226}
-  - component: {fileID: 984208228}
-  - component: {fileID: 984208227}
-  m_Layer: 0
-  m_Name: DropSource_Bridge_01 (7)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &984208226
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 984208225}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -30.47657, y: 1.3535149, z: 31.05847}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 182512305}
-  m_Father: {fileID: 1693217640}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &984208227
+--- !u!114 &983722561
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 984208225}
+  m_GameObject: {fileID: 983722556}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0cc158a53db1a4e46970332796153858, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemId: Bridge_01 (7)
-  dropSprite: {fileID: 597160604, guid: 90d47d4bf7c67cc43a3e51c3da07f910, type: 3}
+  itemId: Bridge_01 (4)
+  dropSprite: {fileID: -1366931307, guid: 4e81e694afc253544acca06ac562f9ce, type: 3}
   pickupSpriteMaterial: {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
   overrideDropScale: 0
   customDropScale: {x: 0.45, y: 0.45, z: 0.45}
   triggerMode: 1
   dropKey: 102
   detectRadius: 2.8
-  stopIfItemAlreadyCollected: 1
+  onlyAllowOnePerIsland: 0
+  allowRepeatDrop: 1
+  repeatCooldown: 2
+  requireLeaveRangeToRepeat: 1
   promptObject: {fileID: 0}
   hideVisualAfterDrop: 0
-  visualRoot: {fileID: 182512304}
+  visualRoot: {fileID: 0}
   spawnStartOffset: {x: 0, y: 1, z: 0}
   dropHorizontalDistance: 1.6
   dropArcHeight: 2
   dropDuration: 0.65
+  groundClearance: 0.2
   pickupTriggerRadius: 1.15
---- !u!135 &984208228
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 984208225}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 2.2
-  m_Center: {x: 0, y: 0.8, z: 0}
 --- !u!1 &987769219
 GameObject:
   m_ObjectHideFlags: 0
@@ -21779,90 +21590,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -8343961728423352845, guid: a7ab1f4a98aab134ca8af7e62ca43380, type: 3}
---- !u!1 &1038595788
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1038595789}
-  - component: {fileID: 1038595791}
-  - component: {fileID: 1038595790}
-  m_Layer: 0
-  m_Name: DropSource_Bridge_01
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1038595789
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1038595788}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.028300956, y: -4.564305, z: -28.116888}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1856019842}
-  m_Father: {fileID: 1693217640}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1038595790
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1038595788}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0cc158a53db1a4e46970332796153858, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  itemId: Bridge_01
-  dropSprite: {fileID: 634579628, guid: b35c7a9720708d04fb89ecb4b7b1e71b, type: 3}
-  pickupSpriteMaterial: {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
-  overrideDropScale: 0
-  customDropScale: {x: 0.45, y: 0.45, z: 0.45}
-  triggerMode: 1
-  dropKey: 102
-  detectRadius: 2.8
-  stopIfItemAlreadyCollected: 1
-  promptObject: {fileID: 0}
-  hideVisualAfterDrop: 0
-  visualRoot: {fileID: 1856019841}
-  spawnStartOffset: {x: 0, y: 1, z: 0}
-  dropHorizontalDistance: 1.6
-  dropArcHeight: 2
-  dropDuration: 0.65
-  pickupTriggerRadius: 1.15
---- !u!135 &1038595791
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1038595788}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 2.2
-  m_Center: {x: 0, y: 0.8, z: 0}
 --- !u!1001 &1040433288
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21975,6 +21702,7 @@ GameObject:
   - component: {fileID: 1043319905}
   - component: {fileID: 1043319907}
   - component: {fileID: 1043319906}
+  - component: {fileID: 1043319908}
   m_Layer: 0
   m_Name: boneknife_02 (1)
   m_TagString: collect
@@ -22084,6 +21812,39 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 1.5
   m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &1043319908
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1043319903}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cc158a53db1a4e46970332796153858, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemId: Bridge_01 (4)
+  dropSprite: {fileID: -1366931307, guid: 4e81e694afc253544acca06ac562f9ce, type: 3}
+  pickupSpriteMaterial: {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
+  overrideDropScale: 0
+  customDropScale: {x: 0.45, y: 0.45, z: 0.45}
+  triggerMode: 1
+  dropKey: 102
+  detectRadius: 2.8
+  onlyAllowOnePerIsland: 0
+  allowRepeatDrop: 1
+  repeatCooldown: 2
+  requireLeaveRangeToRepeat: 1
+  promptObject: {fileID: 0}
+  hideVisualAfterDrop: 0
+  visualRoot: {fileID: 0}
+  spawnStartOffset: {x: 0, y: 1, z: 0}
+  dropHorizontalDistance: 1.6
+  dropArcHeight: 2
+  dropDuration: 0.65
+  groundClearance: 0.2
+  pickupTriggerRadius: 1.15
 --- !u!64 &1045618482
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -22216,6 +21977,39 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1049051577}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1059907612
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1649354465}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cc158a53db1a4e46970332796153858, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemId: Bridge_01 (7)
+  dropSprite: {fileID: 597160604, guid: 90d47d4bf7c67cc43a3e51c3da07f910, type: 3}
+  pickupSpriteMaterial: {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
+  overrideDropScale: 0
+  customDropScale: {x: 0.45, y: 0.45, z: 0.45}
+  triggerMode: 1
+  dropKey: 102
+  detectRadius: 2.8
+  onlyAllowOnePerIsland: 0
+  allowRepeatDrop: 1
+  repeatCooldown: 2
+  requireLeaveRangeToRepeat: 1
+  promptObject: {fileID: 0}
+  hideVisualAfterDrop: 0
+  visualRoot: {fileID: 0}
+  spawnStartOffset: {x: 0, y: 1, z: 0}
+  dropHorizontalDistance: 1.6
+  dropArcHeight: 2
+  dropDuration: 0.65
+  groundClearance: 0.2
+  pickupTriggerRadius: 1.15
 --- !u!64 &1070028255
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -22477,6 +22271,39 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -1898568887144587077, guid: fc137afb5cfcf594baed4af6e07ba890, type: 3}
+--- !u!114 &1106249849
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1649354464}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cc158a53db1a4e46970332796153858, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemId: Bridge_01 (7)
+  dropSprite: {fileID: 597160604, guid: 90d47d4bf7c67cc43a3e51c3da07f910, type: 3}
+  pickupSpriteMaterial: {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
+  overrideDropScale: 0
+  customDropScale: {x: 0.45, y: 0.45, z: 0.45}
+  triggerMode: 1
+  dropKey: 102
+  detectRadius: 2.8
+  onlyAllowOnePerIsland: 0
+  allowRepeatDrop: 1
+  repeatCooldown: 2
+  requireLeaveRangeToRepeat: 1
+  promptObject: {fileID: 0}
+  hideVisualAfterDrop: 0
+  visualRoot: {fileID: 0}
+  spawnStartOffset: {x: 0, y: 1, z: 0}
+  dropHorizontalDistance: 1.6
+  dropArcHeight: 2
+  dropDuration: 0.65
+  groundClearance: 0.2
+  pickupTriggerRadius: 1.15
 --- !u!64 &1110064538
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -24116,105 +23943,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1239715077}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1 &1241813902
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1241813903}
-  - component: {fileID: 1241813905}
-  - component: {fileID: 1241813904}
-  m_Layer: 0
-  m_Name: Visual
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1241813903
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1241813902}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.8, z: 0}
-  m_LocalScale: {x: 0.55, y: 0.55, z: 0.55}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 191453776}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1241813904
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1241813902}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 591924daeb143754d8d0e31c1da2c617, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  targetCamera: {fileID: 0}
-  lockYAxis: 1
---- !u!212 &1241813905
-SpriteRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1241813902}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_Sprite: {fileID: 1631612514, guid: a4372484c272a68478c82a444cb429f2, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 2.89, y: 3.55}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
-  m_SpriteSortPoint: 0
 --- !u!64 &1248323874
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -24636,6 +24364,7 @@ GameObject:
   - component: {fileID: 1288890004}
   - component: {fileID: 1288890006}
   - component: {fileID: 1288890005}
+  - component: {fileID: 1288890007}
   m_Layer: 0
   m_Name: tree_02 (1)
   m_TagString: collect
@@ -24747,6 +24476,39 @@ CapsuleCollider:
   m_Height: 1.5
   m_Direction: 1
   m_Center: {x: 0, y: 0.75, z: 0}
+--- !u!114 &1288890007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1288890002}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cc158a53db1a4e46970332796153858, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemId: Bridge_01 (1)
+  dropSprite: {fileID: -153619438, guid: e105e7ee1d9ee0645ba7c9c5079eb99b, type: 3}
+  pickupSpriteMaterial: {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
+  overrideDropScale: 0
+  customDropScale: {x: 0.45, y: 0.45, z: 0.45}
+  triggerMode: 1
+  dropKey: 102
+  detectRadius: 2.8
+  onlyAllowOnePerIsland: 0
+  allowRepeatDrop: 1
+  repeatCooldown: 2
+  requireLeaveRangeToRepeat: 1
+  promptObject: {fileID: 0}
+  hideVisualAfterDrop: 0
+  visualRoot: {fileID: 0}
+  spawnStartOffset: {x: 0, y: 1, z: 0}
+  dropHorizontalDistance: 1.6
+  dropArcHeight: 2
+  dropDuration: 0.65
+  groundClearance: 0.2
+  pickupTriggerRadius: 1.15
 --- !u!64 &1288950319
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -25880,7 +25642,7 @@ MonoBehaviour:
   pitchAngle: 25
   followSmoothTime: 0.12
   stopFollowBelowMinY: 1
-  minFollowY: -2.5
+  minFollowY: -7
   rotateLeftKey: 113
   rotateRightKey: 101
   stepAngle: 45
@@ -25901,6 +25663,7 @@ GameObject:
   - component: {fileID: 1357914984}
   - component: {fileID: 1357914986}
   - component: {fileID: 1357914985}
+  - component: {fileID: 1357914987}
   m_Layer: 0
   m_Name: boneknife_02
   m_TagString: collect
@@ -26010,6 +25773,39 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 1.5
   m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &1357914987
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1357914982}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cc158a53db1a4e46970332796153858, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemId: Bridge_01 (4)
+  dropSprite: {fileID: -1366931307, guid: 4e81e694afc253544acca06ac562f9ce, type: 3}
+  pickupSpriteMaterial: {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
+  overrideDropScale: 0
+  customDropScale: {x: 0.45, y: 0.45, z: 0.45}
+  triggerMode: 1
+  dropKey: 102
+  detectRadius: 2.8
+  onlyAllowOnePerIsland: 0
+  allowRepeatDrop: 1
+  repeatCooldown: 2
+  requireLeaveRangeToRepeat: 1
+  promptObject: {fileID: 0}
+  hideVisualAfterDrop: 0
+  visualRoot: {fileID: 0}
+  spawnStartOffset: {x: 0, y: 1, z: 0}
+  dropHorizontalDistance: 1.6
+  dropArcHeight: 2
+  dropDuration: 0.65
+  groundClearance: 0.2
+  pickupTriggerRadius: 1.15
 --- !u!1 &1360329400
 GameObject:
   m_ObjectHideFlags: 0
@@ -26917,105 +26713,6 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 3237046608918968389, guid: 2ec59b3e94cb0419e97fa99fc55cfebd, type: 3}
---- !u!1 &1434041977
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1434041978}
-  - component: {fileID: 1434041980}
-  - component: {fileID: 1434041979}
-  m_Layer: 0
-  m_Name: Visual
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1434041978
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1434041977}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.8, z: 0}
-  m_LocalScale: {x: 0.55, y: 0.55, z: 0.55}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 557796717}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1434041979
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1434041977}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 591924daeb143754d8d0e31c1da2c617, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  targetCamera: {fileID: 0}
-  lockYAxis: 1
---- !u!212 &1434041980
-SpriteRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1434041977}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_Sprite: {fileID: -1366931307, guid: 4e81e694afc253544acca06ac562f9ce, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 4.34, y: 4.32}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
-  m_SpriteSortPoint: 0
 --- !u!1 &1440041748 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6549208997942240311, guid: cccaa4477347f954b81c275b213a172c, type: 3}
@@ -27388,105 +27085,6 @@ CapsuleCollider:
   m_Height: 8.64
   m_Direction: 1
   m_Center: {x: 0, y: -1.0799999, z: 0}
---- !u!1 &1461073255
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1461073256}
-  - component: {fileID: 1461073258}
-  - component: {fileID: 1461073257}
-  m_Layer: 0
-  m_Name: Visual
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1461073256
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1461073255}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.8, z: 0}
-  m_LocalScale: {x: 0.55, y: 0.55, z: 0.55}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 803568202}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1461073257
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1461073255}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 591924daeb143754d8d0e31c1da2c617, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  targetCamera: {fileID: 0}
-  lockYAxis: 1
---- !u!212 &1461073258
-SpriteRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1461073255}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_Sprite: {fileID: 29019632, guid: 9a8e4bfc495185649a3d71afde302b19, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 0.92, y: 1.2}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
-  m_SpriteSortPoint: 0
 --- !u!64 &1463785036
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -27867,90 +27465,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -210092392449864990, guid: 2de73529cad366948a2854ad2415b20a, type: 3}
---- !u!1 &1480682155
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1480682156}
-  - component: {fileID: 1480682158}
-  - component: {fileID: 1480682157}
-  m_Layer: 0
-  m_Name: DropSource_Bridge_01 (1)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1480682156
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1480682155}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -28.439056, y: -1.1679326, z: -1.936905}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1551000671}
-  m_Father: {fileID: 1693217640}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1480682157
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1480682155}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0cc158a53db1a4e46970332796153858, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  itemId: Bridge_01 (1)
-  dropSprite: {fileID: -153619438, guid: e105e7ee1d9ee0645ba7c9c5079eb99b, type: 3}
-  pickupSpriteMaterial: {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
-  overrideDropScale: 0
-  customDropScale: {x: 0.45, y: 0.45, z: 0.45}
-  triggerMode: 1
-  dropKey: 102
-  detectRadius: 2.8
-  stopIfItemAlreadyCollected: 1
-  promptObject: {fileID: 0}
-  hideVisualAfterDrop: 0
-  visualRoot: {fileID: 1551000670}
-  spawnStartOffset: {x: 0, y: 1, z: 0}
-  dropHorizontalDistance: 1.6
-  dropArcHeight: 2
-  dropDuration: 0.65
-  pickupTriggerRadius: 1.15
---- !u!135 &1480682158
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1480682155}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 2.2
-  m_Center: {x: 0, y: 0.8, z: 0}
 --- !u!64 &1486457898
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -28263,6 +27777,7 @@ GameObject:
   - component: {fileID: 1514328923}
   - component: {fileID: 1514328925}
   - component: {fileID: 1514328924}
+  - component: {fileID: 1514328926}
   m_Layer: 0
   m_Name: tree_01 (1)
   m_TagString: collect
@@ -28374,6 +27889,39 @@ CapsuleCollider:
   m_Height: 1.5
   m_Direction: 1
   m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &1514328926
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1514328921}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cc158a53db1a4e46970332796153858, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemId: Bridge_01 (1)
+  dropSprite: {fileID: -153619438, guid: e105e7ee1d9ee0645ba7c9c5079eb99b, type: 3}
+  pickupSpriteMaterial: {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
+  overrideDropScale: 0
+  customDropScale: {x: 0.45, y: 0.45, z: 0.45}
+  triggerMode: 1
+  dropKey: 102
+  detectRadius: 2.8
+  onlyAllowOnePerIsland: 0
+  allowRepeatDrop: 1
+  repeatCooldown: 2
+  requireLeaveRangeToRepeat: 1
+  promptObject: {fileID: 0}
+  hideVisualAfterDrop: 0
+  visualRoot: {fileID: 0}
+  spawnStartOffset: {x: 0, y: 1, z: 0}
+  dropHorizontalDistance: 1.6
+  dropArcHeight: 2
+  dropDuration: 0.65
+  groundClearance: 0.2
+  pickupTriggerRadius: 1.15
 --- !u!1 &1518932937
 GameObject:
   m_ObjectHideFlags: 0
@@ -28557,6 +28105,7 @@ GameObject:
   - component: {fileID: 1531881893}
   - component: {fileID: 1531881895}
   - component: {fileID: 1531881894}
+  - component: {fileID: 1531881896}
   m_Layer: 0
   m_Name: gold_02 (1)
   m_TagString: collect
@@ -28666,6 +28215,39 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 1.5
   m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &1531881896
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1531881891}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cc158a53db1a4e46970332796153858, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemId: Bridge_01 (5)
+  dropSprite: {fileID: 1631612514, guid: a4372484c272a68478c82a444cb429f2, type: 3}
+  pickupSpriteMaterial: {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
+  overrideDropScale: 0
+  customDropScale: {x: 0.45, y: 0.45, z: 0.45}
+  triggerMode: 1
+  dropKey: 102
+  detectRadius: 2.8
+  onlyAllowOnePerIsland: 0
+  allowRepeatDrop: 1
+  repeatCooldown: 2
+  requireLeaveRangeToRepeat: 1
+  promptObject: {fileID: 0}
+  hideVisualAfterDrop: 0
+  visualRoot: {fileID: 0}
+  spawnStartOffset: {x: 0, y: 1, z: 0}
+  dropHorizontalDistance: 1.6
+  dropArcHeight: 2
+  dropDuration: 0.65
+  groundClearance: 0.2
+  pickupTriggerRadius: 1.15
 --- !u!64 &1536509538
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -28737,6 +28319,37 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -4697863136487976833, guid: 2ce61d7ceffb6774bab48d6efea3a2dc, type: 3}
+--- !u!1 &1539815661
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1539815662}
+  m_Layer: 0
+  m_Name: Collet GameObject
+  m_TagString: collect
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1539815662
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1539815661}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 4.86, y: 0, z: -1.46}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 266660926}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1542251297 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7549610213626040785, guid: c735da138a9ac854e826ca7a141f64ec, type: 3}
@@ -28935,105 +28548,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
---- !u!1 &1551000670
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1551000671}
-  - component: {fileID: 1551000673}
-  - component: {fileID: 1551000672}
-  m_Layer: 0
-  m_Name: Visual
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!4 &1551000671
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1551000670}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.8, z: 0}
-  m_LocalScale: {x: 0.55, y: 0.55, z: 0.55}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1480682156}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1551000672
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1551000670}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 591924daeb143754d8d0e31c1da2c617, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  targetCamera: {fileID: 0}
-  lockYAxis: 1
---- !u!212 &1551000673
-SpriteRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1551000670}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_Sprite: {fileID: -153619438, guid: e105e7ee1d9ee0645ba7c9c5079eb99b, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 6.4, y: 6.8}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
-  m_SpriteSortPoint: 0
 --- !u!1 &1552238142
 GameObject:
   m_ObjectHideFlags: 0
@@ -29668,6 +29182,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1603508360}
   m_CullTransparentMesh: 1
+--- !u!1 &1605026464
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1605026465}
+  m_Layer: 0
+  m_Name: Collet GameObject
+  m_TagString: collect
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1605026465
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1605026464}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.109, y: 1.68, z: 2.92}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1957731928}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!64 &1607076163
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -32029,36 +31574,54 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8707531719958522741, guid: 29783a55d7962504c93b3e1af8b0107a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1805788682}
+    - targetCorrespondingSourceObject: {fileID: 8707531719958522741, guid: 29783a55d7962504c93b3e1af8b0107a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1805788686}
     - targetCorrespondingSourceObject: {fileID: 577955767300778014, guid: 29783a55d7962504c93b3e1af8b0107a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1862953063}
     - targetCorrespondingSourceObject: {fileID: 577955767300778014, guid: 29783a55d7962504c93b3e1af8b0107a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1862953062}
+    - targetCorrespondingSourceObject: {fileID: 577955767300778014, guid: 29783a55d7962504c93b3e1af8b0107a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1862953066}
     - targetCorrespondingSourceObject: {fileID: 5551453179927535497, guid: 29783a55d7962504c93b3e1af8b0107a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 684623976}
     - targetCorrespondingSourceObject: {fileID: 5551453179927535497, guid: 29783a55d7962504c93b3e1af8b0107a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 684623975}
+    - targetCorrespondingSourceObject: {fileID: 5551453179927535497, guid: 29783a55d7962504c93b3e1af8b0107a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1929390650}
     - targetCorrespondingSourceObject: {fileID: 5083487985324229331, guid: 29783a55d7962504c93b3e1af8b0107a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2120897111}
     - targetCorrespondingSourceObject: {fileID: 5083487985324229331, guid: 29783a55d7962504c93b3e1af8b0107a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2120897110}
+    - targetCorrespondingSourceObject: {fileID: 5083487985324229331, guid: 29783a55d7962504c93b3e1af8b0107a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2120897114}
     - targetCorrespondingSourceObject: {fileID: 5456169237956929102, guid: 29783a55d7962504c93b3e1af8b0107a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 458485747}
     - targetCorrespondingSourceObject: {fileID: 5456169237956929102, guid: 29783a55d7962504c93b3e1af8b0107a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 458485746}
+    - targetCorrespondingSourceObject: {fileID: 5456169237956929102, guid: 29783a55d7962504c93b3e1af8b0107a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1059907612}
     - targetCorrespondingSourceObject: {fileID: 2623148344612253743, guid: 29783a55d7962504c93b3e1af8b0107a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1202718319}
     - targetCorrespondingSourceObject: {fileID: 2623148344612253743, guid: 29783a55d7962504c93b3e1af8b0107a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1202718318}
+    - targetCorrespondingSourceObject: {fileID: 2623148344612253743, guid: 29783a55d7962504c93b3e1af8b0107a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1106249849}
     - targetCorrespondingSourceObject: {fileID: 7880055979490654837, guid: 29783a55d7962504c93b3e1af8b0107a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 156074540}
@@ -33782,45 +33345,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
---- !u!1 &1693217639
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1693217640}
-  m_Layer: 0
-  m_Name: IslandDropSources
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1693217640
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1693217639}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1038595789}
-  - {fileID: 557796717}
-  - {fileID: 1480682156}
-  - {fileID: 984208226}
-  - {fileID: 803568202}
-  - {fileID: 695415133}
-  - {fileID: 109039251}
-  - {fileID: 191453776}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!64 &1693345877
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -34404,105 +33928,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 621985044879793500, guid: 2de73529cad366948a2854ad2415b20a, type: 3}
---- !u!1 &1745466672
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1745466673}
-  - component: {fileID: 1745466675}
-  - component: {fileID: 1745466674}
-  m_Layer: 0
-  m_Name: Visual
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1745466673
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1745466672}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.8, z: 0}
-  m_LocalScale: {x: 0.55, y: 0.55, z: 0.55}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 695415133}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1745466674
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1745466672}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 591924daeb143754d8d0e31c1da2c617, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  targetCamera: {fileID: 0}
-  lockYAxis: 1
---- !u!212 &1745466675
-SpriteRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1745466672}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_Sprite: {fileID: -1909680687, guid: dbb678cd76438f044b67cd439b186ca7, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 2.14, y: 1.58}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
-  m_SpriteSortPoint: 0
 --- !u!1 &1745594179 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 78958435672664050, guid: c735da138a9ac854e826ca7a141f64ec, type: 3}
@@ -35110,6 +34535,39 @@ CapsuleCollider:
   m_Height: 4.184
   m_Direction: 1
   m_Center: {x: -0.465, y: 1.832, z: 0}
+--- !u!114 &1805788686
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1649354469}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cc158a53db1a4e46970332796153858, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemId: Bridge_01 (7)
+  dropSprite: {fileID: 597160604, guid: 90d47d4bf7c67cc43a3e51c3da07f910, type: 3}
+  pickupSpriteMaterial: {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
+  overrideDropScale: 0
+  customDropScale: {x: 0.45, y: 0.45, z: 0.45}
+  triggerMode: 1
+  dropKey: 102
+  detectRadius: 2.8
+  onlyAllowOnePerIsland: 0
+  allowRepeatDrop: 1
+  repeatCooldown: 2
+  requireLeaveRangeToRepeat: 1
+  promptObject: {fileID: 0}
+  hideVisualAfterDrop: 0
+  visualRoot: {fileID: 0}
+  spawnStartOffset: {x: 0, y: 1, z: 0}
+  dropHorizontalDistance: 1.6
+  dropArcHeight: 2
+  dropDuration: 0.65
+  groundClearance: 0.2
+  pickupTriggerRadius: 1.15
 --- !u!64 &1806794981
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -35263,6 +34721,7 @@ GameObject:
   - component: {fileID: 1814576373}
   - component: {fileID: 1814576375}
   - component: {fileID: 1814576374}
+  - component: {fileID: 1814576376}
   m_Layer: 0
   m_Name: gold_02
   m_TagString: collect
@@ -35372,6 +34831,39 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 1.5
   m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &1814576376
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1814576371}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cc158a53db1a4e46970332796153858, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemId: Bridge_01 (5)
+  dropSprite: {fileID: 1631612514, guid: a4372484c272a68478c82a444cb429f2, type: 3}
+  pickupSpriteMaterial: {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
+  overrideDropScale: 0
+  customDropScale: {x: 0.45, y: 0.45, z: 0.45}
+  triggerMode: 1
+  dropKey: 102
+  detectRadius: 2.8
+  onlyAllowOnePerIsland: 0
+  allowRepeatDrop: 1
+  repeatCooldown: 2
+  requireLeaveRangeToRepeat: 1
+  promptObject: {fileID: 0}
+  hideVisualAfterDrop: 0
+  visualRoot: {fileID: 0}
+  spawnStartOffset: {x: 0, y: 1, z: 0}
+  dropHorizontalDistance: 1.6
+  dropArcHeight: 2
+  dropDuration: 0.65
+  groundClearance: 0.2
+  pickupTriggerRadius: 1.15
 --- !u!64 &1817546958
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -36649,6 +36141,7 @@ GameObject:
   - component: {fileID: 1853262380}
   - component: {fileID: 1853262382}
   - component: {fileID: 1853262381}
+  - component: {fileID: 1853262383}
   m_Layer: 0
   m_Name: boneknife_03
   m_TagString: collect
@@ -36758,6 +36251,39 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 1.5
   m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &1853262383
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1853262378}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cc158a53db1a4e46970332796153858, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemId: Bridge_01 (4)
+  dropSprite: {fileID: -1366931307, guid: 4e81e694afc253544acca06ac562f9ce, type: 3}
+  pickupSpriteMaterial: {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
+  overrideDropScale: 0
+  customDropScale: {x: 0.45, y: 0.45, z: 0.45}
+  triggerMode: 1
+  dropKey: 102
+  detectRadius: 2.8
+  onlyAllowOnePerIsland: 0
+  allowRepeatDrop: 1
+  repeatCooldown: 2
+  requireLeaveRangeToRepeat: 1
+  promptObject: {fileID: 0}
+  hideVisualAfterDrop: 0
+  visualRoot: {fileID: 0}
+  spawnStartOffset: {x: 0, y: 1, z: 0}
+  dropHorizontalDistance: 1.6
+  dropArcHeight: 2
+  dropDuration: 0.65
+  groundClearance: 0.2
+  pickupTriggerRadius: 1.15
 --- !u!64 &1853925734
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -36824,105 +36350,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -3033769945523821440, guid: 7b5e3118ede661c4990aa967fc49ec03, type: 3}
---- !u!1 &1856019841
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1856019842}
-  - component: {fileID: 1856019844}
-  - component: {fileID: 1856019843}
-  m_Layer: 0
-  m_Name: Visual
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1856019842
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1856019841}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.8, z: 0}
-  m_LocalScale: {x: 0.55, y: 0.55, z: 0.55}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1038595789}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1856019843
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1856019841}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 591924daeb143754d8d0e31c1da2c617, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  targetCamera: {fileID: 0}
-  lockYAxis: 1
---- !u!212 &1856019844
-SpriteRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1856019841}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_Sprite: {fileID: 634579628, guid: b35c7a9720708d04fb89ecb4b7b1e71b, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 3.32, y: 4.64}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
-  m_SpriteSortPoint: 0
 --- !u!1 &1856313396 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7939370613788684242, guid: 4e607d42e1608bc498c8109096fc2eed, type: 3}
@@ -36982,8 +36409,8 @@ MonoBehaviour:
   player: {fileID: 512441746}
   cameraController: {fileID: 1357113020}
   defaultCheckPoint: {fileID: 942752108}
-  cameraStopFollowY: -4
-  fallRespawnY: -12
+  cameraStopFollowY: -7
+  fallRespawnY: -14
   respawnDelay: 0.25
   snapCameraOnRespawn: 0
   playRespawnScaleTween: 1
@@ -37197,6 +36624,39 @@ CapsuleCollider:
   m_Height: 4.184
   m_Direction: 1
   m_Center: {x: 0, y: 2, z: 0}
+--- !u!114 &1862953066
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1649354468}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cc158a53db1a4e46970332796153858, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemId: Bridge_01 (7)
+  dropSprite: {fileID: 597160604, guid: 90d47d4bf7c67cc43a3e51c3da07f910, type: 3}
+  pickupSpriteMaterial: {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
+  overrideDropScale: 0
+  customDropScale: {x: 0.45, y: 0.45, z: 0.45}
+  triggerMode: 1
+  dropKey: 102
+  detectRadius: 2.8
+  onlyAllowOnePerIsland: 0
+  allowRepeatDrop: 1
+  repeatCooldown: 2
+  requireLeaveRangeToRepeat: 1
+  promptObject: {fileID: 0}
+  hideVisualAfterDrop: 0
+  visualRoot: {fileID: 0}
+  spawnStartOffset: {x: 0, y: 1, z: 0}
+  dropHorizontalDistance: 1.6
+  dropArcHeight: 2
+  dropDuration: 0.65
+  groundClearance: 0.2
+  pickupTriggerRadius: 1.15
 --- !u!1001 &1863234012
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -37978,6 +37438,39 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 7132010123045167395, guid: f472f4a75e63bd542b79b92c69adbbde, type: 3}
+--- !u!114 &1929390650
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1649354467}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cc158a53db1a4e46970332796153858, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemId: Bridge_01 (7)
+  dropSprite: {fileID: 597160604, guid: 90d47d4bf7c67cc43a3e51c3da07f910, type: 3}
+  pickupSpriteMaterial: {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
+  overrideDropScale: 0
+  customDropScale: {x: 0.45, y: 0.45, z: 0.45}
+  triggerMode: 1
+  dropKey: 102
+  detectRadius: 2.8
+  onlyAllowOnePerIsland: 0
+  allowRepeatDrop: 1
+  repeatCooldown: 2
+  requireLeaveRangeToRepeat: 1
+  promptObject: {fileID: 0}
+  hideVisualAfterDrop: 0
+  visualRoot: {fileID: 0}
+  spawnStartOffset: {x: 0, y: 1, z: 0}
+  dropHorizontalDistance: 1.6
+  dropArcHeight: 2
+  dropDuration: 0.65
+  groundClearance: 0.2
+  pickupTriggerRadius: 1.15
 --- !u!64 &1939042797
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -38769,6 +38262,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8934251712390018914, guid: cccaa4477347f954b81c275b213a172c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2139535347}
+    - targetCorrespondingSourceObject: {fileID: 8934251712390018914, guid: cccaa4477347f954b81c275b213a172c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1605026465}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 8645236082919727853, guid: cccaa4477347f954b81c275b213a172c, type: 3}
       insertIndex: -1
@@ -39853,6 +39349,7 @@ GameObject:
   - component: {fileID: 2017866693}
   - component: {fileID: 2017866695}
   - component: {fileID: 2017866694}
+  - component: {fileID: 2017866696}
   m_Layer: 0
   m_Name: crystal_02
   m_TagString: collect
@@ -39962,6 +39459,39 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 1.5
   m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &2017866696
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2017866691}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cc158a53db1a4e46970332796153858, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemId: Bridge_01 (2)
+  dropSprite: {fileID: 379008312, guid: 57b2fd6f49e9884439ea0dea7351968b, type: 3}
+  pickupSpriteMaterial: {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
+  overrideDropScale: 0
+  customDropScale: {x: 0.45, y: 0.45, z: 0.45}
+  triggerMode: 1
+  dropKey: 102
+  detectRadius: 2.8
+  onlyAllowOnePerIsland: 0
+  allowRepeatDrop: 1
+  repeatCooldown: 2
+  requireLeaveRangeToRepeat: 1
+  promptObject: {fileID: 0}
+  hideVisualAfterDrop: 0
+  visualRoot: {fileID: 0}
+  spawnStartOffset: {x: 0, y: 1, z: 0}
+  dropHorizontalDistance: 1.6
+  dropArcHeight: 2
+  dropDuration: 0.65
+  groundClearance: 0.2
+  pickupTriggerRadius: 1.15
 --- !u!64 &2018031456
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -40045,6 +39575,7 @@ GameObject:
   - component: {fileID: 2032816336}
   - component: {fileID: 2032816338}
   - component: {fileID: 2032816337}
+  - component: {fileID: 2032816339}
   m_Layer: 0
   m_Name: boneknife_01 (1)
   m_TagString: collect
@@ -40154,6 +39685,39 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 1.5
   m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &2032816339
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2032816334}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cc158a53db1a4e46970332796153858, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemId: Bridge_01 (4)
+  dropSprite: {fileID: -1366931307, guid: 4e81e694afc253544acca06ac562f9ce, type: 3}
+  pickupSpriteMaterial: {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
+  overrideDropScale: 0
+  customDropScale: {x: 0.45, y: 0.45, z: 0.45}
+  triggerMode: 1
+  dropKey: 102
+  detectRadius: 2.8
+  onlyAllowOnePerIsland: 0
+  allowRepeatDrop: 1
+  repeatCooldown: 2
+  requireLeaveRangeToRepeat: 1
+  promptObject: {fileID: 0}
+  hideVisualAfterDrop: 0
+  visualRoot: {fileID: 0}
+  spawnStartOffset: {x: 0, y: 1, z: 0}
+  dropHorizontalDistance: 1.6
+  dropArcHeight: 2
+  dropDuration: 0.65
+  groundClearance: 0.2
+  pickupTriggerRadius: 1.15
 --- !u!1 &2035906970 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 145389661648909944, guid: 4e607d42e1608bc498c8109096fc2eed, type: 3}
@@ -40259,6 +39823,7 @@ GameObject:
   - component: {fileID: 2043520801}
   - component: {fileID: 2043520803}
   - component: {fileID: 2043520802}
+  - component: {fileID: 2043520804}
   m_Layer: 0
   m_Name: crystal_03
   m_TagString: collect
@@ -40368,6 +39933,39 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 1
   m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &2043520804
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2043520799}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cc158a53db1a4e46970332796153858, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemId: Bridge_01 (2)
+  dropSprite: {fileID: 379008312, guid: 57b2fd6f49e9884439ea0dea7351968b, type: 3}
+  pickupSpriteMaterial: {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
+  overrideDropScale: 0
+  customDropScale: {x: 0.45, y: 0.45, z: 0.45}
+  triggerMode: 1
+  dropKey: 102
+  detectRadius: 2.8
+  onlyAllowOnePerIsland: 0
+  allowRepeatDrop: 1
+  repeatCooldown: 2
+  requireLeaveRangeToRepeat: 1
+  promptObject: {fileID: 0}
+  hideVisualAfterDrop: 0
+  visualRoot: {fileID: 0}
+  spawnStartOffset: {x: 0, y: 1, z: 0}
+  dropHorizontalDistance: 1.6
+  dropArcHeight: 2
+  dropDuration: 0.65
+  groundClearance: 0.2
+  pickupTriggerRadius: 1.15
 --- !u!64 &2046364786
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -40578,6 +40176,7 @@ GameObject:
   - component: {fileID: 2057054459}
   - component: {fileID: 2057054461}
   - component: {fileID: 2057054460}
+  - component: {fileID: 2057054462}
   m_Layer: 0
   m_Name: tree_03 (1)
   m_TagString: collect
@@ -40689,6 +40288,39 @@ CapsuleCollider:
   m_Height: 1.5
   m_Direction: 1
   m_Center: {x: 1.5, y: 1, z: 0}
+--- !u!114 &2057054462
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2057054457}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cc158a53db1a4e46970332796153858, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemId: Bridge_01 (1)
+  dropSprite: {fileID: -153619438, guid: e105e7ee1d9ee0645ba7c9c5079eb99b, type: 3}
+  pickupSpriteMaterial: {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
+  overrideDropScale: 0
+  customDropScale: {x: 0.45, y: 0.45, z: 0.45}
+  triggerMode: 1
+  dropKey: 102
+  detectRadius: 2.8
+  onlyAllowOnePerIsland: 0
+  allowRepeatDrop: 1
+  repeatCooldown: 2
+  requireLeaveRangeToRepeat: 1
+  promptObject: {fileID: 0}
+  hideVisualAfterDrop: 0
+  visualRoot: {fileID: 0}
+  spawnStartOffset: {x: 0, y: 1, z: 0}
+  dropHorizontalDistance: 1.6
+  dropArcHeight: 2
+  dropDuration: 0.65
+  groundClearance: 0.2
+  pickupTriggerRadius: 1.15
 --- !u!64 &2061208274
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -41225,6 +40857,39 @@ CapsuleCollider:
   m_Height: 4.184
   m_Direction: 1
   m_Center: {x: -0.35, y: 1.7019999, z: 0}
+--- !u!114 &2120897114
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1649354466}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cc158a53db1a4e46970332796153858, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemId: Bridge_01 (7)
+  dropSprite: {fileID: 597160604, guid: 90d47d4bf7c67cc43a3e51c3da07f910, type: 3}
+  pickupSpriteMaterial: {fileID: 2100000, guid: 5af5af2c0fadbb345831421a323a8b71, type: 2}
+  overrideDropScale: 0
+  customDropScale: {x: 0.45, y: 0.45, z: 0.45}
+  triggerMode: 1
+  dropKey: 102
+  detectRadius: 2.8
+  onlyAllowOnePerIsland: 0
+  allowRepeatDrop: 1
+  repeatCooldown: 2
+  requireLeaveRangeToRepeat: 1
+  promptObject: {fileID: 0}
+  hideVisualAfterDrop: 0
+  visualRoot: {fileID: 0}
+  spawnStartOffset: {x: 0, y: 1, z: 0}
+  dropHorizontalDistance: 1.6
+  dropArcHeight: 2
+  dropDuration: 0.65
+  groundClearance: 0.2
+  pickupTriggerRadius: 1.15
 --- !u!64 &2123410065
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -41723,7 +41388,6 @@ SceneRoots:
   - {fileID: 1357113018}
   - {fileID: 669024928}
   - {fileID: 1363151227}
-  - {fileID: 1693217640}
   - {fileID: 1852533219}
   - {fileID: 628444545}
   - {fileID: 1877667594}

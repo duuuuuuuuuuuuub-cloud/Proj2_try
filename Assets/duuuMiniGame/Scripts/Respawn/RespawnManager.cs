@@ -21,11 +21,11 @@ namespace DuuuMiniGame.Respawn
         public CheckPoint defaultCheckPoint;
 
         [Header("跌落与镜头高度阈值")]
-        [Tooltip("玩家 Y 坐标低于此值时，镜头停止继续向下追踪")]
-        public float cameraStopFollowY = -2.5f;
+        [Tooltip("玩家离地且 Y 坐标低于此值时，镜头停止继续向下追踪")]
+        public float cameraStopFollowY = -7f;
 
         [Tooltip("玩家 Y 坐标低于此值时，触发 CheckPoint 重生")]
-        public float fallRespawnY = -12f;
+        public float fallRespawnY = -14f;
 
         [Header("重生表现")]
         [Min(0f)] public float respawnDelay = 0.25f;
@@ -73,14 +73,15 @@ namespace DuuuMiniGame.Respawn
 
             float playerY = player.transform.position.y;
 
-            // 同步镜头防跌落追踪状态
+            // 同步镜头防跌落追踪状态：仅在玩家已离地且跌破阈值时暂停镜头，站在低海拔岛屿地面上永不误停
             if (cameraController != null)
             {
-                if (playerY < cameraStopFollowY && !cameraController.FollowPaused)
+                bool shouldPauseCamera = !player.IsGrounded && playerY < cameraStopFollowY;
+                if (shouldPauseCamera && !cameraController.FollowPaused)
                 {
                     cameraController.SetFollowPaused(true);
                 }
-                else if (playerY >= cameraStopFollowY && cameraController.FollowPaused)
+                else if (!shouldPauseCamera && cameraController.FollowPaused)
                 {
                     cameraController.SetFollowPaused(false);
                 }

@@ -17,17 +17,24 @@ namespace DuuuMiniGame.Collectibles
         public float bobAmplitude = 0.14f;
         public float bobDuration = 0.9f;
         public float absorbDuration = 0.32f;
+        [Tooltip("世界空间水平拾取距离（不受掉落物缩放大小影响）")]
+        public float worldPickupRadius = 1.4f;
+        [Tooltip("世界空间垂直容差（米）")]
+        public float maxVerticalDiff = 2.2f;
 
         private bool _canPickup;
         private bool _isPickedUp;
         private CollectibleManager _manager;
+        private Player _player;
         private Tween _bobTween;
+        private Sequence _dropSequence;
         private Sequence _absorbSequence;
 
         public void Initialize(string id, CollectibleManager manager)
         {
             itemId = id;
             _manager = manager;
+            _player = FindObjectOfType<Player>();
             _canPickup = false;
             _isPickedUp = false;
 
@@ -36,20 +43,56 @@ namespace DuuuMiniGame.Collectibles
             col.enabled = false;
         }
 
+        public void BindDropSequence(Sequence dropSeq)
+        {
+            _dropSequence = dropSeq;
+        }
+
         /// <summary>
         /// 掉落抛物线落地后由 IslandDropSource 调用：开启拾取碰撞并启动上下浮动动画
         /// </summary>
-        public void EnablePickup()
+        public void EnablePickup(float pickupRadius = -1f)
         {
             if (_isPickedUp)
                 return;
 
+            if (pickupRadius > 0f)
+                worldPickupRadius = pickupRadius;
+
             _canPickup = true;
             var col = GetComponent<SphereCollider>();
             if (col != null)
+            {
+                // 按当前 localScale 反向补偿碰撞体半径，防止缩小时碰撞球过小
+                float maxScale = Mathf.Max(0.05f, Mathf.Max(transform.localScale.x, Mathf.Max(transform.localScale.y, transform.localScale.z)));
+                col.radius = worldPickupRadius / maxScale;
                 col.enabled = true;
+            }
 
             StartBobbing();
+        }
+
+        private void Update()
+        {
+            if (!_canPickup || _isPickedUp)
+                return;
+
+            if (_player == null)
+            {
+                _player = FindObjectOfType<Player>();
+                if (_player == null) return;
+            }
+
+            Vector3 pPos = _player.transform.position;
+            Vector3 myPos = transform.position;
+            float dx = pPos.x - myPos.x;
+            float dz = pPos.z - myPos.z;
+            float dy = Mathf.Abs((pPos.y + 0.75f) - myPos.y);
+
+            if (dx * dx + dz * dz <= worldPickupRadius * worldPickupRadius && dy <= maxVerticalDiff)
+            {
+                BeginAbsorbToPlayer(_player.transform);
+            }
         }
 
         private void StartBobbing()
@@ -148,6 +191,8 @@ namespace DuuuMiniGame.Collectibles
         private void OnDestroy()
         {
             StopBobbing();
+            if (_dropSequence.isAlive)
+                _dropSequence.Stop();
             if (_absorbSequence.isAlive)
                 _absorbSequence.Stop();
         }

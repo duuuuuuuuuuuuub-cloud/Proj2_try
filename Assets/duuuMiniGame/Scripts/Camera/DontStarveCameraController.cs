@@ -20,9 +20,9 @@ namespace DuuuMiniGame.CameraSystem
         [Min(0.01f)] public float followSmoothTime = 0.12f;
 
         [Header("防跌落追踪保护")]
-        [Tooltip("开启后，当玩家 Y 坐标低于 minFollowY（掉出岛屿）时，镜头停止继续向下追踪")]
+        [Tooltip("开启后，当玩家离地且 Y 坐标低于 minFollowY（掉出岛屿）时，镜头停止继续向下追踪")]
         public bool stopFollowBelowMinY = true;
-        public float minFollowY = -2.5f;
+        public float minFollowY = -7f;
 
         [Header("Q / E 饥荒式旋转")]
         public KeyCode rotateLeftKey = KeyCode.Q;
@@ -50,6 +50,7 @@ namespace DuuuMiniGame.CameraSystem
         private Vector3 _focusVelocity;
         private bool _lookAtTargetOverride;
         private float _lookAtSmoothSpeed = 4f;
+        private Player _targetPlayer;
 
         private void Start()
         {
@@ -59,6 +60,8 @@ namespace DuuuMiniGame.CameraSystem
                 if (player != null)
                     target = player.transform;
             }
+
+            _targetPlayer = target != null ? target.GetComponent<Player>() : null;
 
             // 若挂在 CinemachineVirtualCamera 上，解除 Follow/LookAt 防止与 3rdPersonFollow 抢写位置
             var vcam = GetComponent<CinemachineVirtualCamera>();
@@ -108,8 +111,9 @@ namespace DuuuMiniGame.CameraSystem
             if (target == null)
                 return;
 
-            // 玩家掉出岛屿低于 minFollowY 或外部显式暂停追踪时，镜头停留在原安全焦点，不再追着往下掉
-            bool belowSafeHeight = stopFollowBelowMinY && target.position.y < minFollowY;
+            // 仅在玩家未站在地面且跌破 minFollowY，或外部显式暂停追踪时，镜头才停留在原安全焦点
+            bool isTargetGrounded = _targetPlayer != null && _targetPlayer.IsGrounded;
+            bool belowSafeHeight = stopFollowBelowMinY && !isTargetGrounded && target.position.y < minFollowY;
             if (!FollowPaused && !belowSafeHeight)
             {
                 Vector3 desiredFocus = target.position + targetOffset;
@@ -133,6 +137,7 @@ namespace DuuuMiniGame.CameraSystem
             bool lookAtTarget = false)
         {
             target = newTarget;
+            _targetPlayer = newTarget != null ? newTarget.GetComponent<Player>() : null;
             targetOffset = newOffset;
             followSmoothTime = Mathf.Max(0.02f, newFollowSmoothTime);
             stopFollowBelowMinY = false;
