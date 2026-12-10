@@ -110,5 +110,10 @@ namespace DuuuMiniGame.Ending
             if (_fadeDelaySequence.isAlive)
                 _fadeDelaySequence.Stop();
         }
+
+        public void QuitGame()
+        {
+            Application.Quit();
+        }
     }
 }
