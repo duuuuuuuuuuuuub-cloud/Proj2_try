@@ -13832,7 +13832,7 @@ MonoBehaviour:
   turnSpeed: 3.2
   arriveDistance: 0.45
   retargetIntervalRange: {x: 2.2, y: 4.8}
-  modelForwardOffsetEuler: {x: 0, y: 0, z: 0}
+  modelForwardOffsetEuler: {x: 0, y: -90, z: 0}
   tailWiggleAngle: 10
   tailWiggleSpeed: 7.5
   verticalWaveAmplitude: 0.08
@@ -13858,7 +13858,7 @@ MonoBehaviour:
   turnSpeed: 3.2
   arriveDistance: 0.45
   retargetIntervalRange: {x: 2.2, y: 4.8}
-  modelForwardOffsetEuler: {x: 0, y: 0, z: 0}
+  modelForwardOffsetEuler: {x: 0, y: -90, z: 0}
   tailWiggleAngle: 10
   tailWiggleSpeed: 7.5
   verticalWaveAmplitude: 0.08
@@ -21421,7 +21421,7 @@ MonoBehaviour:
   turnSpeed: 3.2
   arriveDistance: 0.45
   retargetIntervalRange: {x: 2.2, y: 4.8}
-  modelForwardOffsetEuler: {x: 0, y: 0, z: 0}
+  modelForwardOffsetEuler: {x: 0, y: -90, z: 0}
   tailWiggleAngle: 10
   tailWiggleSpeed: 7.5
   verticalWaveAmplitude: 0.08
@@ -26646,7 +26646,7 @@ MonoBehaviour:
   turnSpeed: 3.2
   arriveDistance: 0.45
   retargetIntervalRange: {x: 2.2, y: 4.8}
-  modelForwardOffsetEuler: {x: 0, y: 0, z: 0}
+  modelForwardOffsetEuler: {x: 0, y: -90, z: 0}
   tailWiggleAngle: 10
   tailWiggleSpeed: 7.5
   verticalWaveAmplitude: 0.08
@@ -27822,7 +27822,7 @@ MonoBehaviour:
   turnSpeed: 3.2
   arriveDistance: 0.45
   retargetIntervalRange: {x: 2.2, y: 4.8}
-  modelForwardOffsetEuler: {x: 0, y: 0, z: 0}
+  modelForwardOffsetEuler: {x: 0, y: -90, z: 0}
   tailWiggleAngle: 10
   tailWiggleSpeed: 7.5
   verticalWaveAmplitude: 0.08
@@ -32322,7 +32322,7 @@ MonoBehaviour:
   turnSpeed: 3.2
   arriveDistance: 0.45
   retargetIntervalRange: {x: 2.2, y: 4.8}
-  modelForwardOffsetEuler: {x: 0, y: 0, z: 0}
+  modelForwardOffsetEuler: {x: 0, y: -90, z: 0}
   tailWiggleAngle: 10
   tailWiggleSpeed: 7.5
   verticalWaveAmplitude: 0.08
@@ -34183,7 +34183,7 @@ MonoBehaviour:
   turnSpeed: 3.2
   arriveDistance: 0.45
   retargetIntervalRange: {x: 2.2, y: 4.8}
-  modelForwardOffsetEuler: {x: 0, y: 0, z: 0}
+  modelForwardOffsetEuler: {x: 0, y: -90, z: 0}
   tailWiggleAngle: 10
   tailWiggleSpeed: 7.5
   verticalWaveAmplitude: 0.08
@@ -35837,7 +35837,7 @@ MonoBehaviour:
   turnSpeed: 3.2
   arriveDistance: 0.45
   retargetIntervalRange: {x: 2.2, y: 4.8}
-  modelForwardOffsetEuler: {x: 0, y: 0, z: 0}
+  modelForwardOffsetEuler: {x: 0, y: -90, z: 0}
   tailWiggleAngle: 10
   tailWiggleSpeed: 7.5
   verticalWaveAmplitude: 0.08
@@ -37843,7 +37843,7 @@ MonoBehaviour:
   turnSpeed: 3.2
   arriveDistance: 0.45
   retargetIntervalRange: {x: 2.2, y: 4.8}
-  modelForwardOffsetEuler: {x: 0, y: 0, z: 0}
+  modelForwardOffsetEuler: {x: 0, y: -90, z: 0}
   tailWiggleAngle: 10
   tailWiggleSpeed: 7.5
   verticalWaveAmplitude: 0.08
@@ -38840,7 +38840,7 @@ MonoBehaviour:
   turnSpeed: 3.2
   arriveDistance: 0.45
   retargetIntervalRange: {x: 2.2, y: 4.8}
-  modelForwardOffsetEuler: {x: 0, y: 0, z: 0}
+  modelForwardOffsetEuler: {x: 0, y: -90, z: 0}
   tailWiggleAngle: 10
   tailWiggleSpeed: 7.5
   verticalWaveAmplitude: 0.08
@@ -38893,7 +38893,7 @@ MonoBehaviour:
   turnSpeed: 3.2
   arriveDistance: 0.45
   retargetIntervalRange: {x: 2.2, y: 4.8}
-  modelForwardOffsetEuler: {x: 0, y: 0, z: 0}
+  modelForwardOffsetEuler: {x: 0, y: -90, z: 0}
   tailWiggleAngle: 10
   tailWiggleSpeed: 7.5
   verticalWaveAmplitude: 0.08
