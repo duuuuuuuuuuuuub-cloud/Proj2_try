@@ -21,6 +21,8 @@ namespace DuuuMiniGame.SkinWheel
         public EndingSequenceController endingSequenceController;
         public Player player;
         public DontStarveCameraController cameraController;
+        public GameObject SkinWheel;
+        public GameObject StartPanel;
 
         [Header("通用设置")]
         public KeyCode closeKey = KeyCode.Escape;
@@ -34,6 +36,9 @@ namespace DuuuMiniGame.SkinWheel
 
         private void Start()
         {
+            SkinWheel.SetActive(true);
+            StartPanel.SetActive(true);
+
             if (player == null) player = FindObjectOfType<Player>();
             if (cameraController == null) cameraController = FindObjectOfType<DontStarveCameraController>();
             if (bridgeManager == null) bridgeManager = FindObjectOfType<BridgeManager>();
