@@ -267,7 +267,7 @@
                 mainCol = lerp(_DeepColor, mainCol, depthT * max(0.5, shadowMask));
                 mainCol = lerp(_DistanceColor, mainCol, distMask);
 
-                float fresMask = 0.0 + 1.0 * pow(1.0 + dot(normalWS, -viewDir), 5.0);
+                float fresMask = pow(saturate(1.0 + dot(normalWS, -viewDir)), 5.0);
 
                 float4 reflectedCol = UNITY_SAMPLE_TEXCUBE(unity_SpecCube0, reflect(viewDir, normalWS));
 
@@ -288,7 +288,7 @@
                 float3 reflView = reflect(viewDir, normalWS);
 
                 float specMask = saturate(dot(reflView, _WorldSpaceLightPos0));
-                specMask = round(saturate(pow(specMask, _SunSpecularPower * 100)));
+                specMask = round(saturate(pow(max(specMask, 1e-5), _SunSpecularPower * 100)));
                 specMask = specMask * shadowMask;
 
                 float4 specCol = lerp(0, _SpecColor, specMask);
@@ -297,7 +297,7 @@
                 float3 glintSub = UEFourWayGlint(_GlintNormalMap, i.worldPos.xz / (_GlintScale * 10), float4(1,0.5,2.5,2), _GlintSpeed);
 
                 float glintMask = dot(glintMain, glintSub) * saturate(3.0 * sqrt(saturate(dot(glintMain.x, glintSub.x))));
-                glintMask = ceil(saturate(pow(glintMask, _GlintPower * 1000))) * shadowMask * distMask;
+                glintMask = ceil(saturate(pow(max(glintMask, 1e-5), _GlintPower * 1000))) * shadowMask * distMask;
 
                 float4 glintCol = lerp(0, _GlintColor, glintMask);
 

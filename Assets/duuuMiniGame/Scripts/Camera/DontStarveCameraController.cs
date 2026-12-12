@@ -54,6 +54,11 @@ namespace DuuuMiniGame.CameraSystem
 
         private void Start()
         {
+            // 确保 Built-in Forward 管线下主相机开启深度纹理，避免 WebGL 调整阴影档位后 StylizedWater 深度/泡沫失效
+            var mainCam = Camera.main;
+            if (mainCam != null)
+                mainCam.depthTextureMode |= DepthTextureMode.Depth;
+
             if (target == null)
             {
                 var player = FindObjectOfType<Player>();

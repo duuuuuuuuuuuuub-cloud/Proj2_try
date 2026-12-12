@@ -88,7 +88,8 @@ namespace DuuuMiniGame.SkinWheel
 
         private void Update()
         {
-            if (panelView != null && panelView.IsOpen && !panelView.IsPlayingRepairFusion && Input.GetKeyDown(closeKey))
+            if (panelView != null && panelView.IsOpen && !panelView.IsPlayingRepairFusion &&
+                (Input.GetKeyDown(closeKey) || Input.GetKeyDown(KeyCode.Tab)))
             {
                 HandleCloseClicked();
             }

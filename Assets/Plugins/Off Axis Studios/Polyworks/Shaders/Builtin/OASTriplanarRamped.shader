@@ -69,7 +69,7 @@ Shader "Off Axis Studios/Triplanar Normal Light Ramp" {
 
 			void surf(Input IN, inout SurfaceOutput o) {
 				float3 worldNormalE = WorldNormalVector(IN, o.Normal);
-				float3 blendNormal = saturate(pow(worldNormalE * 1.4,4));
+				float3 blendNormal = saturate(pow(abs(worldNormalE) * 1.4, 4));
 
 				float3 xn = tex2D(_Noise, IN.worldPos.zy * _NoiseScale);
 				float3 yn = tex2D(_Noise, IN.worldPos.zx * _NoiseScale);
@@ -128,7 +128,7 @@ Shader "Off Axis Studios/Triplanar Normal Light Ramp" {
 				half rim = 1.0 - saturate(dot(normalize(IN.viewDir), o.Normal * noisetexture));
 
 				half rim2 = 1.0 - saturate(dot(normalize(IN.viewDir), o.Normal));
-				o.Emission = step(_TopSpread, worldNormalDotNoise) * _RimTopColor.rgb * pow(rim, _RimPower) + step(worldNormalDotNoise, _TopSpread) * _RimBaseColor.rgb * pow(rim2, _RimPower);
+				o.Emission = step(_TopSpread, worldNormalDotNoise) * _RimTopColor.rgb * pow(max(rim, 1e-4), _RimPower) + step(worldNormalDotNoise, _TopSpread) * _RimBaseColor.rgb * pow(max(rim2, 1e-4), _RimPower);
 			}
 		ENDCG
 		}

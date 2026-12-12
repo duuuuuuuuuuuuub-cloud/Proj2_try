@@ -1,6 +1,11 @@
 using DuuuMiniGame.CameraSystem;
 using PrimeTween;
 using UnityEngine;
+#if UNITY_WEBGL && !UNITY_EDITOR
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+using TMPro;
+#endif
 
 namespace DuuuMiniGame.Ending
 {
@@ -31,6 +36,31 @@ namespace DuuuMiniGame.Ending
         private Sequence _endingSequence;
         private Sequence _fadeDelaySequence;
         private bool _hasStarted;
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+        private void Awake()
+        {
+            // WebGL 无法关闭浏览器标签页，将绑定了 QuitGame 的文字按钮文案改为 Restart
+            var buttons = FindObjectsOfType<Button>(true);
+            foreach (var btn in buttons)
+            {
+                int count = btn.onClick.GetPersistentEventCount();
+                for (int i = 0; i < count; i++)
+                {
+                    if (btn.onClick.GetPersistentTarget(i) == this &&
+                        btn.onClick.GetPersistentMethodName(i) == nameof(QuitGame))
+                    {
+                        var legacyText = btn.GetComponentInChildren<Text>(true);
+                        if (legacyText != null && legacyText.text.IndexOf("Quit", System.StringComparison.OrdinalIgnoreCase) >= 0)
+                            legacyText.text = "Restart";
+                        var tmpText = btn.GetComponentInChildren<TMP_Text>(true);
+                        if (tmpText != null && tmpText.text.IndexOf("Quit", System.StringComparison.OrdinalIgnoreCase) >= 0)
+                            tmpText.text = "Restart";
+                    }
+                }
+            }
+        }
+#endif
 
         public void PlayEndingSequence()
         {
@@ -113,7 +143,12 @@ namespace DuuuMiniGame.Ending
 
         public void QuitGame()
         {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            // WebGL 下 Application.Quit() 无法关闭网页，改为重新加载当前场景重玩
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+#else
             Application.Quit();
+#endif
         }
     }
 }

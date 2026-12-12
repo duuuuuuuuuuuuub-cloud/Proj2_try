@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes">
+  <title>{{{ PRODUCT_NAME }}}</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #141216;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #f2f2f2;
+    }
+    #unity-container {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #141216;
+    }
+    #unity-canvas {
+      width: min(100vw, calc(100vh * 16 / 9));
+      height: min(100vh, calc(100vw * 9 / 16));
+      aspect-ratio: 16 / 9;
+      display: block;
+      outline: none;
+      background: #141216;
+    }
+    #unity-loading-bar {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: min(360px, 78vw);
+      text-align: center;
+      pointer-events: none;
+    }
+    #unity-title {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      margin-bottom: 14px;
+    }
+    #unity-progress-bar-empty {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    #unity-progress-bar-full {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #56c596, #f5c242);
+      border-radius: 999px;
+      transition: width 0.12s linear;
+    }
+    #unity-progress-text {
+      margin-top: 8px;
+      font-size: 13px;
+      opacity: 0.78;
+    }
+    #unity-fullscreen-button {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 10;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(20, 18, 22, 0.65);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+    }
+    #unity-fullscreen-button:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+    #unity-warning {
+      position: fixed;
+      left: 50%;
+      top: 12px;
+      transform: translateX(-50%);
+      z-index: 20;
+      max-width: 90vw;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="unity-container">
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+    <div id="unity-loading-bar">
+      <div id="unity-title">{{{ PRODUCT_NAME }}}</div>
+      <div id="unity-progress-bar-empty">
+        <div id="unity-progress-bar-full"></div>
+      </div>
+      <div id="unity-progress-text">Loading 0%</div>
+    </div>
+    <div id="unity-warning"></div>
+    <button id="unity-fullscreen-button" type="button">Fullscreen</button>
+  </div>
+  <script>
+    var container = document.querySelector("#unity-container");
+    var canvas = document.querySelector("#unity-canvas");
+    var loadingBar = document.querySelector("#unity-loading-bar");
+    var progressBarFull = document.querySelector("#unity-progress-bar-full");
+    var progressText = document.querySelector("#unity-progress-text");
+    var fullscreenButton = document.querySelector("#unity-fullscreen-button");
+    var warningBanner = document.querySelector("#unity-warning");
+
+    // 阻止滚轮事件冒泡触发外层页面滚动，避免与游戏内镜头缩放冲突
+    canvas.addEventListener("wheel", function (e) { e.preventDefault(); }, { passive: false });
+
+    function unityShowBanner(msg, type) {
+      function updateBannerVisibility() {
+        warningBanner.style.display = warningBanner.children.length ? "block" : "none";
+      }
+      var div = document.createElement("div");
+      div.textContent = msg;
+      div.style.padding = "8px 14px";
+      div.style.borderRadius = "6px";
+      div.style.marginBottom = "6px";
+      if (type === "error") {
+        div.style.background = "#c0392b";
+      } else {
+        div.style.background = "#d4a017";
+        div.style.color = "#111";
+        setTimeout(function () {
+          if (div.parentNode === warningBanner) warningBanner.removeChild(div);
+          updateBannerVisibility();
+        }, 5000);
+      }
+      warningBanner.appendChild(div);
+      updateBannerVisibility();
+    }
+
+    var buildUrl = "Build";
+    var loaderUrl = buildUrl + "/{{{ LOADER_FILENAME }}}";
+    var config = {
+      dataUrl: buildUrl + "/{{{ DATA_FILENAME }}}",
+      frameworkUrl: buildUrl + "/{{{ FRAMEWORK_FILENAME }}}",
+#if USE_THREADS
+      workerUrl: buildUrl + "/{{{ WORKER_FILENAME }}}",
+#endif
+#if USE_WASM
+      codeUrl: buildUrl + "/{{{ CODE_FILENAME }}}",
+#endif
+#if MEMORY_FILENAME
+      memoryUrl: buildUrl + "/{{{ MEMORY_FILENAME }}}",
+#endif
+#if SYMBOLS_FILENAME
+      symbolsUrl: buildUrl + "/{{{ SYMBOLS_FILENAME }}}",
+#endif
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+      productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+      productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+      showBanner: unityShowBanner,
+      // 限制高分屏渲染倍率上限为 2，防止 4K/Retina 屏 WebGL 帧率暴跌
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
+    };
+
+    var script = document.createElement("script");
+    script.src = loaderUrl;
+    script.onload = function () {
+      createUnityInstance(canvas, config, function (progress) {
+        var pct = Math.round(progress * 100);
+        progressBarFull.style.width = pct + "%";
+        progressText.textContent = "Loading " + pct + "%";
+      }).then(function (unityInstance) {
+        loadingBar.style.display = "none";
+        fullscreenButton.onclick = function () {
+          if (document.fullscreenElement) {
+            document.exitFullscreen();
+          } else if (container.requestFullscreen) {
+            container.requestFullscreen();
+          } else {
+            unityInstance.SetFullscreen(1);
+          }
+        };
+        document.addEventListener("fullscreenchange", function () {
+          fullscreenButton.textContent = document.fullscreenElement ? "Exit Fullscreen" : "Fullscreen";
+        });
+      }).catch(function (message) {
+        unityShowBanner(String(message), "error");
+      });
+    };
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>
